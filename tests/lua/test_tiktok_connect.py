@@ -75,17 +75,20 @@ def run_suite(lua_path: Path) -> int:
             getCenteredTextX = function() return 0 end,
         }
         Constants = {
-            SCREEN = { WIDTH = 240, HEIGHT = 160, RIGHT_GAP = 148, MARGIN = 5 },
-            ButtonTypes = { FULL_BORDER = 1, ICON_BORDER = 2 },
-            PixelImages = { MAGNIFYING_GLASS = 1 },
+            SCREEN = { WIDTH = 240, HEIGHT = 160, RIGHT_GAP = 148, MARGIN = 5, LINESPACING = 10 },
+            ButtonTypes = { FULL_BORDER = 1, ICON_BORDER = 2, CHECKBOX = 3 },
+            PixelImages = { MAGNIFYING_GLASS = 1, CHECKMARK = 2, CLOCK = 3, CROSS = 4 },
         }
         Theme = { COLORS = setmetatable({}, { __index = function() return 0 end }) }
         Drawing = {
             Colors = { CYAN = 1, BLACK = 2, YELLOW = 3, RED = 4 },
             drawText = function() end,
-            drawButton = function() end,
+            drawButton = function(btn)
+                if btn and btn.isVisible and not btn:isVisible() then return end
+                if btn and btn.getText then btn:getText() end
+            end,
             drawBackgroundAndMargins = function() end,
-            createUIElementBackButton = function(fn) return { onClick = fn } end,
+            createUIElementBackButton = function(fn) return { box = { 342, 140, 36, 11 }, onClick = fn } end,
         }
         Program = {
             currentScreen = "TrackerScreen",
@@ -93,8 +96,30 @@ def run_suite(lua_path: Path) -> int:
             changeScreenView = function() end,
         }
         TrackerScreen = "TrackerScreen"
-        Main = { currentSeed = 1, IsOnBizhawk = function() return false end }
+        Main = { currentSeed = 1, IsOnBizhawk = function() return true end }
         gui = { defaultTextBackground = function() end, drawRectangle = function() end }
+
+        _G._mockForms = {}
+        ExternalUI = {
+            BizForms = {
+                _texts = {},
+                _checked = {},
+                getText = function(id) return ExternalUI.BizForms._texts[id] or "" end,
+                isChecked = function(id) return ExternalUI.BizForms._checked[id] == true end,
+                createForm = function(title, w, h, x, y, onClose)
+                    local f = { title = title, buttons = {}, dropdowns = {}, checkboxes = {}, textboxes = {}, destroyed = false, onClose = onClose }
+                    local nextId = 1
+                    function f:createLabel(...) nextId = nextId + 1; return nextId end
+                    function f:createTextBox(txt, ...) nextId = nextId + 1; ExternalUI.BizForms._texts[nextId] = txt; table.insert(self.textboxes, nextId); return nextId end
+                    function f:createCheckbox(txt, x, y, fn, checked) nextId = nextId + 1; ExternalUI.BizForms._checked[nextId] = (checked == true); table.insert(self.checkboxes, nextId); return nextId end
+                    function f:createDropdown(items, x, y, w, h, startItem) nextId = nextId + 1; ExternalUI.BizForms._texts[nextId] = startItem or (items and items[1]) or ""; table.insert(self.dropdowns, { id = nextId, items = items }); return nextId end
+                    function f:createButton(label, x, y, fn) nextId = nextId + 1; self.buttons[label] = fn; return nextId end
+                    function f:destroy() self.destroyed = true end
+                    table.insert(_G._mockForms, f)
+                    return f
+                end,
+            },
+        }
 
         PokemonData = {
             Pokemon = {
@@ -411,6 +436,77 @@ def run_suite(lua_path: Path) -> int:
         _G._savedSettings["TikTokConnect_ShowStatusIcon"] = "True"
         ext.Settings.ShowStatusIcon:load()
         check(ext.Settings.ShowStatusIcon:get() == "true", "ShowStatusIcon normalizes WinForms 'True' -> 'true'")
+
+        -- 9. DashboardScreen all 3 tabs + StreamerScreen dynamic badge
+        _G.TikTokPendingRewards = {}
+        check(StreamerScreen.Buttons.TikTokDashboard:getText() == "TikTok Dashboard",
+            "StreamerScreen button shows 'TikTok Dashboard' when queue is empty")
+        for _, tab in ipairs({ "Queue", "Map", "Status" }) do
+            ext.currentTab = tab
+            local okDraw, errDraw = pcall(ext.DashboardScreen.drawScreen)
+            check(okDraw, "DashboardScreen renders cleanly on '" .. tab .. "' tab (empty): " .. tostring(errDraw))
+        end
+
+        -- 10. Native ExternalUI.BizForms 1-click Ball popup + Favorite dropdown popup + Settings popup
+        local gUiBall = {
+            GUID = "G-UI-BALL", Platform = "tiktok", Username = "UiViewer", CreatedAt = os.time(),
+            Args = { GiftName = "Game Controller", UserId = "4004", DisplayName = "UiViewer", IsTikTok = true }
+        }
+        ext.tikTokGiftEvent:Process(gUiBall)
+        check(StreamerScreen.Buttons.TikTokDashboard:getText() == "TikTok (1 pending)",
+            "StreamerScreen button updates badge to 'TikTok (1 pending)'")
+        ext.currentTab = "Queue"
+        local okPopDraw, errPopDraw = pcall(ext.DashboardScreen.drawScreen)
+        check(okPopDraw, "DashboardScreen renders populated Queue card cleanly: " .. tostring(errPopDraw))
+
+        _G._mockForms = {}
+        ext.openManageRewardWindow("4004")
+        local ballForm = _G._mockForms[#_G._mockForms]
+        check(ballForm ~= nil and ballForm.buttons["Left"] ~= nil and ballForm.buttons["Random"] ~= nil,
+            "Manage Reward popup renders 1-click Left/Mid/Right/Random buttons for ball gifts")
+        ballForm.buttons["Mid"]()
+        check(_G.TikTokPendingRewards["4004"] == nil and ballForm.destroyed == true,
+            "1-click 'Mid' button resolves ball gift and closes form cleanly")
+
+        local gUiFav = {
+            GUID = "G-UI-FAV", Platform = "tiktok", Username = "FavViewer", CreatedAt = os.time(),
+            Args = { GiftName = "Money Gun", UserId = "5005", DisplayName = "FavViewer", IsTikTok = true }
+        }
+        ext.tikTokGiftEvent:Process(gUiFav)
+        _G._mockForms = {}
+        ext.openManageRewardWindow("5005")
+        local favForm = _G._mockForms[#_G._mockForms]
+        check(favForm ~= nil and #favForm.dropdowns == 1 and favForm.buttons["Set Favorite"] ~= nil,
+            "Manage Reward popup renders auto-complete Pokemon dropdown for favorite gifts")
+        ExternalUI.BizForms._texts[favForm.dropdowns[1].id] = "Mew"
+        favForm.buttons["Set Favorite"]()
+        check(_G.TikTokPendingRewards["5005"] == nil and favForm.destroyed == true,
+            "Favorite dropdown 'Set Favorite' resolves Money Gun and closes form cleanly")
+
+        _G._mockForms = {}
+        ext.openSettingsPopup()
+        local cfgForm = _G._mockForms[#_G._mockForms]
+        check(cfgForm ~= nil and cfgForm.buttons["Save Settings"] ~= nil and type(cfgForm.onClose) == "function",
+            "Settings popup uses ExternalUI.BizForms with onClose callback")
+        cfgForm.onClose()
+        check(ext.settingsPopupOpen == false, "Settings popup onClose resets settingsPopupOpen flag")
+
+        -- 11. Interactive _G.TT console toolkit
+        local gCmd = {
+            GUID = "G-TT-CMD", Platform = "tiktok", Username = "ConsoleUser", CreatedAt = os.time(),
+            Args = { GiftName = "Boxing Gloves", UserId = "6006", DisplayName = "ConsoleUser", IsTikTok = true }
+        }
+        ext.tikTokGiftEvent:Process(gCmd)
+        local okTT = pcall(function()
+            TT.status()
+            TT.queue()
+            TT.ledger()
+            TT.help()
+        end)
+        check(okTT, "TT.status/queue/ledger/help console helpers execute cleanly")
+        check(TT.restart(1) == true, "TT.restart(1) restarts timer from Lua console")
+        check(TT.apply(1, "right") == true and _G.TikTokPendingRewards["6006"] == nil,
+            "TT.apply(1, 'right') resolves gift from Lua console")
 
         return passed, failed
         """

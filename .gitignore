@@ -1,0 +1,15 @@
+# Build outputs
+*.dll
+!lib/Newtonsoft.Json.dll
+*.exe
+*.pdb
+
+# Python / Lua caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local backups & logs
+*.bak*
+*.tmp
+*.log

@@ -19,9 +19,12 @@ d:\Coding\TTIronMonExt\
     test.py                 # Single command: compile + run all C# & Lua tests
     deploy.py               # Unified guarded deployer for Streamer.bot & BizHawk
     sync_overlay.py         # Generates OBS overlay gift icon index & menu data
+    build_pokemon_bst.py    # Extracts Gen 1-3 Pokemon BST dataset from PokemonData.lua
     sb_doaction_args.py     # Manual Streamer.bot WebSocket DoAction helper
   overlay\
     tiktok-gifts-menu.html  # Animated OBS Browser Source menu (15s show / 45s wait)
+    pokemon-cry-alert.html  # BST-scaled Pokemon sprite + cry alert with anti-spam cooldowns
+    pokemon-bst.js          # Gen 1-3 Pokemon (#1-#386) exact National Dex ID & BST dataset
     gift-index.js           # Lookup index for all local TTGifts/gifts/*.webp icons
     menu-data.js            # Active gift mappings (auto-synced by Lua & sync_overlay.py)
   lib\
@@ -87,3 +90,19 @@ Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browse
   - `?scale=1` — quick scale multiplier
   - `?opacity=0.85` (or `?opacity=85`) — overall menu opacity (`0.05`–`1` or `5`–`100`)
   - `?bgOpacity=0.6` (or `?bgOpacity=60`) — background translucency only (keeps gift icons & text 100% solid)
+
+## BST-Scaled Pokémon Cry Alert (`overlay/pokemon-cry-alert.html`)
+
+Add `D:\Coding\TTIronMonExt\overlay\pokemon-cry-alert.html` in OBS as a **Browser Source** (recommended size `520×340`; enable **Control audio via OBS** if you want a separate volume slider in OBS Mixer).
+
+- **Live connections (zero extra setup):**
+  - Connects to **TikFinity WebSocket** (`ws://localhost:21213/`) for all TikTok gifts (including small unmapped gifts like Roses & Doughnuts).
+  - Connects to **Streamer.bot WebSocket** (`ws://127.0.0.1:8080/`) for Twitch Cheers, Ko-fi/StreamElements/Streamlabs tips (`$1 = 100 coins`), and custom `pokemonCryAlert` broadcasts.
+- **Gift Value → BST Tiers (Gen 1–3, 386 Pokémon) & Anti-Spam Cooldowns:**
+  - `1–9` coins → **Common** (BST `180–310`) — `20s` global / `30s` per-user cooldown
+  - `10–49` coins → **Uncommon** (BST `311–425`) — `10s` global / `15s` per-user cooldown
+  - `50–199` coins → **Rare** (BST `426–525`) — `3s` global cooldown
+  - `200–499` coins → **Epic** (BST `526–599`) — **no cooldown**, priority queue
+  - `500+` coins / `$5+` tips → **Legendary** (BST `600–720`) — **no cooldown**, priority queue
+  - Rapid combo gifts (e.g., 10× Rose) are merged over a `1.8s` window into one upgraded pull.
+- **Preview & URL flags:** Open `file:///D:/Coding/TTIronMonExt/overlay/pokemon-cry-alert.html?test=1` in any browser to test every tier, shiny sparkles, cries, combo merging, and spam cooldowns. Flags: `?volume=0.65`, `?duration=4.5`, `?tinyCd=20`, `?smallCd=10`, `?midCd=3`, `?comboMs=1800`, `?shinyRate=0.04`, `?cry=legacy|latest`, `?opacity=1`, `?bgOpacity=0.94`, `?scale=1`, `?theme=ironmon|tiktok`.

@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BST-Scaled Pokémon Cry Alert — Stream Overlay</title>
+  <style>
+    :root {
+      --alert-opacity: 1;
+      --panel-alpha-top: 0.94;
+      --panel-alpha-bot: 0.97;
+      --scale: 1;
+
+      --panel-bg-top: rgba(60, 44, 104, var(--panel-alpha-top));
+      --panel-bg-bot: rgba(28, 19, 54, var(--panel-alpha-bot));
+      --panel-border: rgba(182, 166, 232, 0.62);
+
+      --tier-color: #a5d4ff;
+      --tier-glow: rgba(165, 212, 255, 0.45);
+      --tier-bg: rgba(165, 212, 255, 0.16);
+    }
+
+    body.theme-tiktok {
+      --panel-bg-top: rgba(22, 22, 28, var(--panel-alpha-top));
+      --panel-bg-bot: rgba(10, 10, 14, var(--panel-alpha-bot));
+      --panel-border: rgba(255, 255, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    body.align-left .stage { justify-content: flex-start; align-items: flex-start; }
+    body.align-right .stage { justify-content: flex-end; align-items: flex-start; }
+    body.align-bottom .stage { align-items: flex-end; }
+
+    /* Main Alert Card */
+    .alert-card {
+      position: relative;
+      width: 460px;
+      max-width: calc(100vw - 32px);
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--panel-bg-top) 0%, var(--panel-bg-bot) 100%);
+      border: 2.5px solid var(--tier-color);
+      box-shadow:
+        0 24px 56px rgba(10, 5, 26, 0.74),
+        0 0 34px var(--tier-glow),
+        0 0 0 1px rgba(255, 255, 255, 0.10) inset;
+      padding: 18px 20px 16px 20px;
+      overflow: hidden;
+
+      /* Hidden state */
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(calc(var(--scale) * 0.84));
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition:
+        opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.34, 1.46, 0.64, 1);
+    }
+
+    .alert-card.is-visible {
+      opacity: var(--alert-opacity, 1);
+      transform: translate3d(0, 0, 0) scale(var(--scale));
+    }
+
+    .alert-card.is-leaving {
+      opacity: 0;
+      transform: translate3d(0, -18px, 0) scale(calc(var(--scale) * 0.90));
+      transition:
+        opacity 320ms cubic-bezier(0.55, 0, 0.78, 0.2),
+        transform 340ms cubic-bezier(0.55, 0, 0.78, 0.2);
+    }
+
+    /* Tier themes */
+    .alert-card.tier-common {
+      --tier-color: #c8c2ee;
+      --tier-glow: rgba(200, 194, 238, 0.34);
+      --tier-bg: rgba(200, 194, 238, 0.15);
+    }
+    .alert-card.tier-uncommon {
+      --tier-color: #56e8ff;
+      --tier-glow: rgba(86, 232, 255, 0.42);
+      --tier-bg: rgba(86, 232, 255, 0.16);
+    }
+    .alert-card.tier-rare {
+      --tier-color: #ff7da8;
+      --tier-glow: rgba(255, 125, 168, 0.48);
+      --tier-bg: rgba(255, 125, 168, 0.17);
+    }
+    .alert-card.tier-epic {
+      --tier-color: #ffe066;
+      --tier-glow: rgba(255, 224, 102, 0.54);
+      --tier-bg: rgba(255, 224, 102, 0.18);
+    }
+    .alert-card.tier-legendary {
+      --tier-color: #ffd84d;
+      --tier-glow: rgba(255, 190, 60, 0.66);
+      --tier-bg: linear-gradient(135deg, rgba(37, 244, 238, 0.24), rgba(255, 216, 77, 0.24), rgba(254, 44, 85, 0.24));
+    }
+
+    /* Top animated bar */
+    .alert-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--tier-color);
+    }
+
+    .alert-card.tier-legendary::before,
+    .alert-card.is-shiny::before {
+      background: linear-gradient(90deg, #25f4ee, #ffe066, #fe2c55, #a5d4ff, #25f4ee);
+      background-size: 200% 100%;
+      animation: rainbowFlow 2.2s linear infinite;
+    }
+
+    /* Radial burst flash behind sprite */
+    .burst-bg {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 280px;
+      height: 280px;
+      transform: translate(-50%, -50%) scale(0.3);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--tier-glow) 0%, transparent 68%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .alert-card.is-visible .burst-bg {
+      animation: auraBurst 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Top bar: Tier + Shiny + BST */
+    .top-badges {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tier-pill {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: #140d26;
+      background: var(--tier-color);
+      box-shadow: 0 2px 12px var(--tier-glow);
+    }
+
+    .alert-card.tier-legendary .tier-pill {
+      background: linear-gradient(135deg, #25f4ee 0%, #ffe066 50%, #ff7da8 100%);
+    }
+
+    .shiny-pill {
+      display: none;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #241600;
+      background: linear-gradient(135deg, #fff4a3 0%, #ffd038 50%, #ff9d2e 100%);
+      box-shadow: 0 0 16px rgba(255, 224, 102, 0.85);
+      animation: shinyPulse 1s ease-in-out infinite alternate;
+    }
+
+    .alert-card.is-shiny .shiny-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bst-pill {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: rgba(14, 10, 28, 0.72);
+      border: 1.5px solid var(--tier-color);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Center Hero: Big Sprite + Name */
+    .hero-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 4px 2px 10px 2px;
+    }
+
+    .sprite-stage {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 52%, var(--tier-glow) 0%, rgba(16, 10, 34, 0.62) 72%);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+      overflow: visible;
+    }
+
+    .poke-sprite {
+      max-width: 132px;
+      max-height: 132px;
+      min-width: 96px;
+      min-height: 96px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55));
+      will-change: transform;
+    }
+
+    .poke-sprite.is-artwork {
+      image-rendering: auto;
+      width: 132px;
+      height: 132px;
+    }
+
+    .alert-card.is-visible .poke-sprite {
+      animation:
+        monJumpIn 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+        monIdle 2.2s ease-in-out 650ms infinite;
+    }
+
+    /* Sparkle particles for Shiny / Legendary */
+    .sparkles {
+      position: absolute;
+      inset: -12px;
+      pointer-events: none;
+      display: none;
+    }
+
+    .alert-card.is-shiny .sparkles,
+    .alert-card.tier-legendary .sparkles {
+      display: block;
+    }
+
+    .spark {
+      position: absolute;
+      font-size: 20px;
+      color: #fff3a1;
+      text-shadow: 0 0 10px #ffd038, 0 0 18px #ffffff;
+      opacity: 0;
+    }
+
+    .alert-card.is-visible .spark {
+      animation: sparklePop 1.25s ease-in-out infinite;
+    }
+
+    .spark.s1 { top: 4px; left: 8px; animation-delay: 0.05s; font-size: 22px; }
+    .spark.s2 { top: 10px; right: 6px; animation-delay: 0.32s; font-size: 18px; }
+    .spark.s3 { bottom: 16px; left: 2px; animation-delay: 0.55s; font-size: 16px; }
+    .spark.s4 { bottom: 8px; right: 10px; animation-delay: 0.78s; font-size: 24px; }
+    .spark.s5 { top: 46%; left: -6px; animation-delay: 0.42s; font-size: 15px; }
+
+    /* Right side info */
+    .hero-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dex-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--tier-color);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .poke-name {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.06;
+      color: #ffffff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+      word-break: break-word;
+    }
+
+    .cry-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      height: 18px;
+    }
+
+    .cry-wave span {
+      display: block;
+      width: 4px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--tier-color);
+      opacity: 0.85;
+    }
+
+    .alert-card.is-playing-cry .cry-wave span {
+      animation: eqBar 520ms ease-in-out infinite alternate;
+    }
+    .cry-wave span:nth-child(2) { animation-delay: 90ms; }
+    .cry-wave span:nth-child(3) { animation-delay: 180ms; }
+    .cry-wave span:nth-child(4) { animation-delay: 260ms; }
+    .cry-wave span:nth-child(5) { animation-delay: 140ms; }
+
+    .cry-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: rgba(242, 238, 255, 0.82);
+      margin-left: 5px;
+    }
+
+    /* Viewer & Gift Banner */
+    .sender-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: rgba(14, 10, 30, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .gift-thumb {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .gift-thumb.is-hidden {
+      display: none;
+    }
+
+    .sender-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: rgba(246, 243, 255, 0.96);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .sender-user {
+      color: var(--tier-color);
+      font-weight: 900;
+    }
+
+    .sender-gift {
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    /* Optional Test Dock (ONLY shown when ?test=1 is in URL) */
+    .test-dock {
+      display: none;
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 50;
+      background: rgba(18, 14, 34, 0.94);
+      border: 1.5px solid rgba(165, 212, 255, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      font-size: 12px;
+    }
+
+    body.test-mode .test-dock {
+      display: block;
+    }
+
+    .test-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .test-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(113, 94, 164, 0.45);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: transform 100ms ease, background 120ms ease;
+    }
+
+    .test-btn:hover { background: rgba(140, 120, 198, 0.68); }
+    .test-btn:active { transform: scale(0.96); }
+
+    .test-status {
+      margin-top: 7px;
+      color: #a5d4ff;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes rainbowFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes auraBurst {
+      0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+      100% { opacity: 0.45; transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    @keyframes monJumpIn {
+      0%   { opacity: 0; transform: scale(0.35) translateY(26px); }
+      65%  { opacity: 1; transform: scale(1.12) translateY(-8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes monIdle {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%      { transform: translateY(-6px) scale(1.03); }
+    }
+
+    @keyframes sparklePop {
+      0%   { opacity: 0; transform: scale(0.3) rotate(0deg); }
+      45%  { opacity: 1; transform: scale(1.15) rotate(20deg); }
+      100% { opacity: 0; transform: scale(0.4) rotate(45deg); }
+    }
+
+    @keyframes shinyPulse {
+      from { transform: scale(1); filter: brightness(1); }
+      to   { transform: scale(1.05); filter: brightness(1.15); }
+    }
+
+    @keyframes eqBar {
+      0%   { height: 5px; }
+      100% { height: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="alert-card tier-common" id="alertCard" aria-live="polite">
+      <div class="burst-bg" aria-hidden="true"></div>
+
+      <div class="top-badges">
+        <div class="badge-group">
+          <span class="tier-pill" id="tierPill">Common</span>
+          <span class="shiny-pill" id="shinyPill">★ Shiny ★</span>
+        </div>
+        <span class="bst-pill" id="bstPill">BST 200</span>
+      </div>
+
+      <div class="hero-row">
+        <div class="sprite-stage">
+          <img class="poke-sprite" id="pokeSprite" alt="" />
+          <div class="sparkles" aria-hidden="true">
+            <span class="spark s1">✦</span>
+            <span class="spark s2">★</span>
+            <span class="spark s3">✦</span>
+            <span class="spark s4">★</span>
+            <span class="spark s5">✦</span>
+          </div>
+        </div>
+        <div class="hero-info">
+          <div class="dex-num" id="dexNum">#129</div>
+          <div class="poke-name" id="pokeName">Magikarp</div>
+          <div class="cry-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <em class="cry-label" id="cryLabel">Wild Cry!</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="sender-bar">
+        <img class="gift-thumb is-hidden" id="giftThumb" alt="" />
+        <div class="sender-text" id="senderText">
+          <span class="sender-user">@Viewer</span> sent <span class="sender-gift">Rose</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Interactive test bar (only visible with ?test=1) -->
+  <div class="test-dock" id="testDock">
+    <div class="test-row">
+      <button class="test-btn" data-test="tiny">1c Rose (Common)</button>
+      <button class="test-btn" data-test="small">25c Doughnut (Uncommon)</button>
+      <button class="test-btn" data-test="rare">100c Controller (Rare)</button>
+      <button class="test-btn" data-test="epic">299c Boxing Gloves (Epic)</button>
+      <button class="test-btn" data-test="legend">500c Money Gun (Legendary)</button>
+      <button class="test-btn" data-test="tip">$10 Direct Tip</button>
+      <button class="test-btn" data-test="combo">10x Rose Combo</button>
+      <button class="test-btn" data-test="spam">Spam 5x 1c Roses</button>
+      <button class="test-btn" data-test="shiny">★ Force Shiny</button>
+      <button class="test-btn" data-test="resetCd">Reset Cooldowns</button>
+    </div>
+    <div class="test-status" id="testStatus">Ready — click any button to preview sprite, cry, and cooldown behavior.</div>
+  </div>
+
+  <script src="gift-index.js"></script>
+  <script src="pokemon-bst.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // --- URL Query Options ---
+      // ?volume=0.65&duration=4.5&tinyCd=20&smallCd=10&midCd=3&comboMs=1800&shinyRate=0.04
+      // ?cry=legacy|latest&opacity=1&bgOpacity=0.94&scale=1&theme=ironmon|tiktok&align=center|left|right|bottom
+      // ?tikfinity=ws://localhost:21213|off&sb=ws://127.0.0.1:8080|off&test=1
+      const params = new URLSearchParams(window.location.search);
+
+      function numParam(name, fallback, minVal, maxVal) {
+        const raw = params.get(name);
+        if (raw === null || raw === "") return fallback;
+        const n = Number(raw);
+        if (!Number.isFinite(n)) return fallback;
+        let v = n;
+        if (minVal !== undefined) v = Math.max(minVal, v);
+        if (maxVal !== undefined) v = Math.min(maxVal, v);
+        return v;
+      }
+
+      function opacityParam(name, fallback, minVal) {
+        const raw = params.get(name);
+        if (raw === null || raw === "") return fallback;
+        let n = Number(raw);
+        if (!Number.isFinite(n)) return fallback;
+        if (n > 1) n = n / 100;
+        return Math.max(minVal, Math.min(1, n));
+      }
+
+      const CONFIG = {
+        volume: opacityParam("volume", 0.65, 0),
+        durationMs: Math.round(numParam("duration", 4.5, 1.5, 20) * 1000),
+        comboWaitMs: Math.round(numParam("comboMs", 1800, 0, 8000)),
+        maxQueue: Math.round(numParam("maxQueue", 6, 1, 25)),
+        baseShinyRate: numParam("shinyRate", 0.04, 0, 1),
+        cryStyle: (params.get("cry") || "legacy").toLowerCase() === "latest" ? "latest" : "legacy",
+        imageBase: "../TTGifts/gifts/",
+        tikfinityWs: params.get("tikfinity") !== null ? params.get("tikfinity") : "ws://localhost:21213/",
+        streamerBotWs: params.get("sb") !== null ? params.get("sb") : "ws://127.0.0.1:8080/",
+        testMode: params.get("test") === "1" || params.get("test") === "true"
+      };
+
+      // Tier table: gift coin value -> BST range + cooldowns + shiny multiplier
+      // (USD tips convert at $1 = 100 coins; Twitch bits convert 1:1)
+      const TIERS = [
+        {
+          id: "common",
+          label: "Common",
+          minCoins: 1,
+          maxCoins: 9,
+          minBst: 180,
+          maxBst: 310,
+          globalCooldownMs: Math.round(numParam("tinyCd", 20, 0, 300) * 1000),
+          userCooldownMs: Math.round(numParam("tinyUserCd", 30, 0, 600) * 1000),
+          shinyBonus: 0,
+          priority: 1
+        },
+        {
+          id: "uncommon",
+          label: "Uncommon",
+          minCoins: 10,
+          maxCoins: 49,
+          minBst: 311,
+          maxBst: 425,
+          globalCooldownMs: Math.round(numParam("smallCd", 10, 0, 300) * 1000),
+          userCooldownMs: Math.round(numParam("smallUserCd", 15, 0, 600) * 1000),
+          shinyBonus: 0.01,
+          priority: 2
+        },
+        {
+          id: "rare",
+          label: "Rare",
+          minCoins: 50,
+          maxCoins: 199,
+          minBst: 426,
+          maxBst: 525,
+          globalCooldownMs: Math.round(numParam("midCd", 3, 0, 300) * 1000),
+          userCooldownMs: 0,
+          shinyBonus: 0.03,
+          priority: 3
+        },
+        {
+          id: "epic",
+          label: "Epic",
+          minCoins: 200,
+          maxCoins: 499,
+          minBst: 526,
+          maxBst: 599,
+          globalCooldownMs: 0,
+          userCooldownMs: 0,
+          shinyBonus: 0.06,
+          priority: 4
+        },
+        {
+          id: "legendary",
+          label: "Legendary",
+          minCoins: 500,
+          maxCoins: Infinity,
+          minBst: 600,
+          maxBst: 720,
+          globalCooldownMs: 0,
+          userCooldownMs: 0,
+          shinyBonus: 0.11,
+          priority: 5
+        }
+      ];
+
+      // Apply visual URL flags
+      const qScale = numParam("scale", 1, 0.25, 3);
+      const qOpacity = opacityParam("opacity", 1, 0.05);
+      const qBgOpacity = params.get("bgOpacity") !== null || params.get("bgopacity") !== null
+        ? opacityParam(params.get("bgOpacity") !== null ? "bgOpacity" : "bgopacity", 0.94, 0)
+        : null;
+      const theme = (params.get("theme") || "ironmon").toLowerCase();
+      const align = (params.get("align") || "center").toLowerCase();
+
+      document.documentElement.style.setProperty("--scale", String(qScale));
+      document.documentElement.style.setProperty("--alert-opacity", String(qOpacity));
+      if (qBgOpacity !== null) {
+        document.documentElement.style.setProperty("--panel-alpha-top", String(qBgOpacity));
+        document.documentElement.style.setProperty("--panel-alpha-bot", String(Math.min(1, qBgOpacity + 0.03)));
+      }
+      if (theme === "tiktok" || theme === "dark") document.body.classList.add("theme-tiktok");
+      if (align === "left") document.body.classList.add("align-left");
+      else if (align === "right") document.body.classList.add("align-right");
+      else if (align === "bottom") document.body.classList.add("align-bottom");
+      if (CONFIG.testMode) document.body.classList.add("test-mode");
+
+      // DOM refs
+      const alertCard = document.getElementById("alertCard");
+      const tierPill = document.getElementById("tierPill");
+      const bstPill = document.getElementById("bstPill");
+      const pokeSprite = document.getElementById("pokeSprite");
+      const dexNum = document.getElementById("dexNum");
+      const pokeName = document.getElementById("pokeName");
+      const cryLabel = document.getElementById("cryLabel");
+      const giftThumb = document.getElementById("giftThumb");
+      const senderText = document.getElementById("senderText");
+      const testStatus = document.getElementById("testStatus");
+
+      // Pokemon pool
+      const POKEMON_LIST = Array.isArray(window.POKEMON_BST_DATA) && window.POKEMON_BST_DATA.length
+        ? window.POKEMON_BST_DATA
+        : [
+            { id: 129, name: "Magikarp", bst: 200 },
+            { id: 25, name: "Pikachu", bst: 300 },
+            { id: 94, name: "Gengar", bst: 500 },
+            { id: 149, name: "Dragonite", bst: 600 },
+            { id: 384, name: "Rayquaza", bst: 680 }
+          ];
+
+      // State for anti-spam cooldowns, combo aggregation, and sequential queue
+      const tierLastPlayedAt = {};
+      const userTierLastPlayedAt = {};
+      const seenEventIds = new Map();
+      const pendingCombos = new Map();
+      const alertQueue = [];
+      let isShowing = false;
+      let activeAudio = null;
+      let audioCtx = null;
+      let lastRolledPokemonId = 0;
+      const wsStatus = { tikfinity: "off", sb: "off" };
+
+      function logStatus(msg) {
+        if (CONFIG.testMode && testStatus) {
+          testStatus.textContent =
+            "[TF:" + wsStatus.tikfinity + " | SB:" + wsStatus.sb + " | Q:" + alertQueue.length + "] " + msg;
+        }
+      }
+
+      function normalizeName(name) {
+        return String(name || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[_\-]+/g, " ")
+          .replace(/[^a-z0-9\s]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function resolveGiftIcon(giftName, remoteUrl) {
+        const index = window.TIKTOK_GIFT_INDEX || {};
+        const key = normalizeName(giftName);
+        if (key && index[key]) {
+          return CONFIG.imageBase + index[key];
+        }
+        if (key) {
+          const singular = key.endsWith("s") ? key.slice(0, -1) : key + "s";
+          if (index[singular]) return CONFIG.imageBase + index[singular];
+        }
+        if (remoteUrl && /^https?:\/\//i.test(remoteUrl)) {
+          return remoteUrl;
+        }
+        return null;
+      }
+
+      function getTierForCoins(coins) {
+        const c = Math.max(1, Number(coins) || 1);
+        for (let i = TIERS.length - 1; i >= 0; i--) {
+          if (c >= TIERS[i].minCoins) return TIERS[i];
+        }
+        return TIERS[0];
+      }
+
+      function pickPokemonForTier(tier) {
+        let pool = POKEMON_LIST.filter(function (p) {
+          return p.bst >= tier.minBst && p.bst <= tier.maxBst;
+        });
+        if (!pool.length) pool = POKEMON_LIST;
+        // Avoid picking the exact same Pokemon twice in a row when pool > 1
+        let pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1 && pick.id === lastRolledPokemonId) {
+          pick = pool[(pool.indexOf(pick) + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length];
+        }
+        lastRolledPokemonId = pick.id;
+        return pick;
+      }
+
+      // --- Audio Playback (Authentic Gen 3/Latest PokeAPI Cries + WebAudio Shiny Chime) ---
+      function playShinyChime() {
+        if (CONFIG.volume <= 0) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const notes = [1046.5, 1318.5, 1568.0, 2093.0]; // C6 E6 G6 C7
+          notes.forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.075);
+            gain.gain.exponentialRampToValueAtTime(Math.max(0.01, CONFIG.volume * 0.22), now + idx * 0.075 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.075 + 0.32);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.075);
+            osc.stop(now + idx * 0.075 + 0.35);
+          });
+        } catch (e) {
+          // Ignore browser autoplay errors before user gesture
+        }
+      }
+
+      function playFallbackSynthCry(pokemonId) {
+        if (CONFIG.volume <= 0) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const base = 260 + ((pokemonId * 37) % 420);
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.45, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(base * 0.8, now + 0.34);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.01, CONFIG.volume * 0.14), now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } catch (e) {}
+      }
+
+      function playPokemonCry(pokemonId) {
+        if (activeAudio) {
+          try { activeAudio.pause(); } catch (e) {}
+          activeAudio = null;
+        }
+        if (CONFIG.volume <= 0) return;
+
+        const primary =
+          "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/" +
+          CONFIG.cryStyle + "/" + pokemonId + ".ogg";
+        const secondary =
+          "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/" +
+          (CONFIG.cryStyle === "legacy" ? "latest" : "legacy") + "/" + pokemonId + ".ogg";
+
+        const audio = new Audio();
+        audio.volume = CONFIG.volume;
+        audio.crossOrigin = "anonymous";
+        activeAudio = audio;
+
+        let triedSecondary = false;
+        audio.onplay = function () {
+          alertCard.classList.add("is-playing-cry");
+        };
+        audio.onended = function () {
+          alertCard.classList.remove("is-playing-cry");
+        };
+        audio.onerror = function () {
+          if (!triedSecondary) {
+            triedSecondary = true;
+            audio.src = secondary;
+            audio.play().catch(function () { playFallbackSynthCry(pokemonId); });
+          } else {
+            alertCard.classList.remove("is-playing-cry");
+            playFallbackSynthCry(pokemonId);
+          }
+        };
+        audio.src = primary;
+        audio.play().catch(function () {
+          // If autoplay blocked or offline
+          alertCard.classList.remove("is-playing-cry");
+        });
+      }
+
+      function loadPokemonSprite(pokemonId, isShiny) {
+        pokeSprite.classList.remove("is-artwork");
+        const urls = isShiny
+          ? [
+              "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/" + pokemonId + ".gif",
+              "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/" + pokemonId + ".png",
+              "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/" + pokemonId + ".png"
+            ]
+          : [
+              "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/" + pokemonId + ".gif",
+              "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + pokemonId + ".png",
+              "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" + pokemonId + ".png"
+            ];
+
+        let attempt = 0;
+        pokeSprite.onerror = function () {
+          attempt++;
+          if (attempt < urls.length) {
+            if (urls[attempt].indexOf("official-artwork") !== -1) {
+              pokeSprite.classList.add("is-artwork");
+            }
+            pokeSprite.src = urls[attempt];
+          }
+        };
+        pokeSprite.src = urls[0];
+      }
+
+      // --- Anti-Spam Cooldown + Priority Queue ---
+      function isOnCooldown(tier, userKey, nowMs) {
+        if (tier.globalCooldownMs > 0) {
+          const lastG = tierLastPlayedAt[tier.id] || 0;
+          if (nowMs - lastG < tier.globalCooldownMs) {
+            return {
+              blocked: true,
+              reason: tier.label + " global cooldown (" + Math.ceil((tier.globalCooldownMs - (nowMs - lastG)) / 1000) + "s left)"
+            };
+          }
+        }
+        if (tier.userCooldownMs > 0 && userKey) {
+          const uKey = tier.id + "|" + userKey;
+          const lastU = userTierLastPlayedAt[uKey] || 0;
+          if (nowMs - lastU < tier.userCooldownMs) {
+            return {
+              blocked: true,
+              reason: userKey + " " + tier.label + " cooldown (" + Math.ceil((tier.userCooldownMs - (nowMs - lastU)) / 1000) + "s left)"
+            };
+          }
+        }
+        return { blocked: false };
+      }
+
+      function markCooldown(tier, userKey, nowMs) {
+        if (tier.globalCooldownMs > 0) {
+          tierLastPlayedAt[tier.id] = nowMs;
+        }
+        if (tier.userCooldownMs > 0 && userKey) {
+          userTierLastPlayedAt[tier.id + "|" + userKey] = nowMs;
+        }
+      }
+
+      function enqueueAlert(evt) {
+        const now = Date.now();
+        const tier = getTierForCoins(evt.coins);
+        const userKey = normalizeName(evt.userId || evt.user || "anon");
+
+        // Bypass cooldown ONLY for direct high-priority overrides or 0s-cooldown tiers (Epic/Legendary/Tips)
+        if (!evt.bypassCooldown) {
+          const cd = isOnCooldown(tier, userKey, now);
+          if (cd.blocked) {
+            logStatus("Skipped " + evt.user + "'s " + evt.gift + " (" + evt.coins + "c): " + cd.reason);
+            return false;
+          }
+        }
+
+        // Reserve cooldown immediately when accepted so burst traffic within the same second can't slip past
+        markCooldown(tier, userKey, now);
+
+        const item = {
+          user: evt.user || "Viewer",
+          userKey: userKey,
+          gift: evt.gift || "Gift",
+          count: Math.max(1, Number(evt.count) || 1),
+          coins: Math.max(1, Number(evt.coins) || 1),
+          amountLabel: evt.amountLabel || null,
+          iconUrl: evt.iconUrl || null,
+          tier: tier,
+          forceShiny: Boolean(evt.forceShiny),
+          enqueuedAt: now
+        };
+
+        if (alertQueue.length >= CONFIG.maxQueue) {
+          // If queue is full, replace the lowest-priority queued item if this one outranks it
+          let worstIdx = -1;
+          for (let i = 0; i < alertQueue.length; i++) {
+            if (worstIdx === -1 || alertQueue[i].coins < alertQueue[worstIdx].coins) {
+              worstIdx = i;
+            }
+          }
+          if (worstIdx !== -1 && item.coins > alertQueue[worstIdx].coins) {
+            alertQueue.splice(worstIdx, 1);
+          } else {
+            logStatus("Queue full (" + CONFIG.maxQueue + "); dropped " + item.user + "'s " + item.gift);
+            return false;
+          }
+        }
+
+        alertQueue.push(item);
+        // Higher tier/coins jump ahead; FIFO within the same tier
+        alertQueue.sort(function (a, b) {
+          if (b.tier.priority !== a.tier.priority) return b.tier.priority - a.tier.priority;
+          return a.enqueuedAt - b.enqueuedAt;
+        });
+
+        logStatus("Queued " + item.user + " -> " + item.tier.label + " (" + item.coins + "c)");
+        pumpQueue();
+        return true;
+      }
+
+      // Combo aggregator: merges rapid small-gift combo ticks from the same viewer into ONE upgraded pull
+      function ingestGiftEvent(raw) {
+        const now = Date.now();
+        if (raw.eventId) {
+          // Prune old dedupe keys occasionally
+          if (seenEventIds.size > 400) {
+            for (const [k, ts] of seenEventIds.entries()) {
+              if (now - ts > 120000) seenEventIds.delete(k);
+            }
+          }
+          if (seenEventIds.has(raw.eventId)) return;
+          seenEventIds.set(raw.eventId, now);
+        }
+
+        const coins = Math.max(1, Number(raw.coins) || 1);
+        const userKey = normalizeName(raw.userId || raw.user || "anon");
+        const giftKey = normalizeName(raw.gift || "gift");
+        const comboKey = userKey + "|" + giftKey;
+
+        // Direct tips, forced tests, or big finished gifts fire immediately with zero combo delay
+        const immediate =
+          raw.immediate === true ||
+          CONFIG.comboWaitMs <= 0 ||
+          (raw.repeatEnd === true && !pendingCombos.has(comboKey) && coins >= 50);
+
+        if (immediate) {
+          if (pendingCombos.has(comboKey)) {
+            clearTimeout(pendingCombos.get(comboKey).timer);
+            pendingCombos.delete(comboKey);
+          }
+          enqueueAlert(raw);
+          return;
+        }
+
+        const existing = pendingCombos.get(comboKey);
+        if (existing) {
+          clearTimeout(existing.timer);
+          if (raw.isCumulativeCombo) {
+            // TikFinity combo updates report cumulative repeatCount
+            existing.evt.count = Math.max(existing.evt.count, Number(raw.count) || 1);
+            existing.evt.coins = Math.max(existing.evt.coins, coins);
+          } else {
+            // Independent rapid taps from same user: sum them into one upgraded pull!
+            existing.evt.count += Math.max(1, Number(raw.count) || 1);
+            existing.evt.coins += coins;
+          }
+          if (raw.iconUrl) existing.evt.iconUrl = raw.iconUrl;
+        } else {
+          pendingCombos.set(comboKey, {
+            evt: {
+              user: raw.user || "Viewer",
+              userId: raw.userId || raw.user || "anon",
+              gift: raw.gift || "Gift",
+              count: Math.max(1, Number(raw.count) || 1),
+              coins: coins,
+              amountLabel: raw.amountLabel || null,
+              iconUrl: raw.iconUrl || null,
+              forceShiny: Boolean(raw.forceShiny),
+              bypassCooldown: Boolean(raw.bypassCooldown)
+            },
+            timer: null
+          });
+        }
+
+        const entry = pendingCombos.get(comboKey);
+        const flush = function () {
+          pendingCombos.delete(comboKey);
+          enqueueAlert(entry.evt);
+        };
+
+        if (raw.repeatEnd === true) {
+          flush();
+        } else {
+          entry.timer = setTimeout(flush, CONFIG.comboWaitMs);
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function pumpQueue() {
+        if (isShowing || alertQueue.length === 0) return;
+        isShowing = true;
+        const item = alertQueue.shift();
+
+        const mon = pickPokemonForTier(item.tier);
+        const shinyChance = Math.min(0.5, CONFIG.baseShinyRate + item.tier.shinyBonus);
+        const isShiny = item.forceShiny || (CONFIG.baseShinyRate > 0 && Math.random() < shinyChance);
+
+        // Apply tier & shiny styling
+        alertCard.className = "alert-card tier-" + item.tier.id + (isShiny ? " is-shiny" : "");
+        tierPill.textContent = item.tier.label;
+        bstPill.textContent = "BST " + mon.bst;
+        dexNum.textContent = "#" + String(mon.id).padStart(3, "0");
+        pokeName.textContent = mon.name;
+        cryLabel.textContent = isShiny ? "Shiny Cry!" : "Wild Cry!";
+
+        loadPokemonSprite(mon.id, isShiny);
+
+        // Gift icon thumbnail
+        const thumbSrc = resolveGiftIcon(item.gift, item.iconUrl);
+        if (thumbSrc) {
+          giftThumb.src = thumbSrc;
+          giftThumb.classList.remove("is-hidden");
+          giftThumb.onerror = function () { giftThumb.classList.add("is-hidden"); };
+        } else {
+          giftThumb.classList.add("is-hidden");
+        }
+
+        const userLabel = escapeHtml(item.user);
+        if (item.amountLabel) {
+          senderText.innerHTML =
+            '<span class="sender-user">' + userLabel + '</span> tipped <span class="sender-gift">' +
+            escapeHtml(item.amountLabel) + "</span>";
+        } else {
+          const giftText = item.count > 1 ? (item.count + "× " + item.gift) : item.gift;
+          senderText.innerHTML =
+            '<span class="sender-user">' + userLabel + '</span> sent <span class="sender-gift">' +
+            escapeHtml(giftText) + "</span>";
+        }
+
+        // Force reflow so animations replay crisply
+        void alertCard.offsetWidth;
+        alertCard.classList.add("is-visible");
+
+        if (isShiny) {
+          playShinyChime();
+          setTimeout(function () { playPokemonCry(mon.id); }, 280);
+        } else {
+          setTimeout(function () { playPokemonCry(mon.id); }, 110);
+        }
+
+        logStatus(
+          "Showing " + (isShiny ? "★SHINY★ " : "") + mon.name + " (BST " + mon.bst + ", " +
+          item.tier.label + ") for " + item.user
+        );
+
+        // Hide after durationMs, then process next queued alert
+        setTimeout(function () {
+          alertCard.classList.remove("is-visible", "is-playing-cry");
+          alertCard.classList.add("is-leaving");
+          setTimeout(function () {
+            alertCard.classList.remove("is-leaving");
+            isShowing = false;
+            setTimeout(pumpQueue, 380);
+          }, 360);
+        }, CONFIG.durationMs);
+      }
+
+      // --- Connection 1: TikFinity Local WebSocket (ws://localhost:21213/) ---
+      function connectTikFinity() {
+        const url = CONFIG.tikfinityWs;
+        if (!url || url.toLowerCase() === "off" || url.toLowerCase() === "none") {
+          wsStatus.tikfinity = "off";
+          return;
+        }
+        wsStatus.tikfinity = "connecting";
+        let ws;
+        try {
+          ws = new WebSocket(url);
+        } catch (e) {
+          wsStatus.tikfinity = "err";
+          setTimeout(connectTikFinity, 6000);
+          return;
+        }
+
+        ws.onopen = function () {
+          wsStatus.tikfinity = "connected";
+          logStatus("Connected to TikFinity WebSocket");
+        };
+
+        ws.onmessage = function (ev) {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (!msg || msg.event !== "gift" || !msg.data) return;
+            const d = msg.data;
+            const unitCoins = Math.max(1, Number(d.diamondCount) || Number(d.coins) || 1);
+            const repeatCount = Math.max(1, Number(d.repeatCount) || 1);
+            // TikFinity giftType === 1 means streakable combo gift
+            const isStreakable = Number(d.giftType) === 1;
+            const repeatEnd = isStreakable ? Boolean(d.repeatEnd) : true;
+            const user = d.nickname || d.uniqueId || "TikTok Viewer";
+            const userId = d.userId || d.uniqueId || user;
+            const giftName = d.giftName || "TikTok Gift";
+
+            ingestGiftEvent({
+              eventId: repeatEnd && d.msgId ? ("tf-" + d.msgId + "-" + repeatCount) : null,
+              user: user,
+              userId: userId,
+              gift: giftName,
+              count: repeatCount,
+              coins: unitCoins * repeatCount,
+              iconUrl: d.giftPictureUrl || null,
+              isCumulativeCombo: isStreakable,
+              repeatEnd: repeatEnd
+            });
+          } catch (e) {}
+        };
+
+        ws.onclose = function () {
+          wsStatus.tikfinity = "retry";
+          setTimeout(connectTikFinity, 5000);
+        };
+        ws.onerror = function () {
+          try { ws.close(); } catch (e) {}
+        };
+      }
+
+      // --- Connection 2: Streamer.bot WebSocket (ws://127.0.0.1:8080/) ---
+      function connectStreamerBot() {
+        const url = CONFIG.streamerBotWs;
+        if (!url || url.toLowerCase() === "off" || url.toLowerCase() === "none") {
+          wsStatus.sb = "off";
+          return;
+        }
+        wsStatus.sb = "connecting";
+        let ws;
+        try {
+          ws = new WebSocket(url);
+        } catch (e) {
+          wsStatus.sb = "err";
+          setTimeout(connectStreamerBot, 6000);
+          return;
+        }
+
+        ws.onopen = function () {
+          wsStatus.sb = "connected";
+          logStatus("Connected to Streamer.bot WebSocket");
+          try {
+            ws.send(JSON.stringify({
+              request: "Subscribe",
+              id: "pokemon-cry-alert-sub",
+              events: {
+                General: ["Custom"],
+                Twitch: ["Cheer"],
+                StreamElements: ["Tip"],
+                Streamlabs: ["Donation"],
+                Kofi: ["Donation"],
+                DonorDrive: ["Donation"]
+              }
+            }));
+          } catch (e) {}
+        };
+
+        ws.onmessage = function (ev) {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (!msg) return;
+
+            // Direct custom JSON broadcast (CPH.WebsocketBroadcastJson)
+            if (msg.action === "pokemonCryAlert") {
+              const usd = Number(msg.amountUsd || msg.amount || 0);
+              const coins = Number(msg.coins) || (usd > 0 ? Math.round(usd * 100) : 100);
+              ingestGiftEvent({
+                eventId: msg.eventId || null,
+                user: msg.user || msg.username || "Supporter",
+                userId: msg.userId || msg.user || "supporter",
+                gift: msg.gift || "Tip",
+                count: Number(msg.count) || 1,
+                coins: coins,
+                amountLabel: usd > 0 ? ("$" + (Number.isInteger(usd) ? usd : usd.toFixed(2))) : null,
+                forceShiny: Boolean(msg.forceShiny),
+                immediate: true,
+                bypassCooldown: usd >= 2 || coins >= 200
+              });
+              return;
+            }
+
+            if (!msg.event || !msg.data) return;
+            const src = msg.event.source;
+            const typ = msg.event.type;
+            const d = msg.data;
+
+            // General.Custom payload from Streamer.bot
+            if (src === "General" && typ === "Custom") {
+              const payload = typeof d.data === "string" ? JSON.parse(d.data) : (d.data || d);
+              if (payload && payload.action === "pokemonCryAlert") {
+                const usd = Number(payload.amountUsd || payload.amount || 0);
+                const coins = Number(payload.coins) || (usd > 0 ? Math.round(usd * 100) : 100);
+                ingestGiftEvent({
+                  eventId: payload.eventId || null,
+                  user: payload.user || payload.username || "Supporter",
+                  userId: payload.userId || payload.user || "supporter",
+                  gift: payload.gift || "Tip",
+                  coins: coins,
+                  amountLabel: usd > 0 ? ("$" + (Number.isInteger(usd) ? usd : usd.toFixed(2))) : null,
+                  forceShiny: Boolean(payload.forceShiny),
+                  immediate: true,
+                  bypassCooldown: usd >= 2 || coins >= 200
+                });
+              }
+              return;
+            }
+
+            // Twitch Cheers (1 bit = 1 coin)
+            if (src === "Twitch" && typ === "Cheer") {
+              const bits = Number(d.message && d.message.bits) || Number(d.bits) || 1;
+              const user = (d.message && (d.message.displayName || d.message.username)) || d.userName || "Twitch Viewer";
+              ingestGiftEvent({
+                eventId: d.message && d.message.msgId ? ("tw-cheer-" + d.message.msgId) : null,
+                user: user,
+                userId: user,
+                gift: bits + " Bits",
+                coins: bits,
+                immediate: true,
+                bypassCooldown: bits >= 200
+              });
+              return;
+            }
+
+            // Direct Tips / Donations ($1 = 100 coins)
+            if (typ === "Tip" || typ === "Donation") {
+              const amt = Number(d.amount) || Number(d.formattedAmount && String(d.formattedAmount).replace(/[^0-9.]/g, "")) || 1;
+              const user = d.username || d.from || d.name || "Supporter";
+              const label = d.formattedAmount || ("$" + (Number.isInteger(amt) ? amt : amt.toFixed(2)));
+              ingestGiftEvent({
+                eventId: d.id ? ("tip-" + src + "-" + d.id) : null,
+                user: user,
+                userId: user,
+                gift: "Tip",
+                coins: Math.max(10, Math.round(amt * 100)),
+                amountLabel: label,
+                immediate: true,
+                bypassCooldown: amt >= 2
+              });
+            }
+          } catch (e) {}
+        };
+
+        ws.onclose = function () {
+          wsStatus.sb = "retry";
+          setTimeout(connectStreamerBot, 5000);
+        };
+        ws.onerror = function () {
+          try { ws.close(); } catch (e) {}
+        };
+      }
+
+      // --- Interactive Test Dock (?test=1) ---
+      if (CONFIG.testMode) {
+        document.getElementById("testDock").addEventListener("click", function (ev) {
+          const btn = ev.target.closest("[data-test]");
+          if (!btn) return;
+          const mode = btn.getAttribute("data-test");
+          if (mode === "tiny") {
+            ingestGiftEvent({ user: "Viewer1", gift: "Rose", coins: 1, immediate: true });
+          } else if (mode === "small") {
+            ingestGiftEvent({ user: "Viewer2", gift: "Doughnut", coins: 25, immediate: true });
+          } else if (mode === "rare") {
+            ingestGiftEvent({ user: "Viewer3", gift: "Game Controller", coins: 100, immediate: true });
+          } else if (mode === "epic") {
+            ingestGiftEvent({ user: "Viewer4", gift: "Boxing Gloves", coins: 299, immediate: true });
+          } else if (mode === "legend") {
+            ingestGiftEvent({ user: "Viewer5", gift: "Money Gun", coins: 500, immediate: true });
+          } else if (mode === "tip") {
+            ingestGiftEvent({ user: "BigSupporter", gift: "Tip", coins: 1000, amountLabel: "$10", immediate: true, bypassCooldown: true });
+          } else if (mode === "combo") {
+            // Simulate 10 rapid TikFinity combo ticks for Rose -> should merge into ONE 10c Uncommon alert!
+            for (let i = 1; i <= 10; i++) {
+              setTimeout(function (step) {
+                ingestGiftEvent({
+                  user: "ComboFan",
+                  userId: "combo-fan",
+                  gift: "Rose",
+                  count: step,
+                  coins: step,
+                  isCumulativeCombo: true,
+                  repeatEnd: step === 10
+                });
+              }, i * 110, i);
+            }
+            logStatus("Simulating 10x Rose combo ticks (merges into 1 Uncommon pull)...");
+          } else if (mode === "spam") {
+            // Simulate 5 different viewers sending 1c Roses at once -> only 1 should play; 4 blocked by tinyCd!
+            for (let i = 1; i <= 5; i++) {
+              ingestGiftEvent({ user: "Spammer" + i, userId: "spam-" + i, gift: "Rose", coins: 1, immediate: true });
+            }
+          } else if (mode === "shiny") {
+            ingestGiftEvent({ user: "LuckyFan", gift: "Money Gun", coins: 500, forceShiny: true, immediate: true, bypassCooldown: true });
+          } else if (mode === "resetCd") {
+            Object.keys(tierLastPlayedAt).forEach(function (k) { delete tierLastPlayedAt[k]; });
+            Object.keys(userTierLastPlayedAt).forEach(function (k) { delete userTierLastPlayedAt[k]; });
+            logStatus("All tier & user cooldowns cleared.");
+          }
+        });
+      }
+
+      // Expose helper for manual console / Streamer.bot browser JS testing
+      window.triggerPokemonCryAlert = ingestGiftEvent;
+
+      connectTikFinity();
+      connectStreamerBot();
+    })();
+  </script>
+</body>
+</html>

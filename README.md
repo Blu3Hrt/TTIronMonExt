@@ -74,7 +74,7 @@ python tools\deploy.py --target both --expect-client-md5 <md5> --expect-lua-md5 
 
 ## OBS Stream Overlay (`overlay/tiktok-gifts-menu.html`)
 
-Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browser Source** (check **Local file**, transparent background, recommended size `450×440` for vertical or `920×200` for horizontal).
+Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browser Source** (check **Local file**, transparent background, recommended size `540×500` for vertical or `1020×230` for horizontal).
 
 - **Cycle:** Animates in with staggered gift cards, displays for **15s** with a smooth countdown bar, animates out, and rests hidden for **45s** before hot-reloading `menu-data.js` for the next cycle.
 - **Auto-sync:** `TikTokConnect.lua` (v7.2) updates `overlay/menu-data.js` automatically on startup and whenever you save Gift Mappings in BizHawk (`TikTokConnect_OverlayMenuPath` in `Settings.ini`). Run `python tools\sync_overlay.py` anytime if you add new `.webp` files to `TTGifts\gifts\`.

@@ -386,6 +386,7 @@ local function TikTokConnect()
 		for _, m in ipairs(mappings) do
 			table.insert(itemLines, string.format('    { "gift": %s, "rewardKey": %s }', esc(m.gift), esc(m.reward)))
 		end
+		table.insert(itemLines, '    { "gift": "Any Gift / Ko-fi", "rewardKey": "CR_PokemonCryAlert" }')
 
 		local payload = table.concat({
 			"// Auto-synced by TikTokConnect.lua v" .. tostring(self.version),

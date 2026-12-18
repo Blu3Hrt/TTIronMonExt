@@ -75,6 +75,13 @@ REWARD_CATALOG: Dict[str, Dict[str, str]] = {
         "description": "Switch the tracker display language",
         "accent": "cyan",
     },
+    "CR_PokemonCryAlert": {
+        "title": "Pokémon Cry Alert",
+        "tag": "BST Scaled",
+        "description": "Spawns a random Pokémon & cry scaled to your gift!",
+        "accent": "cyan",
+        "customIcon": "pokecry",
+    },
 }
 
 DEFAULT_MAPPING_FALLBACK = (
@@ -202,6 +209,23 @@ def build_menu_payload(
         if ov.get("coins") is not None:
             item["coins"] = ov["coins"]
         items.append(item)
+
+    # Append the universal Gift / Ko-fi BST-scaled Pokemon Cry Alert card unless disabled in overrides
+    if overrides.get("includeCryAlert", True):
+        cry_ov = item_overrides.get("any gift kofi", {}) or item_overrides.get("pokemon cry alert", {})
+        cry_meta = REWARD_CATALOG["CR_PokemonCryAlert"]
+        cry_item = {
+            "gift": cry_ov.get("gift", "Any Gift / Ko-fi"),
+            "rewardKey": "CR_PokemonCryAlert",
+            "title": cry_ov.get("title", cry_meta["title"]),
+            "tag": cry_ov.get("tag", cry_meta["tag"]),
+            "description": cry_ov.get("description", cry_meta["description"]),
+            "accent": cry_ov.get("accent", cry_meta["accent"]),
+            "customIcon": cry_ov.get("customIcon", cry_meta["customIcon"]),
+        }
+        if cry_ov.get("image"):
+            cry_item["image"] = cry_ov["image"]
+        items.append(cry_item)
 
     timing = dict(overrides.get("timing") or {})
     timing.setdefault("showSeconds", show_seconds)

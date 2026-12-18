@@ -7,7 +7,7 @@ window.TIKTOK_GIFT_MENU = {
     "waitSeconds": 45.0,
     "staggerMs": 140
   },
-  "updatedAt": "2026-12-18T12:45:46Z",
+  "updatedAt": "2026-12-18T13:25:23Z",
   "items": [
     {
       "gift": "Money Gun",
@@ -32,6 +32,15 @@ window.TIKTOK_GIFT_MENU = {
       "tag": "Until Lab Exit",
       "description": "Control my starter ball until we escape the lab!",
       "accent": "gold"
+    },
+    {
+      "gift": "Any Gift / Ko-fi",
+      "rewardKey": "CR_PokemonCryAlert",
+      "title": "Pokémon Cry Alert",
+      "tag": "BST Scaled",
+      "description": "Spawns a random Pokémon & cry scaled to your gift!",
+      "accent": "cyan",
+      "customIcon": "pokecry"
     }
   ]
 };

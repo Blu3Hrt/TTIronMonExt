@@ -77,7 +77,7 @@ python tools\deploy.py --target both --expect-client-md5 <md5> --expect-lua-md5 
 
 ## OBS Stream Overlay (`overlay/tiktok-gifts-menu.html`)
 
-Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browser Source** (check **Local file**, transparent background, recommended size `540×500` for vertical or `1020×230` for horizontal).
+Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browser Source** (check **Local file**, transparent background, recommended size `540×560` for vertical or `1200×210` for horizontal).
 
 - **Cycle:** Animates in with staggered gift cards, displays for **15s** with a smooth countdown bar, animates out, and rests hidden for **45s** before hot-reloading `menu-data.js` for the next cycle.
 - **Auto-sync:** `TikTokConnect.lua` (v7.2) updates `overlay/menu-data.js` automatically on startup and whenever you save Gift Mappings in BizHawk (`TikTokConnect_OverlayMenuPath` in `Settings.ini`). Run `python tools\sync_overlay.py` anytime if you add new `.webp` files to `TTGifts\gifts\`.
@@ -90,6 +90,8 @@ Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browse
   - `?scale=1` — quick scale multiplier
   - `?opacity=0.85` (or `?opacity=85`) — overall menu opacity (`0.05`–`1` or `5`–`100`)
   - `?bgOpacity=0.6` (or `?bgOpacity=60`) — background translucency only (keeps gift icons & text 100% solid)
+  - `?tiktokSafe=1` — swaps `"Any Gift / Ko-fi"` to `"Any Gift"` for strict TikTok Live off-platform payment safety
+  - `?hideCry=1` — hides the Pokémon Cry Alert card if you only want the 3 mapped rewards
 
 ## BST-Scaled Pokémon Cry Alert (`overlay/pokemon-cry-alert.html`)
 

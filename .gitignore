@@ -13,3 +13,7 @@ __pycache__/
 *.bak*
 *.tmp
 *.log
+
+# Local TikTok gift icon packs (1,651 binary .webp files + zip archives)
+TTGifts/
+gifts_*.zip

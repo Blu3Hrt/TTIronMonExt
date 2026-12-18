@@ -8,7 +8,7 @@ Single-writer JSON transport bridge connecting **Twitch** (Streamer.bot EventSub
 d:\Coding\TTIronMonExt\
   src\
     combined_client.cs      # Streamer.bot inline C# client ("TikTok Bridge")
-    TikTokConnect.lua       # BizHawk IronMon Tracker Lua extension (v7.1)
+    TikTokConnect.lua       # BizHawk IronMon Tracker Lua extension (v7.2)
   tests\
     csharp\
       sb_api_stub.cs        # Compile-only Streamer.bot CPH API stub
@@ -18,7 +18,12 @@ d:\Coding\TTIronMonExt\
   tools\
     test.py                 # Single command: compile + run all C# & Lua tests
     deploy.py               # Unified guarded deployer for Streamer.bot & BizHawk
+    sync_overlay.py         # Generates OBS overlay gift icon index & menu data
     sb_doaction_args.py     # Manual Streamer.bot WebSocket DoAction helper
+  overlay\
+    tiktok-gifts-menu.html  # Animated OBS Browser Source menu (15s show / 45s wait)
+    gift-index.js           # Lookup index for all local TTGifts/gifts/*.webp icons
+    menu-data.js            # Active gift mappings (auto-synced by Lua & sync_overlay.py)
   lib\
     Newtonsoft.Json.dll     # Reference assembly for standalone C# builds
   docs\
@@ -66,3 +71,17 @@ python tools\deploy.py --target both --expect-client-md5 <md5> --expect-lua-md5 
   - `TT.ledger()` — owed rewards and recent history
   - `TT.apply(i, val)` / `TT.restart(i)` / `TT.cancel(i)` — resolve, extend, or drop pending gift `#i`
   - `TT.verbose(true|false)` / `TT.help()` — toggle verbose logging or print commands
+
+## OBS Stream Overlay (`overlay/tiktok-gifts-menu.html`)
+
+Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browser Source** (check **Local file**, transparent background, recommended size `450×440` for vertical or `920×200` for horizontal).
+
+- **Cycle:** Animates in with staggered gift cards, displays for **15s** with a smooth countdown bar, animates out, and rests hidden for **45s** before hot-reloading `menu-data.js` for the next cycle.
+- **Auto-sync:** `TikTokConnect.lua` (v7.2) updates `overlay/menu-data.js` automatically on startup and whenever you save Gift Mappings in BizHawk (`TikTokConnect_OverlayMenuPath` in `Settings.ini`). Run `python tools\sync_overlay.py` anytime if you add new `.webp` files to `TTGifts\gifts\`.
+- **Optional URL query parameters** (uncheck Local file and use `file:///D:/Coding/TTIronMonExt/overlay/tiktok-gifts-menu.html?...`):
+  - `?preview=1` — keeps the menu visible continuously while positioning/sizing in OBS
+  - `?show=15&wait=45` — override display and wait durations (seconds)
+  - `?layout=vertical` (default) or `?layout=horizontal`
+  - `?align=left` (default) or `?align=right`
+  - `?theme=ironmon` (default purple/cyan/pink) or `?theme=tiktok` (dark carbon)
+  - `?scale=1` — quick scale multiplier

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Gift Rewards — Stream Overlay</title>
+  <style>
+    :root {
+      /* IronMon purple palette (from Settings.ini) + TikTok cyan/pink highlights */
+      --panel-bg-top: rgba(68, 52, 112, 0.94);
+      --panel-bg-bot: rgba(39, 30, 68, 0.96);
+      --panel-border: rgba(169, 152, 218, 0.52);
+      --panel-shadow: rgba(16, 10, 34, 0.62);
+
+      --card-bg: rgba(113, 94, 164, 0.36);
+      --card-bg-hover: rgba(130, 110, 184, 0.44);
+      --card-border: rgba(182, 167, 224, 0.30);
+
+      --text-main: #ffffff;
+      --text-muted: rgba(235, 228, 255, 0.80);
+      --text-dim: rgba(215, 206, 245, 0.65);
+
+      --tt-cyan: #25f4ee;
+      --tt-pink: #fe2c55;
+      --accent-cyan: #a5d4ff;
+      --accent-pink: #ff99b4;
+      --accent-gold: #ffe670;
+      --header-rose: #f57984;
+
+      --cmd-bg: rgba(22, 16, 42, 0.66);
+      --cmd-border: rgba(165, 212, 255, 0.34);
+
+      --scale: 1;
+      --slide-x: -44px;
+      --slide-y: 0px;
+      --card-slide-x: -24px;
+      --card-slide-y: 8px;
+    }
+
+    body.theme-tiktok {
+      --panel-bg-top: rgba(22, 22, 28, 0.94);
+      --panel-bg-bot: rgba(12, 12, 16, 0.96);
+      --panel-border: rgba(255, 255, 255, 0.16);
+      --panel-shadow: rgba(0, 0, 0, 0.72);
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --cmd-bg: rgba(0, 0, 0, 0.55);
+      --cmd-border: rgba(37, 244, 238, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Outer viewport stage */
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 18px;
+    }
+
+    body.align-right .stage {
+      justify-content: flex-end;
+      --slide-x: 44px;
+      --card-slide-x: 24px;
+    }
+
+    body.layout-horizontal .stage {
+      align-items: flex-end;
+      justify-content: center;
+      --slide-x: 0px;
+      --slide-y: 36px;
+      --card-slide-x: 0px;
+      --card-slide-y: 18px;
+    }
+
+    /* Main animated panel */
+    .menu-shell {
+      position: relative;
+      width: 410px;
+      max-width: calc(100vw - 36px);
+      border-radius: 18px;
+      background: linear-gradient(155deg, var(--panel-bg-top) 0%, var(--panel-bg-bot) 100%);
+      border: 1.5px solid var(--panel-border);
+      box-shadow:
+        0 18px 42px var(--panel-shadow),
+        0 0 0 1px rgba(255, 255, 255, 0.07) inset,
+        -2px 0 18px rgba(37, 244, 238, 0.14),
+        2px 0 18px rgba(254, 44, 85, 0.14);
+      overflow: hidden;
+      transform-origin: top left;
+
+      /* Hidden resting state */
+      opacity: 0;
+      transform: translate3d(var(--slide-x), var(--slide-y), 0) scale(calc(var(--scale) * 0.96));
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.align-right .menu-shell {
+      transform-origin: top right;
+    }
+
+    body.layout-horizontal .menu-shell {
+      width: auto;
+      min-width: 640px;
+      max-width: calc(100vw - 36px);
+      transform-origin: bottom center;
+    }
+
+    .menu-shell.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(var(--scale));
+    }
+
+    .menu-shell.is-leaving {
+      opacity: 0;
+      transform: translate3d(var(--slide-x), var(--slide-y), 0) scale(calc(var(--scale) * 0.97));
+      transition:
+        opacity 420ms cubic-bezier(0.55, 0, 0.78, 0.2),
+        transform 460ms cubic-bezier(0.55, 0, 0.78, 0.2);
+    }
+
+    /* Subtle TikTok dual-tone top trim */
+    .menu-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--tt-cyan) 0%, #c8a2ff 48%, var(--tt-pink) 100%);
+      opacity: 0.95;
+    }
+
+    /* Header */
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tt-badge {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(16, 12, 30, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: -1.5px -1px 0 rgba(37, 244, 238, 0.65), 1.5px 1px 0 rgba(254, 44, 85, 0.65);
+    }
+
+    .tt-badge svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .menu-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      line-height: 1.15;
+    }
+
+    .menu-subtitle-inline {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: 0.25px;
+      margin-top: 2px;
+    }
+
+    .header-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #161028;
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, #d4beff 55%, var(--accent-pink) 100%);
+      box-shadow: 0 2px 10px rgba(37, 244, 238, 0.25);
+      flex-shrink: 0;
+    }
+
+    /* Gift cards container */
+    .gift-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px 12px 14px;
+    }
+
+    body.layout-horizontal .gift-list {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    /* Individual gift card */
+    .gift-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 10px 12px 10px 13px;
+      border-radius: 13px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+
+      /* Card accent color defaults (overridden by accent class) */
+      --card-accent: var(--accent-cyan);
+      --card-glow: rgba(165, 212, 255, 0.30);
+
+      /* Staggered entrance initial state */
+      opacity: 0;
+      transform: translate3d(var(--card-slide-x), var(--card-slide-y), 0) scale(0.95);
+      will-change: transform, opacity;
+      transition:
+        opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--enter-delay, 0ms);
+    }
+
+    body.layout-horizontal .gift-card {
+      flex: 1 1 240px;
+      min-width: 240px;
+    }
+
+    .gift-card.accent-pink {
+      --card-accent: var(--accent-pink);
+      --card-glow: rgba(254, 44, 85, 0.28);
+    }
+
+    .gift-card.accent-gold {
+      --card-accent: var(--accent-gold);
+      --card-glow: rgba(255, 230, 112, 0.28);
+    }
+
+    .gift-card.accent-cyan {
+      --card-accent: var(--accent-cyan);
+      --card-glow: rgba(37, 244, 238, 0.26);
+    }
+
+    /* Left color stripe */
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--card-accent);
+      box-shadow: 0 0 10px var(--card-glow);
+    }
+
+    /* Subtle shimmer sweep on card entrance */
+    .gift-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.14) 48%,
+        transparent 75%
+      );
+      transform: translateX(-130%);
+      pointer-events: none;
+    }
+
+    .menu-shell.is-visible .gift-card {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .menu-shell.is-visible .gift-card::after {
+      animation: sheen 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--enter-delay, 0ms) + 220ms);
+    }
+
+    .menu-shell.is-leaving .gift-card {
+      opacity: 0;
+      transform: translate3d(var(--card-slide-x), var(--card-slide-y), 0) scale(0.95);
+      transition:
+        opacity 280ms cubic-bezier(0.55, 0, 0.78, 0.2),
+        transform 320ms cubic-bezier(0.55, 0, 0.78, 0.2);
+      transition-delay: var(--exit-delay, 0ms);
+    }
+
+    /* Gift icon pedestal */
+    .icon-wrap {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 42%, var(--card-glow) 0%, rgba(20, 14, 38, 0.52) 72%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .gift-icon {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.42));
+      will-change: transform;
+    }
+
+    .menu-shell.is-visible .gift-icon {
+      animation:
+        iconPop 560ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--enter-delay, 0ms) both,
+        iconFloat 3.4s ease-in-out calc(var(--enter-delay, 0ms) + 600ms) infinite;
+    }
+
+    .gift-icon-fallback {
+      width: 34px;
+      height: 34px;
+      color: var(--card-accent);
+      opacity: 0.92;
+    }
+
+    /* Card text column */
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gift-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.48);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reward-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--card-accent);
+      background: rgba(16, 12, 32, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .reward-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--card-accent);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+      line-height: 1.22;
+    }
+
+    .reward-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .cmd-row {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-dim);
+    }
+
+    .cmd-pill {
+      display: inline-block;
+      font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--cmd-bg);
+      border: 1px solid var(--cmd-border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      letter-spacing: 0.15px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) inset;
+    }
+
+    /* Footer */
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px 11px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(14, 10, 28, 0.28);
+    }
+
+    .footer-tip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tt-cyan);
+      box-shadow: 0 0 8px var(--tt-cyan);
+      flex-shrink: 0;
+    }
+
+    .footer-timeout {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Smooth display-timer progress bar */
+    .progress-track {
+      position: relative;
+      height: 3.5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(1);
+      background: linear-gradient(90deg, var(--tt-cyan) 0%, var(--accent-gold) 52%, var(--tt-pink) 100%);
+    }
+
+    body.preview-mode .progress-track {
+      display: none;
+    }
+
+    @keyframes sheen {
+      0%   { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    @keyframes iconPop {
+      0%   { transform: scale(0.55) rotate(-10deg); opacity: 0; }
+      70%  { transform: scale(1.09) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-4px) rotate(1.8deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="menu-shell" id="menuShell" aria-live="polite">
+      <header class="menu-header">
+        <div class="header-left">
+          <div class="tt-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <div class="menu-title" id="menuTitle">TikTok Gift Rewards</div>
+            <div class="menu-subtitle-inline" id="menuSubtitleInline">Kaizo IronMon Interactive</div>
+          </div>
+        </div>
+        <span class="header-pill" id="headerCount">3 Gifts</span>
+      </header>
+
+      <div class="gift-list" id="giftList"></div>
+
+      <footer class="menu-footer">
+        <div class="footer-tip">
+          <span class="footer-dot"></span>
+          <span id="footerTip">Send a gift, then type the command in chat!</span>
+        </div>
+        <span class="footer-timeout" id="footerTimeout"></span>
+      </footer>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Local JS data files (work natively in OBS Browser Source over file:/// with zero server) -->
+  <script src="gift-index.js"></script>
+  <script src="menu-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // Built-in fallback metadata so even minimal { gift, rewardKey } mappings look great
+      const REWARD_CATALOG = {
+        CR_PickBallOnce: {
+          title: "Pick Starter Ball",
+          tag: "1 Run",
+          description: "Choose my starter ball for the next run",
+          command: "!ball left | mid | right",
+          accent: "cyan"
+        },
+        CR_PickBallUntilOut: {
+          title: "Pick Starter Ball (Until Out)",
+          tag: "Until Lab Exit",
+          description: "Control the starter ball until we make it out of the lab!",
+          command: "!ball left | mid | right",
+          accent: "gold"
+        },
+        CR_ChangeFavorite: {
+          title: "Change Favorite Pokémon",
+          tag: "Random Slot",
+          description: "Swap one of the favorite Pokémon on the tracker",
+          command: "!fav <Pokemon>",
+          accent: "pink"
+        },
+        CR_ChangeFavoriteOne: {
+          title: "Change Favorite #1",
+          tag: "Slot #1",
+          description: "Set Favorite Pokémon slot #1 on the tracker",
+          command: "!fav <Pokemon>",
+          accent: "pink"
+        },
+        CR_ChangeFavoriteTwo: {
+          title: "Change Favorite #2",
+          tag: "Slot #2",
+          description: "Set Favorite Pokémon slot #2 on the tracker",
+          command: "!fav <Pokemon>",
+          accent: "pink"
+        },
+        CR_ChangeFavoriteThree: {
+          title: "Change Favorite #3",
+          tag: "Slot #3",
+          description: "Set Favorite Pokémon slot #3 on the tracker",
+          command: "!fav <Pokemon>",
+          accent: "pink"
+        },
+        CR_ChangeTheme: {
+          title: "Change Tracker Theme",
+          tag: "Instant",
+          description: "Switch the IronMon Tracker color theme",
+          command: "!theme <Name>",
+          accent: "cyan"
+        },
+        CR_ChangeLanguage: {
+          title: "Change Language",
+          tag: "Instant",
+          description: "Switch the IronMon Tracker display language",
+          command: "!lang <Language>",
+          accent: "cyan"
+        }
+      };
+
+      const FALLBACK_MENU = {
+        title: "TikTok Gift Rewards",
+        subtitle: "Send a gift, then type the command in chat!",
+        timeoutSeconds: 90,
+        imageBase: "../TTGifts/gifts/",
+        timing: { showSeconds: 15, waitSeconds: 45, staggerMs: 140 },
+        items: [
+          { gift: "Money Gun", rewardKey: "CR_ChangeFavorite" },
+          { gift: "Game Controller", rewardKey: "CR_PickBallOnce" },
+          { gift: "Boxing Gloves", rewardKey: "CR_PickBallUntilOut" }
+        ]
+      };
+
+      // Parse URL query params for easy OBS Browser Source customization:
+      // ?show=15&wait=45&preview=1&layout=vertical|horizontal&align=left|right&theme=ironmon|tiktok&scale=1&delay=0.4
+      const params = new URLSearchParams(window.location.search);
+      const qShow = parsePositiveNumber(params.get("show"));
+      const qWait = parsePositiveNumber(params.get("wait"));
+      const qDelay = parseNonNegativeNumber(params.get("delay"));
+      const qScale = parsePositiveNumber(params.get("scale"));
+      const previewMode = params.get("preview") === "1" || params.get("preview") === "true";
+      const layout = (params.get("layout") || "vertical").toLowerCase();
+      const align = (params.get("align") || "left").toLowerCase();
+      const theme = (params.get("theme") || "ironmon").toLowerCase();
+
+      if (layout === "horizontal") document.body.classList.add("layout-horizontal");
+      if (align === "right") document.body.classList.add("align-right");
+      if (theme === "tiktok" || theme === "dark") document.body.classList.add("theme-tiktok");
+      if (previewMode) document.body.classList.add("preview-mode");
+      if (qScale !== null) {
+        document.documentElement.style.setProperty("--scale", String(qScale));
+      }
+
+      const menuShell = document.getElementById("menuShell");
+      const menuTitle = document.getElementById("menuTitle");
+      const headerCount = document.getElementById("headerCount");
+      const giftList = document.getElementById("giftList");
+      const footerTip = document.getElementById("footerTip");
+      const footerTimeout = document.getElementById("footerTimeout");
+      const progressFill = document.getElementById("progressFill");
+
+      function parsePositiveNumber(val) {
+        if (val === null || val === "") return null;
+        const n = Number(val);
+        return Number.isFinite(n) && n > 0 ? n : null;
+      }
+
+      function parseNonNegativeNumber(val) {
+        if (val === null || val === "") return null;
+        const n = Number(val);
+        return Number.isFinite(n) && n >= 0 ? n : null;
+      }
+
+      function normalizeName(name) {
+        return String(name || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[_\-]+/g, " ")
+          .replace(/[^a-z0-9\s]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function resolveGiftImage(item, imageBase) {
+        const base = imageBase || "../TTGifts/gifts/";
+        if (item.image) {
+          if (/^(https?:|file:|data:|\.\.?\/|\/)/i.test(item.image)) {
+            return item.image;
+          }
+          return base + item.image;
+        }
+        const index = window.TIKTOK_GIFT_INDEX || {};
+        const key = normalizeName(item.gift);
+        if (key && index[key]) {
+          return base + index[key];
+        }
+        // Gentle fallback: try matching without trailing 's' or substring match
+        if (key) {
+          const singular = key.endsWith("s") ? key.slice(0, -1) : key + "s";
+          if (index[singular]) return base + index[singular];
+          for (const k of Object.keys(index)) {
+            if (k === key || k.startsWith(key + " ")) {
+              return base + index[k];
+            }
+          }
+        }
+        return null;
+      }
+
+      function getMenuData() {
+        const data = window.TIKTOK_GIFT_MENU;
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          return data;
+        }
+        return FALLBACK_MENU;
+      }
+
+      function enrichItem(raw) {
+        const meta = REWARD_CATALOG[raw.rewardKey] || {
+          title: String(raw.rewardKey || "Reward").replace(/^CR_/, "").replace(/_/g, " "),
+          tag: "Reward",
+          description: "Triggers an IronMon reward",
+          command: "",
+          accent: "cyan"
+        };
+        return {
+          gift: raw.gift || "TikTok Gift",
+          rewardKey: raw.rewardKey || "",
+          title: raw.title || meta.title,
+          tag: raw.tag || meta.tag,
+          description: raw.description !== undefined ? raw.description : meta.description,
+          command: raw.command !== undefined ? raw.command : meta.command,
+          accent: raw.accent || meta.accent || "cyan",
+          image: raw.image || null,
+          coins: raw.coins
+        };
+      }
+
+      function createFallbackIconSvg() {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.classList.add("gift-icon-fallback");
+        svg.innerHTML =
+          '<polyline points="20 12 20 22 4 22 4 12"></polyline>' +
+          '<rect x="2" y="7" width="20" height="5"></rect>' +
+          '<line x1="12" y1="22" x2="12" y2="7"></line>' +
+          '<path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>' +
+          '<path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>';
+        return svg;
+      }
+
+      function renderMenu() {
+        const data = getMenuData();
+        const items = data.items.map(enrichItem);
+        const staggerMs = (data.timing && Number(data.timing.staggerMs)) || 140;
+
+        menuTitle.textContent = data.title || "TikTok Gift Rewards";
+        headerCount.textContent = items.length === 1 ? "1 Gift" : items.length + " Gifts";
+        footerTip.textContent = data.subtitle || "Send a gift, then type the command in chat!";
+        footerTimeout.textContent = data.timeoutSeconds ? (data.timeoutSeconds + "s to pick") : "";
+
+        giftList.innerHTML = "";
+        items.forEach(function (item, idx) {
+          const card = document.createElement("article");
+          card.className = "gift-card accent-" + item.accent;
+          card.style.setProperty("--enter-delay", (160 + idx * staggerMs) + "ms");
+          card.style.setProperty("--exit-delay", ((items.length - 1 - idx) * 85) + "ms");
+
+          const iconWrap = document.createElement("div");
+          iconWrap.className = "icon-wrap";
+          const imgSrc = resolveGiftImage(item, data.imageBase);
+          if (imgSrc) {
+            const img = document.createElement("img");
+            img.className = "gift-icon";
+            img.src = imgSrc;
+            img.alt = item.gift;
+            img.onerror = function () {
+              iconWrap.innerHTML = "";
+              iconWrap.appendChild(createFallbackIconSvg());
+            };
+            iconWrap.appendChild(img);
+          } else {
+            iconWrap.appendChild(createFallbackIconSvg());
+          }
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+
+          const top = document.createElement("div");
+          top.className = "card-top";
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "gift-name";
+          nameEl.textContent = item.gift;
+          top.appendChild(nameEl);
+
+          if (item.coins !== undefined && item.coins !== null) {
+            const coinTag = document.createElement("span");
+            coinTag.className = "reward-tag";
+            coinTag.textContent = item.coins + " coins";
+            top.appendChild(coinTag);
+          } else if (item.tag) {
+            const tagEl = document.createElement("span");
+            tagEl.className = "reward-tag";
+            tagEl.textContent = item.tag;
+            top.appendChild(tagEl);
+          }
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "reward-title";
+          titleEl.textContent = item.title;
+
+          body.appendChild(top);
+          body.appendChild(titleEl);
+
+          if (item.description) {
+            const descEl = document.createElement("div");
+            descEl.className = "reward-desc";
+            descEl.textContent = item.description;
+            body.appendChild(descEl);
+          }
+
+          if (item.command) {
+            const cmdRow = document.createElement("div");
+            cmdRow.className = "cmd-row";
+            const cmdLbl = document.createElement("span");
+            cmdLbl.className = "cmd-label";
+            cmdLbl.textContent = "Chat:";
+            const cmdPill = document.createElement("code");
+            cmdPill.className = "cmd-pill";
+            cmdPill.textContent = item.command;
+            cmdRow.appendChild(cmdLbl);
+            cmdRow.appendChild(cmdPill);
+            body.appendChild(cmdRow);
+          }
+
+          card.appendChild(iconWrap);
+          card.appendChild(body);
+          giftList.appendChild(card);
+        });
+
+        return items.length;
+      }
+
+      // Hot-reload menu-data.js before each show cycle so live mapping edits appear automatically in OBS.
+      function reloadMenuDataScript(done) {
+        const old = document.getElementById("dynamicMenuDataScript");
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+
+        const script = document.createElement("script");
+        script.id = "dynamicMenuDataScript";
+        script.src = "menu-data.js?t=" + Date.now();
+        let settled = false;
+        function finish() {
+          if (settled) return;
+          settled = true;
+          done();
+        }
+        script.onload = finish;
+        script.onerror = finish;
+        document.head.appendChild(script);
+        setTimeout(finish, 800);
+      }
+
+      function getTimings() {
+        const data = getMenuData();
+        const t = data.timing || {};
+        const showSec = qShow !== null ? qShow : (Number(t.showSeconds) > 0 ? Number(t.showSeconds) : 15);
+        const waitSec = qWait !== null ? qWait : (Number(t.waitSeconds) > 0 ? Number(t.waitSeconds) : 45);
+        const staggerMs = Number(t.staggerMs) > 0 ? Number(t.staggerMs) : 140;
+        return {
+          showMs: Math.round(showSec * 1000),
+          waitMs: Math.round(waitSec * 1000),
+          staggerMs: staggerMs
+        };
+      }
+
+      function runProgressBar(durationMs) {
+        progressFill.style.transition = "none";
+        progressFill.style.transform = "scaleX(1)";
+        // Force layout reflow so the linear countdown starts cleanly from 100%
+        void progressFill.offsetWidth;
+        progressFill.style.transition = "transform " + durationMs + "ms linear";
+        progressFill.style.transform = "scaleX(0)";
+      }
+
+      function startCycle() {
+        const itemCount = renderMenu();
+        const timings = getTimings();
+        const enterFinishMs = 220 + itemCount * timings.staggerMs + 320;
+        const exitFinishMs = Math.max(460, itemCount * 85 + 360);
+
+        // Reset classes cleanly before triggering entrance
+        menuShell.classList.remove("is-leaving", "is-visible");
+        void menuShell.offsetWidth;
+
+        // Animate IN
+        menuShell.classList.add("is-visible");
+
+        if (previewMode) {
+          return;
+        }
+
+        // Start display countdown bar right as the menu settles in
+        const totalVisibleMs = timings.showMs;
+        runProgressBar(totalVisibleMs);
+
+        // Hold for showSeconds (default 15s), then animate OUT
+        setTimeout(function () {
+          menuShell.classList.remove("is-visible");
+          menuShell.classList.add("is-leaving");
+
+          // Wait for exit animation to complete, then rest hidden for waitSeconds (default 45s)
+          setTimeout(function () {
+            menuShell.classList.remove("is-leaving");
+            progressFill.style.transition = "none";
+            progressFill.style.transform = "scaleX(1)";
+
+            const reloadLeadMs = Math.min(1200, Math.floor(timings.waitMs / 3));
+            const sleepBeforeReloadMs = Math.max(0, timings.waitMs - reloadLeadMs);
+
+            setTimeout(function () {
+              reloadMenuDataScript(function () {
+                setTimeout(startCycle, reloadLeadMs);
+              });
+            }, sleepBeforeReloadMs);
+          }, exitFinishMs);
+        }, Math.max(totalVisibleMs, enterFinishMs));
+      }
+
+      const initialDelayMs = qDelay !== null ? Math.round(qDelay * 1000) : 350;
+      setTimeout(startCycle, initialDelayMs);
+    })();
+  </script>
+</body>
+</html>

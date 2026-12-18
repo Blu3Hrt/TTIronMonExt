@@ -508,6 +508,21 @@ def run_suite(lua_path: Path) -> int:
         check(TT.apply(1, "right") == true and _G.TikTokPendingRewards["6006"] == nil,
             "TT.apply(1, 'right') resolves gift from Lua console")
 
+        -- 12. OBS overlay menu-data.js auto-sync (writes mappings + preserves showSeconds/waitSeconds)
+        local overlayFile = Network.Options["DataFolder"] .. "/menu-data.js"
+        local pf = io.open(overlayFile, "w")
+        pf:write('window.TIKTOK_GIFT_MENU = { "timing": { "showSeconds": 18, "waitSeconds": 42 } };\n')
+        pf:close()
+        check(ext.syncOverlayMenu(overlayFile) == true, "syncOverlayMenu writes OBS menu-data.js")
+        local rf = io.open(overlayFile, "r")
+        local menuJs = rf and rf:read("*a") or ""
+        if rf then rf:close() end
+        check(menuJs:find("window.TIKTOK_GIFT_MENU", 1, true) ~= nil
+            and menuJs:find('"gift": "Money Gun"', 1, true) ~= nil
+            and menuJs:find('"showSeconds": 18', 1, true) ~= nil
+            and menuJs:find('"waitSeconds": 42', 1, true) ~= nil,
+            "syncOverlayMenu exports active mappings and preserves existing showSeconds/waitSeconds")
+
         return passed, failed
         """
         passed, failed = lua.execute(test_script)

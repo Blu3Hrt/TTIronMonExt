@@ -1,6 +1,6 @@
 local function TikTokConnect()
 	local self = {
-		version = "7.1",
+		version = "7.2",
 		name = "TikTok Connect",
 		author = "Blu3Hrt",
 		description = "Integrates TikTok Gifts and Chat with the IronMon overlay. Replicates channel point rewards using TikTok gifts.",
@@ -335,6 +335,7 @@ local function TikTokConnect()
 		["PendingTimeout"] = { values = { "60" } },
 		["ShowStatusIcon"] = { values = { "true" } },
 		["VerboseLogs"] = { values = { "false" } },
+		["OverlayMenuPath"] = { values = { "" } },
 	}
 
 	function self.getParsedMappings()
@@ -357,12 +358,79 @@ local function TikTokConnect()
 		return nil
 	end
 
+	-- Export live GiftMapping + PendingTimeout to the OBS HTML overlay (menu-data.js)
+	-- when OverlayMenuPath is configured. Preserves existing showSeconds/waitSeconds if present.
+	function self.syncOverlayMenu(customPath)
+		local targetPath = trim(customPath or (self.Settings.OverlayMenuPath and self.Settings.OverlayMenuPath:get()) or "")
+		if targetPath == "" then return false end
+
+		local showSec, waitSec = 15, 45
+		local rf = io.open(targetPath, "r")
+		if rf then
+			local existing = rf:read("*a") or ""
+			rf:close()
+			local s = tonumber(existing:match('"showSeconds"%s*:%s*(%d+%.?%d*)'))
+			local w = tonumber(existing:match('"waitSeconds"%s*:%s*(%d+%.?%d*)'))
+			if s and s > 0 then showSec = s end
+			if w and w > 0 then waitSec = w end
+		end
+
+		local function esc(s)
+			s = tostring(s or "")
+			s = s:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\r", ""):gsub("\n", "\\n")
+			return '"' .. s .. '"'
+		end
+
+		local mappings = self.getParsedMappings()
+		local itemLines = {}
+		for _, m in ipairs(mappings) do
+			table.insert(itemLines, string.format('    { "gift": %s, "rewardKey": %s }', esc(m.gift), esc(m.reward)))
+		end
+
+		local payload = table.concat({
+			"// Auto-synced by TikTokConnect.lua v" .. tostring(self.version),
+			"window.TIKTOK_GIFT_MENU = {",
+			'  "title": "TikTok Gift Rewards",',
+			'  "subtitle": "Send a gift, then type the command in chat!",',
+			string.format('  "timeoutSeconds": %d,', tonumber(self.Settings.PendingTimeout and self.Settings.PendingTimeout:get()) or 60),
+			'  "imageBase": "../TTGifts/gifts/",',
+			string.format('  "timing": { "showSeconds": %g, "waitSeconds": %g, "staggerMs": 140 },', showSec, waitSec),
+			string.format('  "updatedAt": %s,', esc(os.date("!%Y-%m-%dT%H:%M:%SZ"))),
+			'  "items": [',
+			table.concat(itemLines, ",\n"),
+			"  ]",
+			"};",
+			"",
+		}, "\n")
+
+		local tmpPath = targetPath .. ".tmp"
+		local f = io.open(tmpPath, "w")
+		if f then
+			f:write(payload)
+			f:close()
+			os.remove(targetPath)
+			if os.rename(tmpPath, targetPath) then
+				log("DBG", "Synced OBS gift menu (%d gift(s)) -> %s", #mappings, targetPath)
+				return true
+			end
+		end
+		local direct = io.open(targetPath, "w")
+		if not direct then
+			log("WARN", "Could not write OBS overlay menu file: %s", targetPath)
+			return false
+		end
+		direct:write(payload)
+		direct:close()
+		log("DBG", "Synced OBS gift menu (%d gift(s)) -> %s", #mappings, targetPath)
+		return true
+	end
+
 	for key, setting in pairs(self.Settings) do
 		setting.key = tostring(key)
 		setting.load = function(this)
 			local loadedValue = TrackerAPI.getExtensionSetting(self.settingsKey, this.key)
 			if loadedValue ~= nil then
-				if key == "GiftMapping" then
+				if key == "GiftMapping" or key == "OverlayMenuPath" then
 					this.values = { tostring(loadedValue) }
 				elseif key == "ShowStatusIcon" or key == "VerboseLogs" then
 					this.values = { tostring(loadedValue):lower() == "true" and "true" or "false" }
@@ -1298,6 +1366,7 @@ local function TikTokConnect()
 				inst.Settings.ShowStatusIcon:save()
 				inst.Settings.VerboseLogs.values = { ExternalUI.BizForms.isChecked(cbVerbose) and "true" or "false" }
 				inst.Settings.VerboseLogs:save()
+				inst.syncOverlayMenu()
 				log("INIT", "Settings saved (timeout=%ss, maps=%d, hud=%s)", newTimeout, #inst.getParsedMappings(), isShowStatusIconEnabled() and "on" or "off")
 				form:destroy()
 				onSettingsClosed()
@@ -1871,6 +1940,7 @@ local function TikTokConnect()
 	-- Tracker Lifecycle
 	function self.startup()
 		for _, setting in pairs(self.Settings) do setting:load() end
+		self.syncOverlayMenu()
 		EventHandler.addNewEvent(self.tikTokGiftEvent)
 		EventHandler.addNewEvent(self.tikTokChatEvent)
 

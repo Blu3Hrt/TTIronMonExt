@@ -85,3 +85,5 @@ Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browse
   - `?align=left` (default) or `?align=right`
   - `?theme=ironmon` (default purple/cyan/pink) or `?theme=tiktok` (dark carbon)
   - `?scale=1` — quick scale multiplier
+  - `?opacity=0.85` (or `?opacity=85`) — overall menu opacity (`0.05`–`1` or `5`–`100`)
+  - `?bgOpacity=0.6` (or `?bgOpacity=60`) — background translucency only (keeps gift icons & text 100% solid)

@@ -7,12 +7,17 @@
   <style>
     :root {
       /* IronMon purple palette (from Settings.ini) + TikTok cyan/pink highlights */
-      --panel-bg-top: rgba(62, 46, 106, 0.95);
-      --panel-bg-bot: rgba(31, 22, 58, 0.97);
+      --menu-opacity: 1;
+      --panel-alpha-top: 0.95;
+      --panel-alpha-bot: 0.97;
+      --card-alpha: 0.40;
+
+      --panel-bg-top: rgba(62, 46, 106, var(--panel-alpha-top));
+      --panel-bg-bot: rgba(31, 22, 58, var(--panel-alpha-bot));
       --panel-border: rgba(178, 162, 226, 0.58);
       --panel-shadow: rgba(12, 7, 28, 0.70);
 
-      --card-bg: rgba(113, 94, 164, 0.40);
+      --card-bg: rgba(113, 94, 164, var(--card-alpha));
       --card-border: rgba(190, 176, 232, 0.34);
 
       --text-main: #ffffff;
@@ -32,11 +37,11 @@
     }
 
     body.theme-tiktok {
-      --panel-bg-top: rgba(20, 20, 26, 0.95);
-      --panel-bg-bot: rgba(10, 10, 14, 0.97);
+      --panel-bg-top: rgba(20, 20, 26, var(--panel-alpha-top));
+      --panel-bg-bot: rgba(10, 10, 14, var(--panel-alpha-bot));
       --panel-border: rgba(255, 255, 255, 0.18);
       --panel-shadow: rgba(0, 0, 0, 0.78);
-      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-bg: rgba(255, 255, 255, calc(var(--card-alpha) * 0.25));
       --card-border: rgba(255, 255, 255, 0.15);
     }
 
@@ -120,7 +125,7 @@
     }
 
     .menu-shell.is-visible {
-      opacity: 1;
+      opacity: var(--menu-opacity, 1);
       transform: translate3d(0, 0, 0) scale(var(--scale));
     }
 
@@ -533,12 +538,14 @@
       };
 
       // URL query params:
-      // ?show=15&wait=45&preview=1&layout=vertical|horizontal&align=left|right&theme=ironmon|tiktok&scale=1&delay=0.35
+      // ?show=15&wait=45&preview=1&layout=vertical|horizontal&align=left|right&theme=ironmon|tiktok&scale=1&opacity=1&bgOpacity=0.95&delay=0.35
       const params = new URLSearchParams(window.location.search);
       const qShow = parsePositiveNumber(params.get("show"));
       const qWait = parsePositiveNumber(params.get("wait"));
       const qDelay = parseNonNegativeNumber(params.get("delay"));
       const qScale = parsePositiveNumber(params.get("scale"));
+      const qOpacity = parseOpacityValue(params.get("opacity"), 0.05);
+      const qBgOpacity = parseOpacityValue(params.get("bgOpacity") || params.get("bgopacity"), 0);
       const previewMode = params.get("preview") === "1" || params.get("preview") === "true";
       const layout = (params.get("layout") || "vertical").toLowerCase();
       const align = (params.get("align") || "left").toLowerCase();
@@ -550,6 +557,23 @@
       if (previewMode) document.body.classList.add("preview-mode");
       if (qScale !== null) {
         document.documentElement.style.setProperty("--scale", String(qScale));
+      }
+
+      function applyOpacityFromConfig(data) {
+        const effOpacity = qOpacity !== null
+          ? qOpacity
+          : parseOpacityValue(data && data.opacity, 0.05);
+        if (effOpacity !== null) {
+          document.documentElement.style.setProperty("--menu-opacity", String(effOpacity));
+        }
+        const effBg = qBgOpacity !== null
+          ? qBgOpacity
+          : parseOpacityValue(data && data.bgOpacity, 0);
+        if (effBg !== null) {
+          document.documentElement.style.setProperty("--panel-alpha-top", String(effBg));
+          document.documentElement.style.setProperty("--panel-alpha-bot", String(Math.min(1, effBg + 0.03)));
+          document.documentElement.style.setProperty("--card-alpha", String(Math.min(0.85, effBg * 0.45)));
+        }
       }
 
       const menuShell = document.getElementById("menuShell");
@@ -568,6 +592,15 @@
         if (val === null || val === "") return null;
         const n = Number(val);
         return Number.isFinite(n) && n >= 0 ? n : null;
+      }
+
+      // Accepts either 0..1 (e.g. 0.8) or 1..100 percentage (e.g. 80)
+      function parseOpacityValue(val, minVal) {
+        if (val === null || val === undefined || val === "") return null;
+        let n = Number(val);
+        if (!Number.isFinite(n)) return null;
+        if (n > 1) n = n / 100;
+        return Math.max(minVal, Math.min(1, n));
       }
 
       function normalizeName(name) {
@@ -653,6 +686,7 @@
 
       function renderMenu() {
         const data = getMenuData();
+        applyOpacityFromConfig(data);
         const items = data.items.map(enrichItem);
         const staggerMs = (data.timing && Number(data.timing.staggerMs)) || 140;
 

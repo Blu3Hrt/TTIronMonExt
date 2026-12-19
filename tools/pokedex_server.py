@@ -640,6 +640,7 @@ def main() -> int:
     )
     parser.add_argument("--export-only", action="store_true", help="Export pokedex-snapshot.json and exit.")
     parser.add_argument("--publish-now", action="store_true", help="Export & git push snapshot and exit.")
+    parser.add_argument("--stop", action="store_true", help="Do a final GitHub Pages publish, then stop the running background server.")
     parser.add_argument("--log-file", type=Path, default=None, help="Redirect stdout/stderr to a log file (for pythonw background mode).")
     parser.add_argument("--pid-file", type=Path, default=None, help="Write server PID to this file while running.")
     args = parser.parse_args()
@@ -667,6 +668,31 @@ def main() -> int:
     if args.publish_now:
         res = publish_snapshot_to_git(REPO_ROOT, args.snapshot)
         print(res.get("reason", res))
+        return 0
+
+    if args.stop:
+        res = publish_snapshot_to_git(REPO_ROOT, args.snapshot)
+        print(f"[DEX] Final publish on stop: {res.get('reason', res)}")
+        pid_path = args.pid_file or (REPO_ROOT / "data" / "pokedex_server.pid")
+        stopped = False
+        if pid_path.is_file():
+            try:
+                pid_str = pid_path.read_text(encoding="utf-8").strip()
+                if pid_str.isdigit() and int(pid_str) != os.getpid():
+                    run_kw: Dict[str, Any] = {"capture_output": True, "text": True, "check": False}
+                    if _NO_WINDOW:
+                        run_kw["creationflags"] = _NO_WINDOW
+                    subprocess.run(["taskkill", "/PID", pid_str, "/F"], **run_kw)
+                    stopped = True
+            except Exception as exc:
+                print(f"[DEX] Stop warning: {exc}")
+            try:
+                pid_path.unlink(missing_ok=True)
+            except Exception:
+                pass
+        print(f"[DEX] Background server stopped={stopped}")
+        if log_handle:
+            log_handle.close()
         return 0
 
     if args.pid_file is not None:

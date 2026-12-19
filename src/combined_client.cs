@@ -1808,6 +1808,10 @@ public class CPHInline
 				: POKEDEX_PAGES_URL;
 			replyText = replyText + " — " + link;
 		}
+		else
+		{
+			replyText = replyText + " | Full Dex in bio!";
+		}
 
 		if (IsTestMode())
 		{

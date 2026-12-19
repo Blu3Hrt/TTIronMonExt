@@ -512,8 +512,8 @@ public class ClientStressTest
                 client.Execute();
                 string ttPayload;
                 lock (CPH.LogLock) { ttPayload = CPH.TikTokPushes.LastOrDefault() ?? ""; }
-                Assert(ttPayload.Contains("@Misty's Team") && !ttPayload.Contains("http://") && !ttPayload.Contains("https://"),
-                    "TikTok !dex @Misty replies via TikFinityPush without any external URL");
+                Assert(ttPayload.Contains("@Misty's Team") && ttPayload.Contains("Full Dex in bio!") && !ttPayload.Contains("http://") && !ttPayload.Contains("https://") && !ttPayload.Contains("github.io"),
+                    "TikTok !dex @Misty replies via TikFinityPush with 'Full Dex in bio!' and zero external URLs");
             }
             finally
             {

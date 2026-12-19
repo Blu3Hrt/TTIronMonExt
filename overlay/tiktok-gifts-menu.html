@@ -672,15 +672,17 @@
           accent: "cyan"
         };
         let giftLabel = raw.gift || "TikTok Gift";
+        let descText = raw.description !== undefined ? raw.description : meta.description;
         if (tiktokSafe && raw.rewardKey === "CR_PokemonCryAlert") {
           giftLabel = "Any Gift";
+          descText = "Spawns a random Pokémon & cry — Full Dex in bio!";
         }
         return {
           gift: giftLabel,
           rewardKey: raw.rewardKey || "",
           title: raw.title || meta.title,
           tag: raw.tag || meta.tag,
-          description: raw.description !== undefined ? raw.description : meta.description,
+          description: descText,
           accent: raw.accent || meta.accent || "cyan",
           image: raw.image || null,
           customIcon: raw.customIcon || meta.customIcon || null,

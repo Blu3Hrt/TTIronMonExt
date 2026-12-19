@@ -1324,7 +1324,7 @@
           return;
         }
         teamStripTitle.textContent = "Team • BST " + (Number(summary.teamBst) || 0).toLocaleString();
-        teamStripDex.textContent = "Dex " + (summary.dexCount || summary.team.length) + "/" + (summary.dexTotal || 386);
+        teamStripDex.textContent = "Dex " + (summary.dexCount || summary.team.length) + "/" + (summary.dexTotal || 386) + " • Full Dex in bio";
 
         teamSlots.innerHTML = "";
         for (let i = 0; i < 6; i++) {

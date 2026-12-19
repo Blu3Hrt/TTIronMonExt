@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:17:55Z",
+  "updatedAt": "2026-12-19T20:21:16Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 7,
+    "trainers": 6,
     "totalCatches": 13,
     "communityDex": 13,
     "totalShinies": 1
@@ -40,8 +40,8 @@
     },
     {
       "catchId": 11,
-      "trainerKey": "usofochiky",
-      "displayName": "usofochiky",
+      "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
+      "displayName": "Chiky w the Cup 🇵🇷🧜🏽‍♀️🥐",
       "pokemonId": 253,
       "name": "Grovyle",
       "bst": 405,
@@ -54,8 +54,8 @@
     },
     {
       "catchId": 10,
-      "trainerKey": "usofochiky",
-      "displayName": "usofochiky",
+      "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
+      "displayName": "Chiky w the Cup 🇵🇷🧜🏽‍♀️🥐",
       "pokemonId": 57,
       "name": "Primeape",
       "bst": 455,
@@ -199,9 +199,9 @@
       "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
       "displayName": "Chiky w the Cup 🇵🇷🧜🏽‍♀️🥐",
       "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 99,
-      "firstSeen": "2026-12-19T20:17:05Z",
+      "totalCatches": 3,
+      "totalCoins": 174,
+      "firstSeen": "2026-12-19T20:09:49Z",
       "lastSeen": "2026-12-19T20:17:05Z",
       "team": [
         {
@@ -215,14 +215,50 @@
           "coins": 99,
           "platform": "tiktok",
           "caughtAt": "2026-12-19T20:17:05Z"
+        },
+        {
+          "catchId": 11,
+          "pokemonId": 253,
+          "name": "Grovyle",
+          "bst": 405,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "TikTok Gift",
+          "coins": 25,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:09:49Z"
+        },
+        {
+          "catchId": 10,
+          "pokemonId": 57,
+          "name": "Primeape",
+          "bst": 455,
+          "isShiny": true,
+          "tier": "rare",
+          "gift": "TikTok Gift",
+          "coins": 50,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:09:49Z"
         }
       ],
-      "teamBst": 440,
-      "dexCount": 1,
+      "teamBst": 1300,
+      "dexCount": 3,
       "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
+      "shinyCount": 1,
+      "shinySpeciesCount": 1,
       "pokedex": {
+        "57": {
+          "count": 1,
+          "shiny": 1,
+          "first": "2026-12-19T20:09:49Z",
+          "last": "2026-12-19T20:09:49Z"
+        },
+        "253": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:09:49Z",
+          "last": "2026-12-19T20:09:49Z"
+        },
         "288": {
           "count": 1,
           "shiny": 0,
@@ -265,61 +301,6 @@
           "shiny": 0,
           "first": "2026-12-19T20:12:54Z",
           "last": "2026-12-19T20:12:54Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "usofochiky",
-      "displayName": "usofochiky",
-      "platform": "tiktok",
-      "totalCatches": 2,
-      "totalCoins": 75,
-      "firstSeen": "2026-12-19T20:09:49Z",
-      "lastSeen": "2026-12-19T20:09:49Z",
-      "team": [
-        {
-          "catchId": 11,
-          "pokemonId": 253,
-          "name": "Grovyle",
-          "bst": 405,
-          "isShiny": false,
-          "tier": "uncommon",
-          "gift": "TikTok Gift",
-          "coins": 25,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:09:49Z"
-        },
-        {
-          "catchId": 10,
-          "pokemonId": 57,
-          "name": "Primeape",
-          "bst": 455,
-          "isShiny": true,
-          "tier": "rare",
-          "gift": "TikTok Gift",
-          "coins": 50,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:09:49Z"
-        }
-      ],
-      "teamBst": 860,
-      "dexCount": 2,
-      "dexTotal": 386,
-      "shinyCount": 1,
-      "shinySpeciesCount": 1,
-      "pokedex": {
-        "57": {
-          "count": 1,
-          "shiny": 1,
-          "first": "2026-12-19T20:09:49Z",
-          "last": "2026-12-19T20:09:49Z"
-        },
-        "253": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:09:49Z",
-          "last": "2026-12-19T20:09:49Z"
         }
       }
     },

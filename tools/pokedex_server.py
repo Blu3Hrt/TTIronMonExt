@@ -17,6 +17,7 @@ import os
 import re
 import sqlite3
 import subprocess
+import sys
 import threading
 import time
 from contextlib import closing
@@ -33,6 +34,7 @@ DEFAULT_WEB_DIR = REPO_ROOT / "pokedex-web"
 DEFAULT_SNAPSHOT_PATH = DEFAULT_WEB_DIR / "pokedex-snapshot.json"
 DEX_TOTAL = 386
 TEAM_SIZE = 6
+_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 def utc_now_iso() -> str:
@@ -419,39 +421,27 @@ class PokedexDB:
 def publish_snapshot_to_git(repo_root: Path, snapshot_path: Path) -> Dict[str, Any]:
     """Commit & push pokedex-web/pokedex-snapshot.json if a Git remote is configured."""
     rel = str(snapshot_path.resolve().relative_to(repo_root.resolve())).replace("\\", "/")
-    remotes = subprocess.run(
-        ["git", "-C", str(repo_root), "remote"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    run_kw: Dict[str, Any] = {"capture_output": True, "text": True, "check": False}
+    if _NO_WINDOW:
+        run_kw["creationflags"] = _NO_WINDOW
+
+    remotes = subprocess.run(["git", "-C", str(repo_root), "remote"], **run_kw)
     if remotes.returncode != 0 or not remotes.stdout.strip():
         return {"pushed": False, "reason": "No Git remote configured yet (snapshot exported locally)."}
 
-    subprocess.run(["git", "-C", str(repo_root), "add", rel], capture_output=True, text=True, check=False)
-    diff = subprocess.run(
-        ["git", "-C", str(repo_root), "diff", "--cached", "--quiet", "--", rel],
-        capture_output=True,
-        check=False,
-    )
+    subprocess.run(["git", "-C", str(repo_root), "add", rel], **run_kw)
+    diff = subprocess.run(["git", "-C", str(repo_root), "diff", "--cached", "--quiet", "--", rel], **run_kw)
     if diff.returncode == 0:
         return {"pushed": False, "reason": "No new catches since last publish."}
 
     commit = subprocess.run(
         ["git", "-C", str(repo_root), "commit", "-m", f"Update Pokedex snapshot ({utc_now_iso()})", "--", rel],
-        capture_output=True,
-        text=True,
-        check=False,
+        **run_kw,
     )
     if commit.returncode != 0:
         return {"pushed": False, "reason": f"git commit failed: {commit.stderr.strip()}"}
 
-    push = subprocess.run(
-        ["git", "-C", str(repo_root), "push"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    push = subprocess.run(["git", "-C", str(repo_root), "push"], **run_kw)
     if push.returncode != 0:
         return {"pushed": False, "reason": f"git push failed: {push.stderr.strip()}"}
     return {"pushed": True, "reason": "Published snapshot to GitHub Pages."}
@@ -650,7 +640,22 @@ def main() -> int:
     )
     parser.add_argument("--export-only", action="store_true", help="Export pokedex-snapshot.json and exit.")
     parser.add_argument("--publish-now", action="store_true", help="Export & git push snapshot and exit.")
+    parser.add_argument("--log-file", type=Path, default=None, help="Redirect stdout/stderr to a log file (for pythonw background mode).")
+    parser.add_argument("--pid-file", type=Path, default=None, help="Write server PID to this file while running.")
     args = parser.parse_args()
+
+    log_handle = None
+    if args.log_file is not None:
+        args.log_file.parent.mkdir(parents=True, exist_ok=True)
+        log_handle = open(args.log_file, "a", encoding="utf-8", buffering=1)
+        sys.stdout = log_handle
+        sys.stderr = log_handle
+    elif sys.stdout is None or sys.stderr is None:
+        devnull = open(os.devnull, "w", encoding="utf-8")
+        if sys.stdout is None:
+            sys.stdout = devnull
+        if sys.stderr is None:
+            sys.stderr = devnull
 
     db = PokedexDB(args.db, args.snapshot)
     snap = db.export_snapshot(args.snapshot)
@@ -664,11 +669,22 @@ def main() -> int:
         print(res.get("reason", res))
         return 0
 
+    if args.pid_file is not None:
+        args.pid_file.parent.mkdir(parents=True, exist_ok=True)
+        args.pid_file.write_text(str(os.getpid()), encoding="utf-8")
+
     stop_evt = threading.Event()
     start_auto_publisher(db, args.snapshot, args.auto_push_minutes, stop_evt)
 
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(db, args.web_dir, args.snapshot))
-    print(f"[DEX] Viewer Pokedex Server running at http://{args.host}:{args.port}/")
+    try:
+        server = ThreadingHTTPServer((args.host, args.port), make_handler(db, args.web_dir, args.snapshot))
+    except OSError as exc:
+        print(f"[DEX] Port {args.port} already in use ({exc}); exiting.")
+        if log_handle:
+            log_handle.close()
+        return 0
+
+    print(f"[DEX] Viewer Pokedex Server running at http://{args.host}:{args.port}/ (pid={os.getpid()})")
     print(f"[DEX] SQLite DB : {args.db} ({snap['stats']['trainers']} trainers, {snap['stats']['totalCatches']} catches)")
     print(f"[DEX] Snapshot  : {args.snapshot}")
     if args.auto_push_minutes > 0:
@@ -680,6 +696,13 @@ def main() -> int:
     finally:
         stop_evt.set()
         server.server_close()
+        if args.pid_file is not None:
+            try:
+                args.pid_file.unlink(missing_ok=True)
+            except Exception:
+                pass
+        if log_handle:
+            log_handle.close()
     return 0
 
 

@@ -427,6 +427,26 @@
       display: block;
     }
 
+    .debug-pill {
+      display: none;
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 60;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(14, 10, 28, 0.88);
+      border: 1px solid rgba(165, 212, 255, 0.45);
+      color: #a5d4ff;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 11px;
+      pointer-events: none;
+    }
+
+    body.debug-mode .debug-pill {
+      display: block;
+    }
+
     .test-row {
       display: flex;
       flex-wrap: wrap;
@@ -540,6 +560,9 @@
     </section>
   </div>
 
+  <!-- Compact live connection pill (only visible with ?debug=1) -->
+  <div class="debug-pill" id="debugPill">TF: init | SB: init</div>
+
   <!-- Interactive test bar (only visible with ?test=1) -->
   <div class="test-dock" id="testDock">
     <div class="test-row">
@@ -597,9 +620,10 @@
         baseShinyRate: numParam("shinyRate", 0.04, 0, 1),
         cryStyle: (params.get("cry") || "legacy").toLowerCase() === "latest" ? "latest" : "legacy",
         imageBase: "../TTGifts/gifts/",
-        tikfinityWs: params.get("tikfinity") !== null ? params.get("tikfinity") : "ws://localhost:21213/",
+        tikfinityWs: params.get("tikfinity") !== null ? params.get("tikfinity") : "ws://127.0.0.1:21213/",
         streamerBotWs: params.get("sb") !== null ? params.get("sb") : "ws://127.0.0.1:8080/",
-        testMode: params.get("test") === "1" || params.get("test") === "true"
+        testMode: params.get("test") === "1" || params.get("test") === "true",
+        debugMode: params.get("debug") === "1" || params.get("debug") === "true"
       };
 
       // Tier table: gift coin value -> BST range + cooldowns + shiny multiplier
@@ -687,6 +711,7 @@
       else if (align === "right") document.body.classList.add("align-right");
       else if (align === "bottom") document.body.classList.add("align-bottom");
       if (CONFIG.testMode) document.body.classList.add("test-mode");
+      if (CONFIG.debugMode) document.body.classList.add("debug-mode");
 
       // DOM refs
       const alertCard = document.getElementById("alertCard");
@@ -699,6 +724,7 @@
       const giftThumb = document.getElementById("giftThumb");
       const senderText = document.getElementById("senderText");
       const testStatus = document.getElementById("testStatus");
+      const debugPill = document.getElementById("debugPill");
 
       // Pokemon pool
       const POKEMON_LIST = Array.isArray(window.POKEMON_BST_DATA) && window.POKEMON_BST_DATA.length
@@ -724,9 +750,12 @@
       const wsStatus = { tikfinity: "off", sb: "off" };
 
       function logStatus(msg) {
+        const line = "[TF:" + wsStatus.tikfinity + " | SB:" + wsStatus.sb + " | Q:" + alertQueue.length + "] " + msg;
         if (CONFIG.testMode && testStatus) {
-          testStatus.textContent =
-            "[TF:" + wsStatus.tikfinity + " | SB:" + wsStatus.sb + " | Q:" + alertQueue.length + "] " + msg;
+          testStatus.textContent = line;
+        }
+        if (CONFIG.debugMode && debugPill) {
+          debugPill.textContent = line;
         }
       }
 
@@ -1171,25 +1200,58 @@
         ws.onmessage = function (ev) {
           try {
             const msg = JSON.parse(ev.data);
-            if (!msg || msg.event !== "gift" || !msg.data) return;
+            if (!msg || !msg.data) return;
+            const evtName = String(msg.event || "").toLowerCase();
+            if (evtName !== "gift") return;
             const d = msg.data;
-            const unitCoins = Math.max(1, Number(d.diamondCount) || Number(d.coins) || 1);
-            const repeatCount = Math.max(1, Number(d.repeatCount) || 1);
-            // TikFinity giftType === 1 means streakable combo gift
-            const isStreakable = Number(d.giftType) === 1;
-            const repeatEnd = isStreakable ? Boolean(d.repeatEnd) : true;
-            const user = d.nickname || d.uniqueId || "TikTok Viewer";
-            const userId = d.userId || d.uniqueId || user;
-            const giftName = d.giftName || "TikTok Gift";
+            const u = d.user || {};
+            const gd = d.giftDetails || {};
+            const eg = d.extendedGiftInfo || {};
+            const gf = d.gift || {};
+
+            const unitCoins = Math.max(
+              1,
+              Number(d.diamondCount) ||
+              Number(gd.diamondCount) ||
+              Number(eg.diamond_count) ||
+              Number(d.coins) ||
+              1
+            );
+            const repeatCount = Math.max(
+              1,
+              Number(d.repeatCount) ||
+              Number(gf.repeat_count) ||
+              1
+            );
+            const rawGiftType = d.giftType !== undefined
+              ? d.giftType
+              : (gd.giftType !== undefined ? gd.giftType : eg.type);
+            const isStreakable = Number(rawGiftType) === 1;
+            const rawRepeatEnd = d.repeatEnd !== undefined
+              ? d.repeatEnd
+              : (gf.repeat_end !== undefined ? Boolean(gf.repeat_end) : undefined);
+            const repeatEnd = rawRepeatEnd !== undefined
+              ? Boolean(rawRepeatEnd)
+              : !isStreakable;
+
+            const user = d.nickname || u.nickname || d.uniqueId || u.uniqueId || "TikTok Viewer";
+            const userId = d.userId || d.senderUserId || u.userId || u.uniqueId || d.uniqueId || user;
+            const giftName = d.giftName || gd.giftName || eg.name || "TikTok Gift";
+            const iconUrl =
+              d.giftPictureUrl ||
+              (gd.giftImage && Array.isArray(gd.giftImage.url) && gd.giftImage.url[0]) ||
+              (eg.image && Array.isArray(eg.image.url_list) && eg.image.url_list[0]) ||
+              null;
+            const rawId = d.msgId || d.transactionId || (d.common && d.common.msgId) || null;
 
             ingestGiftEvent({
-              eventId: repeatEnd && d.msgId ? ("tf-" + d.msgId + "-" + repeatCount) : null,
+              eventId: repeatEnd && rawId ? ("tf-" + rawId + "-" + repeatCount) : null,
               user: user,
               userId: userId,
               gift: giftName,
               count: repeatCount,
               coins: unitCoins * repeatCount,
-              iconUrl: d.giftPictureUrl || null,
+              iconUrl: iconUrl,
               isCumulativeCombo: isStreakable,
               repeatEnd: repeatEnd
             });

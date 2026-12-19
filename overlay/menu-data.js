@@ -7,7 +7,7 @@ window.TIKTOK_GIFT_MENU = {
     "waitSeconds": 45.0,
     "staggerMs": 140
   },
-  "updatedAt": "2026-12-18T13:25:23Z",
+  "updatedAt": "2026-12-19T18:17:44Z",
   "items": [
     {
       "gift": "Money Gun",

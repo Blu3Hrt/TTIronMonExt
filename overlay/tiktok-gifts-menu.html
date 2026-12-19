@@ -728,9 +728,12 @@
       function renderMenu() {
         const data = getMenuData();
         applyOpacityFromConfig(data);
-        const rawItems = hideCry
-          ? data.items.filter(function (x) { return x.rewardKey !== "CR_PokemonCryAlert"; })
-          : data.items;
+        let rawItems = Array.isArray(data.items) ? data.items.slice() : [];
+        if (hideCry) {
+          rawItems = rawItems.filter(function (x) { return x.rewardKey !== "CR_PokemonCryAlert"; });
+        } else if (!rawItems.some(function (x) { return x.rewardKey === "CR_PokemonCryAlert"; })) {
+          rawItems.push({ gift: "Any Gift / Ko-fi", rewardKey: "CR_PokemonCryAlert" });
+        }
         const items = rawItems.map(enrichItem);
         const staggerMs = (data.timing && Number(data.timing.staggerMs)) || 140;
 

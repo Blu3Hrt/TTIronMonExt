@@ -549,7 +549,7 @@
           { gift: "Money Gun", rewardKey: "CR_ChangeFavorite" },
           { gift: "Game Controller", rewardKey: "CR_PickBallOnce" },
           { gift: "Boxing Gloves", rewardKey: "CR_PickBallUntilOut" },
-          { gift: "Any Gift / Ko-fi", rewardKey: "CR_PokemonCryAlert" }
+          { gift: "Any Gift / Bits / Ko-fi", rewardKey: "CR_PokemonCryAlert" }
         ]
       };
 
@@ -734,7 +734,7 @@
         if (hideCry) {
           rawItems = rawItems.filter(function (x) { return x.rewardKey !== "CR_PokemonCryAlert"; });
         } else if (!rawItems.some(function (x) { return x.rewardKey === "CR_PokemonCryAlert"; })) {
-          rawItems.push({ gift: "Any Gift / Ko-fi", rewardKey: "CR_PokemonCryAlert" });
+          rawItems.push({ gift: "Any Gift / Bits / Ko-fi", rewardKey: "CR_PokemonCryAlert" });
         }
         const items = rawItems.map(enrichItem);
         const staggerMs = (data.timing && Number(data.timing.staggerMs)) || 140;

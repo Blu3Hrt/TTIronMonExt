@@ -689,6 +689,7 @@
       <button class="test-btn" data-test="rare">100c Controller (Rare)</button>
       <button class="test-btn" data-test="epic">299c Boxing Gloves (Epic)</button>
       <button class="test-btn" data-test="legend">500c Money Gun (Legendary)</button>
+      <button class="test-btn" data-test="bits">100 Bits (Twitch)</button>
       <button class="test-btn" data-test="tip">$10 Direct Tip</button>
       <button class="test-btn" data-test="combo">10x Rose Combo</button>
       <button class="test-btn" data-test="spam">Spam 5x 1c Roses</button>
@@ -901,7 +902,31 @@
           .trim();
       }
 
-      function resolveGiftIcon(giftName, remoteUrl) {
+      function bitsGemDataUri(bits) {
+        const b = Number(bits) || 1;
+        let top = "#c8c2ee", mid = "#9d95cc", bot = "#6b6399";
+        if (b >= 10000) { top = "#ff7da8"; mid = "#fe2c55"; bot = "#991130"; }
+        else if (b >= 5000) { top = "#70b8ff"; mid = "#2b7fff"; bot = "#184699"; }
+        else if (b >= 1000) { top = "#66fff4"; mid = "#14d8cc"; bot = "#0a7c75"; }
+        else if (b >= 100) { top = "#d4a6ff"; mid = "#9146ff"; bot = "#5821b0"; }
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+          '<polygon points="32,4 56,34 32,60 8,34" fill="' + mid + '" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<polygon points="32,4 56,34 32,28" fill="' + top + '"/>' +
+          '<polygon points="32,4 8,34 32,28" fill="' + top + '" opacity="0.82"/>' +
+          '<polygon points="32,60 56,34 32,28" fill="' + bot + '"/>' +
+          '<polygon points="32,60 8,34 32,28" fill="' + bot + '" opacity="0.85"/>' +
+          "</svg>";
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function resolveGiftIcon(giftName, remoteUrl, platform, coins) {
+        if (remoteUrl && /^(https?:|data:image\/)/i.test(remoteUrl)) {
+          return remoteUrl;
+        }
+        if (platform === "twitch" && /bits/i.test(String(giftName || ""))) {
+          return bitsGemDataUri(coins);
+        }
         const index = window.TIKTOK_GIFT_INDEX || {};
         const key = normalizeName(giftName);
         if (key && index[key]) {
@@ -910,9 +935,6 @@
         if (key) {
           const singular = key.endsWith("s") ? key.slice(0, -1) : key + "s";
           if (index[singular]) return CONFIG.imageBase + index[singular];
-        }
-        if (remoteUrl && /^https?:\/\//i.test(remoteUrl)) {
-          return remoteUrl;
         }
         return null;
       }
@@ -1382,8 +1404,8 @@
           loadPokemonSprite(mon.id, isShiny);
           renderTeamStrip(summary);
 
-          // Gift icon thumbnail
-          const thumbSrc = resolveGiftIcon(item.gift, item.iconUrl);
+          // Gift / Bits icon thumbnail
+          const thumbSrc = resolveGiftIcon(item.gift, item.iconUrl, item.platform, item.coins);
           if (thumbSrc) {
             giftThumb.src = thumbSrc;
             giftThumb.classList.remove("is-hidden");
@@ -1397,6 +1419,10 @@
             senderText.innerHTML =
               '<span class="sender-user">' + userLabel + '</span> tipped <span class="sender-gift">' +
               escapeHtml(item.amountLabel) + "</span>";
+          } else if (item.platform === "twitch" && /bits/i.test(String(item.gift || ""))) {
+            senderText.innerHTML =
+              '<span class="sender-user">' + userLabel + '</span> cheered <span class="sender-gift">' +
+              escapeHtml(item.gift) + "</span>";
           } else {
             const giftText = item.count > 1 ? (item.count + "× " + item.gift) : item.gift;
             senderText.innerHTML =
@@ -1611,17 +1637,25 @@
               return;
             }
 
-            // Twitch Cheers (1 bit = 1 coin)
+            // Twitch Cheers (1 bit = 1 coin; supports both Streamer.bot v0.2 and v1.0 EventSub schemas)
             if (src === "Twitch" && typ === "Cheer") {
-              const bits = Number(d.message && d.message.bits) || Number(d.bits) || 1;
-              const user = (d.message && (d.message.displayName || d.message.username)) || d.userName || "Twitch Viewer";
+              const m = d.message || {};
+              const u = d.user || {};
+              const bits = Math.max(1, Number(d.bits) || Number(m.bits) || 1);
+              const isAnon = Boolean(d.anonymous || m.anonymous);
+              const user = isAnon
+                ? "Anonymous"
+                : (u.name || u.login || m.displayName || m.username || d.displayName || d.userName || d.username || "Twitch Viewer");
+              const userId = u.id || u.login || m.userId || m.username || user;
+              const rawMsgId = d.messageId || m.msgId || d.id || null;
               ingestGiftEvent({
-                eventId: d.message && d.message.msgId ? ("tw-cheer-" + d.message.msgId) : null,
+                eventId: rawMsgId ? ("tw-cheer-" + rawMsgId) : null,
                 user: user,
-                userId: user,
+                userId: userId,
                 platform: "twitch",
-                gift: bits + " Bits",
+                gift: bits === 1 ? "1 Bit" : (bits.toLocaleString() + " Bits"),
                 coins: bits,
+                iconUrl: bitsGemDataUri(bits),
                 immediate: true,
                 bypassCooldown: bits >= 200
               });
@@ -1673,6 +1707,8 @@
             ingestGiftEvent({ user: "TestTrainer", gift: "Boxing Gloves", coins: 299, immediate: true, isTestEvent: true });
           } else if (mode === "legend") {
             ingestGiftEvent({ user: "TestTrainer", gift: "Money Gun", coins: 500, immediate: true, isTestEvent: true });
+          } else if (mode === "bits") {
+            ingestGiftEvent({ user: "TwitchCheerer", userId: "tw-test", platform: "twitch", gift: "100 Bits", coins: 100, iconUrl: bitsGemDataUri(100), immediate: true, isTestEvent: true });
           } else if (mode === "tip") {
             ingestGiftEvent({ user: "TestTrainer", gift: "Tip", coins: 1000, amountLabel: "$10", platform: "tip", immediate: true, bypassCooldown: true, isTestEvent: true });
           } else if (mode === "combo") {

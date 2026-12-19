@@ -215,7 +215,7 @@ def build_menu_payload(
         cry_ov = item_overrides.get("any gift kofi", {}) or item_overrides.get("pokemon cry alert", {})
         cry_meta = REWARD_CATALOG["CR_PokemonCryAlert"]
         cry_item = {
-            "gift": cry_ov.get("gift", "Any Gift / Ko-fi"),
+            "gift": cry_ov.get("gift", "Any Gift / Bits / Ko-fi"),
             "rewardKey": "CR_PokemonCryAlert",
             "title": cry_ov.get("title", cry_meta["title"]),
             "tag": cry_ov.get("tag", cry_meta["tag"]),

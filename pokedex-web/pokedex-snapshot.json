@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:09:49Z",
+  "updatedAt": "2026-12-19T20:10:52Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 5,
     "totalCatches": 11,
     "communityDex": 11,
-    "totalShinies": 1
+    "totalShinies": 2
   },
   "recentCatches": [
     {
@@ -17,7 +17,7 @@
       "pokemonId": 253,
       "name": "Grovyle",
       "bst": 405,
-      "isShiny": false,
+      "isShiny": true,
       "tier": "uncommon",
       "gift": "TikTok Gift",
       "coins": 25,
@@ -181,7 +181,7 @@
           "pokemonId": 253,
           "name": "Grovyle",
           "bst": 405,
-          "isShiny": false,
+          "isShiny": true,
           "tier": "uncommon",
           "gift": "TikTok Gift",
           "coins": 25,
@@ -204,8 +204,8 @@
       "teamBst": 860,
       "dexCount": 2,
       "dexTotal": 386,
-      "shinyCount": 1,
-      "shinySpeciesCount": 1,
+      "shinyCount": 2,
+      "shinySpeciesCount": 2,
       "pokedex": {
         "57": {
           "count": 1,
@@ -215,7 +215,7 @@
         },
         "253": {
           "count": 1,
-          "shiny": 0,
+          "shiny": 1,
           "first": "2026-12-19T20:09:49Z",
           "last": "2026-12-19T20:09:49Z"
         }

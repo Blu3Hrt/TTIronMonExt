@@ -1,15 +1,43 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T19:51:40Z",
+  "updatedAt": "2026-12-19T20:01:43Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 2,
-    "totalCatches": 6,
-    "communityDex": 6,
+    "trainers": 3,
+    "totalCatches": 8,
+    "communityDex": 8,
     "totalShinies": 0
   },
   "recentCatches": [
+    {
+      "catchId": 8,
+      "trainerKey": "🇨🇴lanatyg78🇨🇴",
+      "displayName": "🇨🇴LaNatyG78🇨🇴",
+      "pokemonId": 19,
+      "name": "Rattata",
+      "bst": 253,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:57:26Z"
+    },
+    {
+      "catchId": 7,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "pokemonId": 169,
+      "name": "Crobat",
+      "bst": 535,
+      "isShiny": false,
+      "tier": "epic",
+      "gift": "Hanging Lights",
+      "coins": 398,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:51:57Z"
+    },
     {
       "catchId": 6,
       "trainerKey": "boffa",
@@ -98,14 +126,63 @@
   "trainers": [
     {
       "found": true,
+      "trainerKey": "🇨🇴lanatyg78🇨🇴",
+      "displayName": "🇨🇴LaNatyG78🇨🇴",
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-19T19:57:26Z",
+      "lastSeen": "2026-12-19T19:57:26Z",
+      "team": [
+        {
+          "catchId": 8,
+          "pokemonId": 19,
+          "name": "Rattata",
+          "bst": 253,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:57:26Z"
+        }
+      ],
+      "teamBst": 253,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "19": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:57:26Z",
+          "last": "2026-12-19T19:57:26Z"
+        }
+      }
+    },
+    {
+      "found": true,
       "trainerKey": "boffa",
       "displayName": "Boffa",
       "platform": "tiktok",
-      "totalCatches": 4,
-      "totalCoins": 13,
+      "totalCatches": 5,
+      "totalCoins": 411,
       "firstSeen": "2026-12-19T19:49:36Z",
-      "lastSeen": "2026-12-19T19:51:18Z",
+      "lastSeen": "2026-12-19T19:51:57Z",
       "team": [
+        {
+          "catchId": 7,
+          "pokemonId": 169,
+          "name": "Crobat",
+          "bst": 535,
+          "isShiny": false,
+          "tier": "epic",
+          "gift": "Hanging Lights",
+          "coins": 398,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:51:57Z"
+        },
         {
           "catchId": 6,
           "pokemonId": 60,
@@ -155,8 +232,8 @@
           "caughtAt": "2026-12-19T19:49:36Z"
         }
       ],
-      "teamBst": 1035,
-      "dexCount": 4,
+      "teamBst": 1570,
+      "dexCount": 5,
       "dexTotal": 386,
       "shinyCount": 0,
       "shinySpeciesCount": 0,
@@ -178,6 +255,12 @@
           "shiny": 0,
           "first": "2026-12-19T19:51:18Z",
           "last": "2026-12-19T19:51:18Z"
+        },
+        "169": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:51:57Z",
+          "last": "2026-12-19T19:51:57Z"
         },
         "270": {
           "count": 1,

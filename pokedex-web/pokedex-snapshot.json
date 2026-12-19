@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:11:46Z",
+  "updatedAt": "2026-12-19T20:13:26Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 5,
-    "totalCatches": 11,
-    "communityDex": 11,
-    "totalShinies": 2
+    "trainers": 6,
+    "totalCatches": 12,
+    "communityDex": 12,
+    "totalShinies": 1
   },
   "recentCatches": [
+    {
+      "catchId": 12,
+      "trainerKey": "palpablenotion",
+      "displayName": "palpablenotion",
+      "pokemonId": 360,
+      "name": "Wynaut",
+      "bst": 260,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Blu3 Dino",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:12:54Z"
+    },
     {
       "catchId": 11,
       "trainerKey": "usofochiky",
@@ -17,7 +31,7 @@
       "pokemonId": 253,
       "name": "Grovyle",
       "bst": 405,
-      "isShiny": true,
+      "isShiny": false,
       "tier": "uncommon",
       "gift": "TikTok Gift",
       "coins": 25,
@@ -168,6 +182,43 @@
   "trainers": [
     {
       "found": true,
+      "trainerKey": "palpablenotion",
+      "displayName": "palpablenotion",
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-19T20:12:54Z",
+      "lastSeen": "2026-12-19T20:12:54Z",
+      "team": [
+        {
+          "catchId": 12,
+          "pokemonId": 360,
+          "name": "Wynaut",
+          "bst": 260,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Blu3 Dino",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:12:54Z"
+        }
+      ],
+      "teamBst": 260,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "360": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:12:54Z",
+          "last": "2026-12-19T20:12:54Z"
+        }
+      }
+    },
+    {
+      "found": true,
       "trainerKey": "usofochiky",
       "displayName": "usofochiky",
       "platform": "tiktok",
@@ -181,7 +232,7 @@
           "pokemonId": 253,
           "name": "Grovyle",
           "bst": 405,
-          "isShiny": true,
+          "isShiny": false,
           "tier": "uncommon",
           "gift": "TikTok Gift",
           "coins": 25,
@@ -204,8 +255,8 @@
       "teamBst": 860,
       "dexCount": 2,
       "dexTotal": 386,
-      "shinyCount": 2,
-      "shinySpeciesCount": 2,
+      "shinyCount": 1,
+      "shinySpeciesCount": 1,
       "pokedex": {
         "57": {
           "count": 1,
@@ -215,7 +266,7 @@
         },
         "253": {
           "count": 1,
-          "shiny": 1,
+          "shiny": 0,
           "first": "2026-12-19T20:09:49Z",
           "last": "2026-12-19T20:09:49Z"
         }

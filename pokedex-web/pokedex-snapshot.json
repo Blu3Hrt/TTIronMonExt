@@ -1,15 +1,43 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:51:57Z",
+  "updatedAt": "2026-12-19T21:02:01Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 7,
-    "totalCatches": 17,
-    "communityDex": 17,
+    "trainers": 8,
+    "totalCatches": 19,
+    "communityDex": 19,
     "totalShinies": 1
   },
   "recentCatches": [
+    {
+      "catchId": 19,
+      "trainerKey": "thecrowletariat - mbb",
+      "displayName": "TheCrowletariat - MBB",
+      "pokemonId": 90,
+      "name": "Shellder",
+      "bst": 305,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T21:01:04Z"
+    },
+    {
+      "catchId": 18,
+      "trainerKey": "thecrowletariat - mbb",
+      "displayName": "TheCrowletariat - MBB",
+      "pokemonId": 281,
+      "name": "Kirlia",
+      "bst": 278,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T21:01:04Z"
+    },
     {
       "catchId": 17,
       "trainerKey": "asurahendo",
@@ -250,6 +278,61 @@
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "thecrowletariat - mbb",
+      "displayName": "TheCrowletariat - MBB",
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 2,
+      "firstSeen": "2026-12-19T21:01:04Z",
+      "lastSeen": "2026-12-19T21:01:04Z",
+      "team": [
+        {
+          "catchId": 19,
+          "pokemonId": 90,
+          "name": "Shellder",
+          "bst": 305,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T21:01:04Z"
+        },
+        {
+          "catchId": 18,
+          "pokemonId": 281,
+          "name": "Kirlia",
+          "bst": 278,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T21:01:04Z"
+        }
+      ],
+      "teamBst": 583,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "90": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T21:01:04Z",
+          "last": "2026-12-19T21:01:04Z"
+        },
+        "281": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T21:01:04Z",
+          "last": "2026-12-19T21:01:04Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "asurahendo",

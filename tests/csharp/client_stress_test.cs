@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
@@ -431,7 +434,95 @@ public class ClientStressTest
             pollerTask.Wait(TimeSpan.FromSeconds(5));
             Assert(finished, "all 8 stress worker threads finished without hanging or deadlocking");
 
-            Console.WriteLine("8. Clean Dispose() without hang:");
+            Console.WriteLine("8. !team and !dex commands (Twitch with URL, TikTok URL-free, cooldown):");
+            var mockHttp = new TcpListener(IPAddress.Loopback, 0);
+            mockHttp.Start();
+            int mockPort = ((IPEndPoint)mockHttp.LocalEndpoint).Port;
+            var mockCts = new CancellationTokenSource();
+            var mockTask = Task.Run(() => {
+                while (!mockCts.IsCancellationRequested)
+                {
+                    try
+                    {
+                        if (!mockHttp.Pending()) { Thread.Sleep(10); continue; }
+                        using (var tcp = mockHttp.AcceptTcpClient())
+                        using (var ns = tcp.GetStream())
+                        using (var reader = new StreamReader(ns, Encoding.UTF8, false, 1024, true))
+                        {
+                            string reqLine = reader.ReadLine() ?? "";
+                            while (!string.IsNullOrEmpty(reader.ReadLine())) { }
+                            string trainer = "Viewer";
+                            int idx = reqLine.IndexOf("/api/trainer/", StringComparison.Ordinal);
+                            if (idx >= 0)
+                            {
+                                string rest = reqLine.Substring(idx + "/api/trainer/".Length);
+                                int q = rest.IndexOf('?');
+                                if (q > 0) rest = rest.Substring(0, q);
+                                trainer = Uri.UnescapeDataString(rest);
+                            }
+                            string body = $"@{trainer}'s Team (BST 1200): ★Rayquaza, Gengar | Dex: 2/386 | Shinies: 1";
+                            byte[] bodyBytes = Encoding.UTF8.GetBytes(body);
+                            string header = "HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + bodyBytes.Length + "\r\nConnection: close\r\n\r\n";
+                            byte[] hdrBytes = Encoding.ASCII.GetBytes(header);
+                            ns.Write(hdrBytes, 0, hdrBytes.Length);
+                            ns.Write(bodyBytes, 0, bodyBytes.Length);
+                        }
+                    }
+                    catch { }
+                }
+            });
+            try
+            {
+                client.SetPokedexApiBaseForTest("http://127.0.0.1:" + mockPort);
+                lock (CPH.LogLock) { CPH.TwitchMessages.Clear(); CPH.TikTokPushes.Clear(); }
+
+                // Twitch !team (works even when tracker disconnected!) -> includes GitHub Pages link
+                client.args = new Dictionary<string, object>
+                {
+                    ["commandId"] = "0f58bcaf-4a93-442b-b66d-774ee5ba954d",
+                    ["userType"] = "twitch",
+                    ["user"] = "AshTwitch",
+                    ["userId"] = "tw-ash",
+                    ["rawInput"] = "!team"
+                };
+                client.Execute();
+                string twReply;
+                int twCountBefore;
+                lock (CPH.LogLock)
+                {
+                    twReply = CPH.TwitchMessages.LastOrDefault() ?? "";
+                    twCountBefore = CPH.TwitchMessages.Count;
+                }
+                Assert(twReply.Contains("@AshTwitch's Team") && twReply.Contains("https://blu3hrt.github.io/TTIronMonExt/?trainer=AshTwitch"),
+                    "Twitch !team replies with team summary and clickable GitHub Pages link");
+
+                // Immediate repeat by same Twitch user -> blocked by 5s cooldown
+                client.Execute();
+                int twCountAfter;
+                lock (CPH.LogLock) { twCountAfter = CPH.TwitchMessages.Count; }
+                Assert(twCountAfter == twCountBefore, "Twitch !team enforces 5s per-user cooldown");
+
+                // TikTok !dex @Misty -> replies via TikFinityPush with NO external URL
+                client.args = new Dictionary<string, object>
+                {
+                    ["userId"] = "tt-brock",
+                    ["nickname"] = "BrockTT",
+                    ["commandParams"] = "!dex @Misty"
+                };
+                client.Execute();
+                string ttPayload;
+                lock (CPH.LogLock) { ttPayload = CPH.TikTokPushes.LastOrDefault() ?? ""; }
+                Assert(ttPayload.Contains("@Misty's Team") && !ttPayload.Contains("http://") && !ttPayload.Contains("https://"),
+                    "TikTok !dex @Misty replies via TikFinityPush without any external URL");
+            }
+            finally
+            {
+                mockCts.Cancel();
+                mockHttp.Stop();
+                try { mockTask.Wait(1000); } catch { }
+            }
+
+            Console.WriteLine("9. Clean Dispose() without hang:");
             var disposeTask = Task.Run(() => client.Dispose());
             Assert(disposeTask.Wait(TimeSpan.FromSeconds(3)), "Dispose() returned cleanly in < 3s");
 

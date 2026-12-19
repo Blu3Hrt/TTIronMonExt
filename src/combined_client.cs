@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -30,6 +31,12 @@ public class CPHInline
 	private const int TIKTOK_MESSAGE_CAP = 140;
 	private const int TWITCH_MESSAGE_CAP = 499;
 	private const int YOUTUBE_MESSAGE_CAP = 200;
+	private const string POKEDEX_PAGES_URL = "https://blu3hrt.github.io/TTIronMonExt/";
+	private const int POKEDEX_CMD_COOLDOWN_SECONDS = 5;
+	private static readonly Regex _pokedexCmdRegex = new Regex(@"^!(team|dex|myteam|mydex)(?:\s+(.+))?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+	private string _pokedexApiBase = "http://127.0.0.1:8765";
+	private readonly object _pokedexCmdGate = new object();
+	private readonly Dictionary<string, long> _pokedexCmdCooldowns = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
 	// Internal Streamerbot Data Variables
 	private volatile bool _isConnected;
 	private volatile bool _initialized;
@@ -290,6 +297,13 @@ public class CPHInline
 			}
 			if (hasText)
 			{
+				// Handle !team / !dex directly via local Pokedex DB (works even when BizHawk is closed)
+				string ttRawText = ArgOf(localArgs, "commandParams", "message", "chatMessage", "text", "comment");
+				string ttUserId = ArgOf(localArgs, "userId", "user_id", "tiktokUserId", "uniqueId");
+				string ttNick = ArgOf(localArgs, "nickname", "userName", "user", "displayName");
+				if (TryHandlePokedexCommand(ttRawText, string.IsNullOrEmpty(ttNick) ? ttUserId : ttNick, ttUserId, PLATFORM_TIKTOK))
+					return true;
+
 				// TikTok chat: allow through when connected or within a brief seed-reset
 				// grace window measured from TS_Stop so viewers answering a gift prompt
 				// aren't dropped mid-reset.
@@ -323,6 +337,8 @@ public class CPHInline
 	public void ProcessCommandEvent(Vars vars)
 	{
 		if (vars == null) return;
+		if (TryHandlePokedexCommand(vars.RawInput, vars.User, vars.UserId, vars.UserType))
+			return;
 		Match matchesCommand = Regex.Match(vars.RawInput, _commandRegex, RegexOptions.IgnoreCase);
 		if (!matchesCommand.Success)
 			return;
@@ -1721,6 +1737,90 @@ public class CPHInline
 		}
 		return IngestTikTokChat(eventId, userId, nickname, message, "CR_TikTokChat");
 	}
+	private bool TryHandlePokedexCommand(string rawInput, string senderName, string senderId, string platform)
+	{
+		if (string.IsNullOrWhiteSpace(rawInput)) return false;
+		string cleaned = Regex.Replace(rawInput, INVISIBLE_CHAR, string.Empty).Trim();
+		Match m = _pokedexCmdRegex.Match(cleaned);
+		if (!m.Success) return false;
+
+		string whoKey = (!string.IsNullOrEmpty(platform) ? platform : "twitch") + "|" +
+			(!string.IsNullOrEmpty(senderId) ? senderId : (senderName ?? "viewer"));
+		long now = GetTime();
+		lock (_pokedexCmdGate)
+		{
+			long lastAt;
+			if (_pokedexCmdCooldowns.TryGetValue(whoKey, out lastAt) && (now - lastAt) < POKEDEX_CMD_COOLDOWN_SECONDS)
+				return true;
+			_pokedexCmdCooldowns[whoKey] = now;
+			if (_pokedexCmdCooldowns.Count > 250)
+			{
+				foreach (var k in _pokedexCmdCooldowns.Where(kv => (now - kv.Value) >= 60).Select(kv => kv.Key).ToList())
+					_pokedexCmdCooldowns.Remove(k);
+			}
+		}
+
+		string target = null;
+		if (m.Groups.Count > 2 && !string.IsNullOrWhiteSpace(m.Groups[2].Value))
+		{
+			string argPart = m.Groups[2].Value.Trim();
+			int sp = argPart.IndexOf(' ');
+			target = (sp > 0 ? argPart.Substring(0, sp) : argPart).TrimStart('@').Trim();
+		}
+		if (string.IsNullOrEmpty(target))
+			target = (senderName ?? senderId ?? "Viewer").Trim().TrimStart('@');
+		if (string.IsNullOrEmpty(target))
+			return true;
+
+		string apiBase = (_pokedexApiBase ?? "http://127.0.0.1:8765").TrimEnd('/');
+		string url = apiBase + "/api/trainer/" + Uri.EscapeDataString(target) + "?format=chat";
+		string replyText = null;
+		try
+		{
+			var req = (HttpWebRequest)WebRequest.Create(url);
+			req.Method = "GET";
+			req.Timeout = 1500;
+			req.ReadWriteTimeout = 1500;
+			req.KeepAlive = false;
+			using (var resp = (HttpWebResponse)req.GetResponse())
+			using (var stream = resp.GetResponseStream())
+			using (var reader = new StreamReader(stream, Encoding.UTF8))
+			{
+				replyText = (reader.ReadToEnd() ?? string.Empty).Trim();
+			}
+		}
+		catch (Exception ex)
+		{
+			CPH.LogWarn($"TrackerConnect: Pokedex lookup failed ({ex.GetType().Name}: {ex.Message})");
+			return true;
+		}
+
+		if (string.IsNullOrEmpty(replyText))
+			return true;
+
+		bool isTikTok = !string.IsNullOrEmpty(platform) && platform.Equals(PLATFORM_TIKTOK, StringComparison.OrdinalIgnoreCase);
+		// Include direct clickable GitHub Pages URL on Twitch/YouTube; never post URLs in TikTok chat.
+		if (!isTikTok)
+		{
+			bool hasTeam = replyText.IndexOf("hasn't caught any", StringComparison.OrdinalIgnoreCase) < 0;
+			string link = hasTeam
+				? (POKEDEX_PAGES_URL + "?trainer=" + Uri.EscapeDataString(target))
+				: POKEDEX_PAGES_URL;
+			replyText = replyText + " — " + link;
+		}
+
+		if (IsTestMode())
+		{
+			CPH.LogInfo($"TrackerConnect: TEST MODE suppressed !team/!dex reply ({platform}): {replyText}");
+			return true;
+		}
+
+		SendChatMessage(replyText, platform);
+		return true;
+	}
+#if STANDALONE
+	public void SetPokedexApiBaseForTest(string url) { _pokedexApiBase = url; }
+#endif
 	private bool TikFinityPush(string msg)
 	{
 		try

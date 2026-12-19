@@ -62,11 +62,12 @@ Deploy guarded (runs tests, checks processes are closed, backs up to `backups/`,
 python tools\deploy.py --target both --expect-client-md5 <md5> --expect-lua-md5 <md5>
 ```
 
-## Chat Commands for TikTok Gift Choices
+## Chat Commands
 
 - **Starter Ball gifts** (`Game Controller`, `Boxing Gloves`): `!ball left`, `!ball mid`, `!ball right`, or `!ball random`
 - **Favorite Pokémon gifts** (`Money Gun`): `!fav <Pokemon>` (or `!favorite <Pokemon>`)
 - **Extend timer**: `!refresh`
+- **Viewer Team & Pokédex** (Twitch & TikTok — works even when BizHawk is closed): `!team`, `!dex` (or `!team @Username` / `!dex @Username` to look up another viewer). Twitch replies include a direct link to `https://blu3hrt.github.io/TTIronMonExt/?trainer=<Name>`; TikTok replies omit external URLs for TikTok Live safety.
 
 ## In-Tracker Menu & Lua Console (`v7.1`)
 

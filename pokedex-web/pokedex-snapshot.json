@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:13:26Z",
+  "updatedAt": "2026-12-19T20:17:55Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 6,
-    "totalCatches": 12,
-    "communityDex": 12,
+    "trainers": 7,
+    "totalCatches": 13,
+    "communityDex": 13,
     "totalShinies": 1
   },
   "recentCatches": [
+    {
+      "catchId": 13,
+      "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
+      "displayName": "Chiky w the Cup 🇵🇷🧜🏽‍♀️🥐",
+      "pokemonId": 288,
+      "name": "Vigoroth",
+      "bst": 440,
+      "isShiny": false,
+      "tier": "rare",
+      "gift": "Hat and Mustache",
+      "coins": 99,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:17:05Z"
+    },
     {
       "catchId": 12,
       "trainerKey": "palpablenotion",
@@ -180,6 +194,43 @@
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
+      "displayName": "Chiky w the Cup 🇵🇷🧜🏽‍♀️🥐",
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 99,
+      "firstSeen": "2026-12-19T20:17:05Z",
+      "lastSeen": "2026-12-19T20:17:05Z",
+      "team": [
+        {
+          "catchId": 13,
+          "pokemonId": 288,
+          "name": "Vigoroth",
+          "bst": 440,
+          "isShiny": false,
+          "tier": "rare",
+          "gift": "Hat and Mustache",
+          "coins": 99,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:17:05Z"
+        }
+      ],
+      "teamBst": 440,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "288": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:17:05Z",
+          "last": "2026-12-19T20:17:05Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "palpablenotion",

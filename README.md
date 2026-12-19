@@ -20,13 +20,19 @@ d:\Coding\TTIronMonExt\
     deploy.py               # Unified guarded deployer for Streamer.bot & BizHawk
     sync_overlay.py         # Generates OBS overlay gift icon index & menu data
     build_pokemon_bst.py    # Extracts Gen 1-3 Pokemon BST dataset from PokemonData.lua
+    pokedex_server.py       # Local SQLite viewer team (6 recent) & Pokedex API + web server
+    start_pokedex_server.bat # One-click launcher for the local Pokedex server (port 8765)
     sb_doaction_args.py     # Manual Streamer.bot WebSocket DoAction helper
   overlay\
     tiktok-gifts-menu.html  # Animated OBS Browser Source menu (15s show / 45s wait)
-    pokemon-cry-alert.html  # BST-scaled Pokemon sprite + cry alert with anti-spam cooldowns
+    pokemon-cry-alert.html  # BST-scaled Pokemon sprite + cry alert + 6-mon team strip
     pokemon-bst.js          # Gen 1-3 Pokemon (#1-#386) exact National Dex ID & BST dataset
     gift-index.js           # Lookup index for all local TTGifts/gifts/*.webp icons
     menu-data.js            # Active gift mappings (auto-synced by Lua & sync_overlay.py)
+  pokedex-web\
+    index.html              # Mobile-ready Community Pokedex & 6-Pokemon Team viewer (GitHub Pages)
+    pokedex-snapshot.json   # Public JSON snapshot exported from local SQLite DB
+    pokemon-bst.js          # Gen 1-3 Pokemon dataset for static hosting
   lib\
     Newtonsoft.Json.dll     # Reference assembly for standalone C# builds
   docs\
@@ -95,7 +101,7 @@ Add `D:\Coding\TTIronMonExt\overlay\tiktok-gifts-menu.html` in OBS as a **Browse
 
 ## BST-Scaled Pokémon Cry Alert (`overlay/pokemon-cry-alert.html`)
 
-Add `D:\Coding\TTIronMonExt\overlay\pokemon-cry-alert.html` in OBS as a **Browser Source** (recommended size `520×340`; enable **Control audio via OBS** if you want a separate volume slider in OBS Mixer).
+Add `D:\Coding\TTIronMonExt\overlay\pokemon-cry-alert.html` in OBS / Meld Studio as a **Browser Source** (recommended size `520×430` to include the 6-Pokémon team strip; enable **Control audio via OBS** if you want a separate volume slider).
 
 - **Live connections (zero extra setup):**
   - Connects to **TikFinity WebSocket** (`ws://localhost:21213/`) for all TikTok gifts (including small unmapped gifts like Roses & Doughnuts).
@@ -107,4 +113,15 @@ Add `D:\Coding\TTIronMonExt\overlay\pokemon-cry-alert.html` in OBS as a **Browse
   - `200–499` coins → **Epic** (BST `526–599`) — **no cooldown**, priority queue
   - `500+` coins / `$5+` tips → **Legendary** (BST `600–720`) — **no cooldown**, priority queue
   - Rapid combo gifts (e.g., 10× Rose) are merged over a `1.8s` window into one upgraded pull.
-- **Preview & URL flags:** Open `file:///D:/Coding/TTIronMonExt/overlay/pokemon-cry-alert.html?test=1` in any browser to test every tier, shiny sparkles, cries, combo merging, and spam cooldowns. Flags: `?volume=0.65`, `?duration=4.5`, `?tinyCd=20`, `?smallCd=10`, `?midCd=3`, `?comboMs=1800`, `?shinyRate=0.04`, `?cry=legacy|latest`, `?opacity=1`, `?bgOpacity=0.94`, `?scale=1`, `?theme=ironmon|tiktok`.
+- **Preview & URL flags:** Open `file:///D:/Coding/TTIronMonExt/overlay/pokemon-cry-alert.html?test=1` in any browser to test every tier, shiny sparkles, cries, combo merging, 6-Pokémon team strip, and spam cooldowns. Flags: `?volume=0.65`, `?duration=4.5`, `?tinyCd=20`, `?smallCd=10`, `?midCd=3`, `?comboMs=1800`, `?shinyRate=0.04`, `?cry=legacy|latest`, `?opacity=1`, `?bgOpacity=0.94`, `?scale=1`, `?theme=ironmon|tiktok`, `?api=http://127.0.0.1:8765` (or `off`), `?team=0` (hide mini team strip), `?debug=1` (live WS badge).
+
+## Viewer 6-Pokémon Team Database & Free GitHub Pages Pokédex
+
+Every Pokémon caught through `pokemon-cry-alert.html` is automatically saved to a local SQLite database (`data/viewer_pokedex.db`) via `tools/pokedex_server.py`:
+
+- **Start the local DB server:** Double-click `tools\start_pokedex_server.bat` (or run `python tools\pokedex_server.py --port 8765`).
+  - Live catches record to `POST http://127.0.0.1:8765/api/catch` and return the viewer's **6 most recent Pokémon (active team)**, **Team BST**, and **`★ NEW DEX!`** status directly to the alert overlay.
+  - Browse locally anytime at `http://127.0.0.1:8765/` (shows leaderboards, every viewer's 6-Pokémon team, and full 386-species Pokédex with clickable cries).
+- **Host online for \$0/month on GitHub Pages (24/7 even when your PC is off):**
+  1. Push this repo to GitHub and enable **Settings → Pages → Source: GitHub Actions** (`.github/workflows/deploy-pokedex-pages.yml` is already included).
+  2. Publish new catches anytime with `python tools\pokedex_server.py --publish-now`, or run the server with `--auto-push-minutes 10` during stream to update the live GitHub Pages site automatically every 10 minutes.

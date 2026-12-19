@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronMon Community Pokédex & Teams</title>
+  <style>
+    :root {
+      --bg-0: #140e26;
+      --bg-1: #1f163c;
+      --bg-2: #2d2154;
+      --card: rgba(74, 56, 126, 0.42);
+      --card-solid: #281e4a;
+      --border: rgba(176, 158, 228, 0.28);
+      --text: #ffffff;
+      --muted: rgba(232, 224, 255, 0.74);
+      --cyan: #25f4ee;
+      --sky: #a5d4ff;
+      --pink: #fe2c55;
+      --rose: #ff99b4;
+      --gold: #ffe066;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 244, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(254, 44, 85, 0.14), transparent 36%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      color: var(--text);
+      font-family: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      padding: 22px 22px 20px;
+      background: linear-gradient(145deg, rgba(68, 52, 118, 0.85), rgba(29, 21, 56, 0.94));
+      border: 1.5px solid var(--border);
+      box-shadow: 0 18px 46px rgba(8, 4, 20, 0.55);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), #c8a2ff, var(--pink));
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .updated-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky);
+      background: rgba(14, 10, 28, 0.6);
+      border: 1px solid rgba(165, 212, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: rgba(16, 11, 34, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 3px;
+      color: #ffffff;
+    }
+
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.gold { color: var(--gold); }
+    .stat-val.pink { color: var(--rose); }
+
+    /* Search & Nav */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      background: rgba(20, 14, 40, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(37, 244, 238, 0.18);
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      transition: transform 100ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .btn:hover { border-color: var(--cyan); background: rgba(113, 94, 164, 0.55); }
+    .btn:active { transform: scale(0.97); }
+    .btn.is-active {
+      background: linear-gradient(135deg, rgba(37, 244, 238, 0.25), rgba(254, 44, 85, 0.25));
+      border-color: var(--cyan);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: rgba(33, 24, 62, 0.84);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(8, 4, 20, 0.42);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 19px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 10, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--sky);
+    }
+
+    .pill.gold { color: var(--gold); border-color: rgba(255, 224, 102, 0.4); }
+    .pill.cyan { color: var(--cyan); border-color: rgba(37, 244, 238, 0.4); }
+
+    /* 6-Pokemon Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .mon-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(113, 94, 164, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+
+    .mon-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    .mon-card.tier-legendary { border-color: rgba(255, 216, 77, 0.65); background: linear-gradient(160deg, rgba(255, 216, 77, 0.15), rgba(113, 94, 164, 0.28)); }
+    .mon-card.tier-epic { border-color: rgba(255, 224, 102, 0.45); }
+    .mon-card.tier-rare { border-color: rgba(255, 125, 168, 0.45); }
+    .mon-card.tier-uncommon { border-color: rgba(86, 232, 255, 0.40); }
+    .mon-card.is-shiny { box-shadow: 0 0 18px rgba(255, 224, 102, 0.35); border-color: var(--gold); }
+
+    .mon-card.empty {
+      opacity: 0.42;
+      border-style: dashed;
+      cursor: default;
+      justify-content: center;
+      min-height: 158px;
+    }
+
+    .mon-slot-num {
+      position: absolute;
+      top: 8px;
+      left: 9px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .mon-shiny-badge {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-size: 12px;
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(255, 210, 50, 0.9);
+    }
+
+    .mon-sprite {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
+      margin-top: 6px;
+    }
+
+    .mon-name {
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .mon-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky);
+    }
+
+    .mon-gift {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Progress bar */
+    .dex-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(14, 10, 28, 0.72);
+      overflow: hidden;
+      margin: 8px 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dex-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+      width: 0%;
+      transition: width 400ms ease;
+    }
+
+    /* Filter chips */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(16, 11, 34, 0.65);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .chip.is-active {
+      background: var(--cyan);
+      color: #120c24;
+      border-color: var(--cyan);
+    }
+
+    /* 386 Pokedex Grid */
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 9px;
+    }
+
+    .dex-cell {
+      position: relative;
+      border-radius: 13px;
+      padding: 8px 6px 7px;
+      background: rgba(16, 11, 34, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 120ms ease;
+    }
+
+    .dex-cell.caught {
+      background: rgba(113, 94, 164, 0.30);
+      border-color: rgba(165, 212, 255, 0.34);
+    }
+
+    .dex-cell.caught.has-shiny {
+      border-color: rgba(255, 224, 102, 0.65);
+      box-shadow: 0 0 12px rgba(255, 224, 102, 0.22);
+    }
+
+    .dex-cell:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .dex-cell img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .dex-cell.missing img {
+      filter: brightness(0) invert(1) opacity(0.16);
+    }
+
+    .dex-id {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .dex-count {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .dex-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .dex-cell.missing .dex-name {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .dex-bst {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Leaderboards */
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: rgba(16, 11, 34, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      cursor: pointer;
+      transition: border-color 140ms ease, transform 120ms ease;
+    }
+
+    .lb-row:hover {
+      border-color: var(--cyan);
+      transform: translateX(2px);
+    }
+
+    .lb-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 180px;
+    }
+
+    .lb-rank {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(113, 94, 164, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .lb-name {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .lb-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .lb-mini-team {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lb-mini-team img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      background: rgba(113, 94, 164, 0.24);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <h1>IronMon Community Pokédex & Teams</h1>
+          <p>Every gift or tip catches a BST-scaled Pokémon. Your 6 most recent catches form your active team!</p>
+        </div>
+        <div class="updated-badge" id="updatedBadge">Loading...</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Trainers</div>
+          <div class="stat-val" id="statTrainers">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Catches</div>
+          <div class="stat-val cyan" id="statCatches">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Community Dex</div>
+          <div class="stat-val pink" id="statCommunityDex">0 / 386</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Shinies Found</div>
+          <div class="stat-val gold" id="statShinies">0</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input type="search" id="trainerSearch" class="search-input" placeholder="Search trainer username..." autocomplete="off" />
+      <button class="btn is-active" id="btnLeaderboard">Leaderboard</button>
+      <button class="btn" id="btnRecent">Recent Catches</button>
+    </div>
+
+    <!-- Leaderboard / Community View -->
+    <section class="panel" id="leaderboardSection">
+      <div class="panel-head">
+        <div class="panel-title">Trainer Rankings</div>
+        <div class="filters" style="margin:0;">
+          <button class="chip is-active" data-sort="dex">Top Pokédex</button>
+          <button class="chip" data-sort="bst">Strongest 6-Mon Team</button>
+          <button class="chip" data-sort="shinies">Most Shinies</button>
+          <button class="chip" data-sort="catches">Total Catches</button>
+        </div>
+      </div>
+      <div class="lb-list" id="leaderboardList"></div>
+    </section>
+
+    <!-- Recent Catches View -->
+    <section class="panel hidden" id="recentSection">
+      <div class="panel-head">
+        <div class="panel-title">Most Recent Community Catches</div>
+      </div>
+      <div class="lb-list" id="recentList"></div>
+    </section>
+
+    <!-- Trainer Profile View (6-Pokemon Team + Full 386 Pokedex) -->
+    <section id="trainerSection" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span id="profileName">Trainer</span>
+            <span class="pill cyan" id="profileTeamBst">Team BST 0</span>
+            <span class="pill gold" id="profileShinies">★ 0 Shinies</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="btnShareLink">Copy Profile Link</button>
+            <button class="btn" id="btnBackLb">← All Trainers</button>
+          </div>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            Pokédex Progress
+            <span class="pill" id="profileDexPill">0 / 386</span>
+          </div>
+          <input type="search" id="dexSearch" class="search-input" style="max-width:240px;padding:8px 12px;font-size:13.5px;" placeholder="Filter Pokémon or #..." />
+        </div>
+        <div class="dex-bar-wrap"><div class="dex-bar-fill" id="dexBarFill"></div></div>
+        <div class="filters" id="dexFilters">
+          <button class="chip is-active" data-filter="all">All (386)</button>
+          <button class="chip" data-filter="caught">Caught</button>
+          <button class="chip" data-filter="missing">Missing</button>
+          <button class="chip" data-filter="shiny">★ Shiny</button>
+          <button class="chip" data-filter="legendary">Legendary (600+)</button>
+        </div>
+        <div class="dex-grid" id="dexGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="pokemon-bst.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const POKEMON = Array.isArray(window.POKEMON_BST_DATA) ? window.POKEMON_BST_DATA : [];
+      let snapshot = null;
+      let activeTrainer = null;
+      let activeSort = "dex";
+      let activeDexFilter = "all";
+      let activeAudio = null;
+
+      const updatedBadge = document.getElementById("updatedBadge");
+      const statTrainers = document.getElementById("statTrainers");
+      const statCatches = document.getElementById("statCatches");
+      const statCommunityDex = document.getElementById("statCommunityDex");
+      const statShinies = document.getElementById("statShinies");
+      const trainerSearch = document.getElementById("trainerSearch");
+      const btnLeaderboard = document.getElementById("btnLeaderboard");
+      const btnRecent = document.getElementById("btnRecent");
+      const leaderboardSection = document.getElementById("leaderboardSection");
+      const recentSection = document.getElementById("recentSection");
+      const trainerSection = document.getElementById("trainerSection");
+      const leaderboardList = document.getElementById("leaderboardList");
+      const recentList = document.getElementById("recentList");
+      const profileName = document.getElementById("profileName");
+      const profileTeamBst = document.getElementById("profileTeamBst");
+      const profileShinies = document.getElementById("profileShinies");
+      const profileDexPill = document.getElementById("profileDexPill");
+      const dexBarFill = document.getElementById("dexBarFill");
+      const teamGrid = document.getElementById("teamGrid");
+      const dexGrid = document.getElementById("dexGrid");
+      const dexSearch = document.getElementById("dexSearch");
+
+      function spriteUrl(id, isShiny, animated) {
+        if (animated) {
+          return isShiny
+            ? "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/" + id + ".gif"
+            : "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/" + id + ".gif";
+        }
+        return isShiny
+          ? "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/" + id + ".png"
+          : "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" + id + ".png";
+      }
+
+      function playCry(id) {
+        if (activeAudio) {
+          try { activeAudio.pause(); } catch (e) {}
+        }
+        const a = new Audio("https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/" + id + ".ogg");
+        a.volume = 0.5;
+        activeAudio = a;
+        a.play().catch(function () {});
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmtTime(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      }
+
+      function loadSnapshot() {
+        const isLocalServer =
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname === "localhost";
+        const url = isLocalServer && window.location.protocol.startsWith("http")
+          ? "/api/snapshot?t=" + Date.now()
+          : "pokedex-snapshot.json?t=" + Date.now();
+
+        return fetch(url)
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            snapshot = data;
+            renderAll();
+          })
+          .catch(function () {
+            updatedBadge.textContent = "Snapshot not found yet";
+            leaderboardList.innerHTML =
+              '<div class="empty-state">No catches recorded yet! Start <code>tools/start_pokedex_server.bat</code> and send a gift to catch your first Pokémon.</div>';
+          });
+      }
+
+      function renderAll() {
+        if (!snapshot) return;
+        const st = snapshot.stats || {};
+        statTrainers.textContent = (st.trainers || 0).toLocaleString();
+        statCatches.textContent = (st.totalCatches || 0).toLocaleString();
+        statCommunityDex.textContent = (st.communityDex || 0) + " / " + (snapshot.dexTotal || 386);
+        statShinies.textContent = (st.totalShinies || 0).toLocaleString();
+        updatedBadge.textContent = snapshot.updatedAt ? ("Updated " + fmtTime(snapshot.updatedAt)) : "Live";
+
+        renderLeaderboard();
+        renderRecent();
+
+        // Check URL ?trainer=... on first load
+        const qTrainer = new URLSearchParams(window.location.search).get("trainer");
+        if (qTrainer && !activeTrainer) {
+          const match = findTrainer(qTrainer);
+          if (match) openTrainer(match);
+        } else if (activeTrainer) {
+          const refreshed = findTrainer(activeTrainer.trainerKey);
+          if (refreshed) renderTrainerProfile(refreshed);
+        }
+      }
+
+      function findTrainer(query) {
+        if (!snapshot || !Array.isArray(snapshot.trainers)) return null;
+        const q = String(query || "").trim().toLowerCase().replace(/^@/, "");
+        return snapshot.trainers.find(function (t) {
+          return t.trainerKey === q || String(t.displayName || "").toLowerCase() === q;
+        }) || null;
+      }
+
+      function renderLeaderboard() {
+        const trainers = (snapshot && snapshot.trainers ? snapshot.trainers.slice() : []);
+        const q = trainerSearch.value.trim().toLowerCase().replace(/^@/, "");
+        const filtered = q
+          ? trainers.filter(function (t) {
+              return String(t.displayName || "").toLowerCase().includes(q) || String(t.trainerKey || "").includes(q);
+            })
+          : trainers;
+
+        filtered.sort(function (a, b) {
+          if (activeSort === "bst") return (b.teamBst - a.teamBst) || (b.dexCount - a.dexCount);
+          if (activeSort === "shinies") return (b.shinyCount - a.shinyCount) || (b.dexCount - a.dexCount);
+          if (activeSort === "catches") return (b.totalCatches - a.totalCatches) || (b.dexCount - a.dexCount);
+          return (b.dexCount - a.dexCount) || (b.teamBst - a.teamBst);
+        });
+
+        if (filtered.length === 0) {
+          leaderboardList.innerHTML =
+            '<div class="empty-state">' +
+            (q ? "No trainer matching \"" + escapeHtml(q) + "\"." : "No trainers yet — catches will appear here as soon as viewers trigger Pokémon alerts!") +
+            "</div>";
+          return;
+        }
+
+        leaderboardList.innerHTML = "";
+        filtered.forEach(function (t, idx) {
+          const row = document.createElement("div");
+          row.className = "lb-row";
+          row.onclick = function () { openTrainer(t); };
+
+          const teamImgs = (t.team || []).map(function (m) {
+            return '<img src="' + spriteUrl(m.pokemonId, m.isShiny, false) + '" alt="' + escapeHtml(m.name) + '" title="' +
+              escapeHtml((m.isShiny ? "★ " : "") + m.name + " (BST " + m.bst + ")") + '" />';
+          }).join("");
+
+          row.innerHTML =
+            '<div class="lb-left">' +
+              '<div class="lb-rank">#' + (idx + 1) + "</div>" +
+              "<div>" +
+                '<div class="lb-name">' + escapeHtml(t.displayName) + "</div>" +
+                '<div class="lb-sub">Dex ' + t.dexCount + "/" + (t.dexTotal || 386) +
+                  " • Team BST " + (t.teamBst || 0).toLocaleString() +
+                  (t.shinyCount ? (" • ★ " + t.shinyCount) : "") +
+                  " • " + t.totalCatches + " catches</div>" +
+              "</div>" +
+            "</div>" +
+            '<div class="lb-mini-team">' + teamImgs + "</div>";
+          leaderboardList.appendChild(row);
+        });
+      }
+
+      function renderRecent() {
+        const list = (snapshot && snapshot.recentCatches) || [];
+        if (list.length === 0) {
+          recentList.innerHTML = '<div class="empty-state">No catches yet.</div>';
+          return;
+        }
+        recentList.innerHTML = "";
+        list.forEach(function (c) {
+          const row = document.createElement("div");
+          row.className = "lb-row";
+          row.onclick = function () {
+            const t = findTrainer(c.trainerKey);
+            if (t) openTrainer(t);
+          };
+          row.innerHTML =
+            '<div class="lb-left">' +
+              '<img style="width:46px;height:46px;image-rendering:pixelated;" src="' + spriteUrl(c.pokemonId, c.isShiny, false) + '" alt="" />' +
+              "<div>" +
+                '<div class="lb-name">' + (c.isShiny ? "★ " : "") + escapeHtml(c.name) +
+                  ' <span class="pill" style="font-size:11px;margin-left:6px;">BST ' + c.bst + "</span></div>" +
+                '<div class="lb-sub">Caught by <strong>' + escapeHtml(c.displayName) + "</strong> via " +
+                  escapeHtml(c.gift || "Gift") + " • " + fmtTime(c.caughtAt) + "</div>" +
+              "</div>" +
+            "</div>";
+          recentList.appendChild(row);
+        });
+      }
+
+      function openTrainer(trainer) {
+        activeTrainer = trainer;
+        leaderboardSection.classList.add("hidden");
+        recentSection.classList.add("hidden");
+        trainerSection.classList.remove("hidden");
+        btnLeaderboard.classList.remove("is-active");
+        btnRecent.classList.remove("is-active");
+
+        const url = new URL(window.location.href);
+        url.searchParams.set("trainer", trainer.displayName);
+        window.history.replaceState({}, "", url.toString());
+
+        renderTrainerProfile(trainer);
+      }
+
+      function showCommunityTab(tab) {
+        activeTrainer = null;
+        trainerSection.classList.add("hidden");
+        if (tab === "recent") {
+          leaderboardSection.classList.add("hidden");
+          recentSection.classList.remove("hidden");
+          btnRecent.classList.add("is-active");
+          btnLeaderboard.classList.remove("is-active");
+        } else {
+          recentSection.classList.add("hidden");
+          leaderboardSection.classList.remove("hidden");
+          btnLeaderboard.classList.add("is-active");
+          btnRecent.classList.remove("is-active");
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.delete("trainer");
+        window.history.replaceState({}, "", url.toString());
+      }
+
+      function renderTrainerProfile(t) {
+        profileName.textContent = t.displayName + "'s Team";
+        profileTeamBst.textContent = "Team BST " + (t.teamBst || 0).toLocaleString();
+        profileShinies.textContent = "★ " + (t.shinyCount || 0) + (t.shinyCount === 1 ? " Shiny" : " Shinies");
+        const dexTotal = t.dexTotal || 386;
+        const pct = Math.min(100, Math.round(((t.dexCount || 0) / dexTotal) * 1000) / 10);
+        profileDexPill.textContent = (t.dexCount || 0) + " / " + dexTotal + " (" + pct + "%)";
+        dexBarFill.style.width = pct + "%";
+
+        // Active 6-Pokemon Team
+        teamGrid.innerHTML = "";
+        for (let i = 0; i < 6; i++) {
+          const m = (t.team || [])[i];
+          const card = document.createElement("div");
+          if (!m) {
+            card.className = "mon-card empty";
+            card.innerHTML = '<div class="mon-slot-num">#' + (i + 1) + '</div><div style="font-weight:800;">Empty Slot</div>';
+          } else {
+            card.className = "mon-card tier-" + (m.tier || "common") + (m.isShiny ? " is-shiny" : "");
+            card.title = "Click to play " + m.name + "'s cry";
+            card.onclick = function () { playCry(m.pokemonId); };
+            card.innerHTML =
+              '<span class="mon-slot-num">#' + (i + 1) + "</span>" +
+              (m.isShiny ? '<span class="mon-shiny-badge">★ SHINY</span>' : "") +
+              '<img class="mon-sprite" src="' + spriteUrl(m.pokemonId, m.isShiny, true) + '" alt="' + escapeHtml(m.name) + '" />' +
+              '<div class="mon-name">' + escapeHtml(m.name) + "</div>" +
+              '<div class="mon-meta">#' + String(m.pokemonId).padStart(3, "0") + " • BST " + m.bst + "</div>" +
+              '<div class="mon-gift">' + escapeHtml(m.gift || "") + "</div>";
+            const img = card.querySelector("img");
+            img.onerror = function () { img.src = spriteUrl(m.pokemonId, m.isShiny, false); };
+          }
+          teamGrid.appendChild(card);
+        }
+
+        renderDexGrid(t);
+      }
+
+      function renderDexGrid(t) {
+        const dex = t.pokedex || {};
+        const q = dexSearch.value.trim().toLowerCase();
+        dexGrid.innerHTML = "";
+
+        const frag = document.createDocumentFragment();
+        POKEMON.forEach(function (mon) {
+          const entry = dex[String(mon.id)];
+          const isCaught = Boolean(entry && entry.count > 0);
+          const hasShiny = Boolean(entry && entry.shiny > 0);
+
+          if (activeDexFilter === "caught" && !isCaught) return;
+          if (activeDexFilter === "missing" && isCaught) return;
+          if (activeDexFilter === "shiny" && !hasShiny) return;
+          if (activeDexFilter === "legendary" && mon.bst < 600) return;
+
+          if (q) {
+            const numStr = String(mon.id).padStart(3, "0");
+            if (!mon.name.toLowerCase().includes(q) && !numStr.includes(q) && String(mon.id) !== q) {
+              return;
+            }
+          }
+
+          const cell = document.createElement("div");
+          cell.className = "dex-cell " + (isCaught ? "caught" : "missing") + (hasShiny ? " has-shiny" : "");
+          cell.title = isCaught
+            ? (mon.name + " — Caught ×" + entry.count + (hasShiny ? " (★ Shiny!)" : "") + " — Click for cry")
+            : ("#" + String(mon.id).padStart(3, "0") + " " + mon.name + " (Uncaught)");
+          cell.onclick = function () { if (isCaught) playCry(mon.id); };
+
+          cell.innerHTML =
+            '<span class="dex-id">#' + String(mon.id).padStart(3, "0") + "</span>" +
+            (isCaught ? '<span class="dex-count">' + (hasShiny ? "★" : "") + "×" + entry.count + "</span>" : "") +
+            '<img loading="lazy" src="' + spriteUrl(mon.id, hasShiny, false) + '" alt="' + escapeHtml(mon.name) + '" />' +
+            '<div class="dex-name">' + escapeHtml(mon.name) + "</div>" +
+            '<div class="dex-bst">BST ' + mon.bst + "</div>";
+          frag.appendChild(cell);
+        });
+        dexGrid.appendChild(frag);
+      }
+
+      // Wire events
+      btnLeaderboard.onclick = function () { showCommunityTab("leaderboard"); };
+      btnRecent.onclick = function () { showCommunityTab("recent"); };
+      document.getElementById("btnBackLb").onclick = function () { showCommunityTab("leaderboard"); };
+
+      document.getElementById("btnShareLink").onclick = function (ev) {
+        const btn = ev.currentTarget;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(function () {
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = "Copy Profile Link"; }, 1400);
+          });
+        }
+      };
+
+      trainerSearch.addEventListener("input", function () {
+        if (activeTrainer) showCommunityTab("leaderboard");
+        renderLeaderboard();
+      });
+
+      dexSearch.addEventListener("input", function () {
+        if (activeTrainer) renderDexGrid(activeTrainer);
+      });
+
+      document.querySelectorAll("[data-sort]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeSort = btn.getAttribute("data-sort");
+          document.querySelectorAll("[data-sort]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          renderLeaderboard();
+        });
+      });
+
+      document.querySelectorAll("#dexFilters [data-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeDexFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll("#dexFilters [data-filter]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          if (activeTrainer) renderDexGrid(activeTrainer);
+        });
+      });
+
+      loadSnapshot();
+      // Gently refresh live data every 15s when browsing locally
+      if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
+        setInterval(loadSnapshot, 15000);
+      }
+    })();
+  </script>
+</body>
+</html>

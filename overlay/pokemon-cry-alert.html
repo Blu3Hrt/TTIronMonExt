@@ -211,6 +211,26 @@
       gap: 4px;
     }
 
+    .new-dex-pill {
+      display: none;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #0e1d26;
+      background: linear-gradient(135deg, #25f4ee 0%, #8effc1 100%);
+      box-shadow: 0 0 14px rgba(37, 244, 238, 0.72);
+    }
+
+    .alert-card.is-new-dex .new-dex-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      animation: shinyPulse 0.9s ease-in-out infinite alternate;
+    }
+
     .bst-pill {
       font-size: 15px;
       font-weight: 900;
@@ -407,6 +427,95 @@
       font-weight: 900;
     }
 
+    /* 6-Pokemon Mini Team Strip (most recent 6 catches) */
+    .team-strip {
+      display: none;
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      padding: 8px 10px 9px 10px;
+      border-radius: 14px;
+      background: rgba(12, 8, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .team-strip.is-visible {
+      display: block;
+    }
+
+    .team-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: rgba(232, 224, 255, 0.85);
+    }
+
+    .team-strip-dex {
+      color: #25f4ee;
+    }
+
+    .team-slots {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .team-slot {
+      position: relative;
+      height: 52px;
+      border-radius: 11px;
+      background: rgba(113, 94, 164, 0.24);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .team-slot.is-newest {
+      background: radial-gradient(circle at 50% 50%, var(--tier-glow) 0%, rgba(28, 19, 54, 0.72) 80%);
+      border-color: var(--tier-color);
+      box-shadow: 0 0 12px var(--tier-glow);
+    }
+
+    .team-slot.is-empty {
+      background: rgba(255, 255, 255, 0.04);
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .team-slot img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+    }
+
+    .team-slot-shiny {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      font-size: 10px;
+      line-height: 1;
+      color: #ffe066;
+      text-shadow: 0 0 6px rgba(255, 210, 50, 0.9);
+    }
+
+    .team-slot-empty-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      opacity: 0.45;
+    }
+
     /* Optional Test Dock (ONLY shown when ?test=1 is in URL) */
     .test-dock {
       display: none;
@@ -526,6 +635,7 @@
         <div class="badge-group">
           <span class="tier-pill" id="tierPill">Common</span>
           <span class="shiny-pill" id="shinyPill">★ Shiny ★</span>
+          <span class="new-dex-pill" id="newDexPill">★ New Dex!</span>
         </div>
         <span class="bst-pill" id="bstPill">BST 200</span>
       </div>
@@ -557,6 +667,14 @@
           <span class="sender-user">@Viewer</span> sent <span class="sender-gift">Rose</span>
         </div>
       </div>
+
+      <div class="team-strip" id="teamStrip" aria-label="Viewer's 6-Pokemon Team">
+        <div class="team-strip-head">
+          <span id="teamStripTitle">Team (6 Recent)</span>
+          <span class="team-strip-dex" id="teamStripDex">Dex 1/386</span>
+        </div>
+        <div class="team-slots" id="teamSlots"></div>
+      </div>
     </section>
   </div>
 
@@ -576,6 +694,9 @@
       <button class="test-btn" data-test="spam">Spam 5x 1c Roses</button>
       <button class="test-btn" data-test="shiny">★ Force Shiny</button>
       <button class="test-btn" data-test="resetCd">Reset Cooldowns</button>
+      <label style="display:inline-flex;align-items:center;gap:5px;color:#e4ddff;cursor:pointer;margin-left:4px;">
+        <input type="checkbox" id="saveTestsCheckbox" /> Save tests to DB
+      </label>
     </div>
     <div class="test-status" id="testStatus">Ready — click any button to preview sprite, cry, and cooldown behavior.</div>
   </div>
@@ -622,6 +743,8 @@
         imageBase: "../TTGifts/gifts/",
         tikfinityWs: params.get("tikfinity") !== null ? params.get("tikfinity") : "ws://127.0.0.1:21213/",
         streamerBotWs: params.get("sb") !== null ? params.get("sb") : "ws://127.0.0.1:8080/",
+        pokedexApi: params.get("api") !== null ? params.get("api") : "http://127.0.0.1:8765",
+        showTeamStrip: params.get("team") !== "0" && params.get("team") !== "false",
         testMode: params.get("test") === "1" || params.get("test") === "true",
         debugMode: params.get("debug") === "1" || params.get("debug") === "true"
       };
@@ -723,8 +846,17 @@
       const cryLabel = document.getElementById("cryLabel");
       const giftThumb = document.getElementById("giftThumb");
       const senderText = document.getElementById("senderText");
+      const teamStrip = document.getElementById("teamStrip");
+      const teamStripTitle = document.getElementById("teamStripTitle");
+      const teamStripDex = document.getElementById("teamStripDex");
+      const teamSlots = document.getElementById("teamSlots");
       const testStatus = document.getElementById("testStatus");
       const debugPill = document.getElementById("debugPill");
+      const saveTestsCheckbox = document.getElementById("saveTestsCheckbox");
+
+      // Local in-memory fallback team cache (used in ?test=1 preview or if local DB server is offline)
+      const localTeams = new Map();
+      const localDex = new Map();
 
       // Pokemon pool
       const POKEMON_LIST = Array.isArray(window.POKEMON_BST_DATA) && window.POKEMON_BST_DATA.length
@@ -981,8 +1113,11 @@
         markCooldown(tier, userKey, now);
 
         const item = {
+          eventId: evt.eventId || null,
           user: evt.user || "Viewer",
+          userId: evt.userId || evt.user || "anon",
           userKey: userKey,
+          platform: evt.platform || "tiktok",
           gift: evt.gift || "Gift",
           count: Math.max(1, Number(evt.count) || 1),
           coins: Math.max(1, Number(evt.coins) || 1),
@@ -990,6 +1125,7 @@
           iconUrl: evt.iconUrl || null,
           tier: tier,
           forceShiny: Boolean(evt.forceShiny),
+          isTestEvent: Boolean(evt.isTestEvent),
           enqueuedAt: now
         };
 
@@ -1068,18 +1204,22 @@
             existing.evt.coins += coins;
           }
           if (raw.iconUrl) existing.evt.iconUrl = raw.iconUrl;
+          if (raw.eventId) existing.evt.eventId = raw.eventId;
         } else {
           pendingCombos.set(comboKey, {
             evt: {
+              eventId: raw.eventId || null,
               user: raw.user || "Viewer",
               userId: raw.userId || raw.user || "anon",
+              platform: raw.platform || "tiktok",
               gift: raw.gift || "Gift",
               count: Math.max(1, Number(raw.count) || 1),
               coins: coins,
               amountLabel: raw.amountLabel || null,
               iconUrl: raw.iconUrl || null,
               forceShiny: Boolean(raw.forceShiny),
-              bypassCooldown: Boolean(raw.bypassCooldown)
+              bypassCooldown: Boolean(raw.bypassCooldown),
+              isTestEvent: Boolean(raw.isTestEvent)
             },
             timer: null
           });
@@ -1106,6 +1246,115 @@
           .replace(/"/g, "&quot;");
       }
 
+      function recordCatchLocalFallback(item, mon, isShiny) {
+        const k = item.userKey || "viewer";
+        const team = localTeams.get(k) || [];
+        const dex = localDex.get(k) || new Set();
+        const isNewDex = !dex.has(mon.id);
+        dex.add(mon.id);
+        localDex.set(k, dex);
+
+        team.unshift({
+          pokemonId: mon.id,
+          name: mon.name,
+          bst: mon.bst,
+          isShiny: isShiny,
+          tier: item.tier.id
+        });
+        if (team.length > 6) team.length = 6;
+        localTeams.set(k, team);
+        const teamBst = team.reduce(function (sum, m) { return sum + (Number(m.bst) || 0); }, 0);
+        return {
+          ok: true,
+          isNewDex: isNewDex,
+          dexCount: dex.size,
+          dexTotal: 386,
+          teamBst: teamBst,
+          team: team
+        };
+      }
+
+      function recordCatchToServer(item, mon, isShiny) {
+        const api = CONFIG.pokedexApi;
+        const shouldPersist =
+          api &&
+          api.toLowerCase() !== "off" &&
+          api.toLowerCase() !== "none" &&
+          (!item.isTestEvent || (saveTestsCheckbox && saveTestsCheckbox.checked));
+
+        if (!shouldPersist) {
+          return Promise.resolve(recordCatchLocalFallback(item, mon, isShiny));
+        }
+
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 750) : null;
+        return fetch(api.replace(/\/+$/, "") + "/api/catch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: ctrl ? ctrl.signal : undefined,
+          body: JSON.stringify({
+            user: item.user,
+            userId: item.userId,
+            platform: item.platform || "tiktok",
+            pokemonId: mon.id,
+            pokemonName: mon.name,
+            bst: mon.bst,
+            isShiny: isShiny,
+            tier: item.tier.id,
+            gift: item.amountLabel ? ("Tip " + item.amountLabel) : item.gift,
+            coins: item.coins,
+            eventId: item.eventId || null
+          })
+        })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (timer) clearTimeout(timer);
+            if (data && data.ok) return data;
+            return recordCatchLocalFallback(item, mon, isShiny);
+          })
+          .catch(function () {
+            if (timer) clearTimeout(timer);
+            return recordCatchLocalFallback(item, mon, isShiny);
+          });
+      }
+
+      function renderTeamStrip(summary) {
+        if (!CONFIG.showTeamStrip || !summary || !Array.isArray(summary.team) || summary.team.length === 0) {
+          teamStrip.classList.remove("is-visible");
+          return;
+        }
+        teamStripTitle.textContent = "Team • BST " + (Number(summary.teamBst) || 0).toLocaleString();
+        teamStripDex.textContent = "Dex " + (summary.dexCount || summary.team.length) + "/" + (summary.dexTotal || 386);
+
+        teamSlots.innerHTML = "";
+        for (let i = 0; i < 6; i++) {
+          const slot = document.createElement("div");
+          const m = summary.team[i];
+          if (m) {
+            slot.className = "team-slot" + (i === 0 ? " is-newest" : "");
+            const img = document.createElement("img");
+            img.src = m.isShiny
+              ? ("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/" + m.pokemonId + ".png")
+              : ("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" + m.pokemonId + ".png");
+            img.alt = m.name || "";
+            slot.appendChild(img);
+            if (m.isShiny) {
+              const star = document.createElement("span");
+              star.className = "team-slot-shiny";
+              star.textContent = "★";
+              slot.appendChild(star);
+            }
+          } else {
+            slot.className = "team-slot is-empty";
+            const dot = document.createElement("span");
+            dot.className = "team-slot-empty-dot";
+            slot.appendChild(dot);
+          }
+          teamSlots.appendChild(slot);
+        }
+        teamStrip.classList.add("is-visible");
+      }
+
       function pumpQueue() {
         if (isShowing || alertQueue.length === 0) return;
         isShowing = true;
@@ -1115,64 +1364,73 @@
         const shinyChance = Math.min(0.5, CONFIG.baseShinyRate + item.tier.shinyBonus);
         const isShiny = item.forceShiny || (CONFIG.baseShinyRate > 0 && Math.random() < shinyChance);
 
-        // Apply tier & shiny styling
-        alertCard.className = "alert-card tier-" + item.tier.id + (isShiny ? " is-shiny" : "");
-        tierPill.textContent = item.tier.label;
-        bstPill.textContent = "BST " + mon.bst;
-        dexNum.textContent = "#" + String(mon.id).padStart(3, "0");
-        pokeName.textContent = mon.name;
-        cryLabel.textContent = isShiny ? "Shiny Cry!" : "Wild Cry!";
+        // Save catch to local SQLite server (or instant fallback), then display alert with 6-mon team + NEW DEX badge
+        recordCatchToServer(item, mon, isShiny).then(function (summary) {
+          const isNewDex = Boolean(summary && summary.isNewDex);
 
-        loadPokemonSprite(mon.id, isShiny);
+          // Apply tier, shiny, & new-dex styling
+          alertCard.className =
+            "alert-card tier-" + item.tier.id +
+            (isShiny ? " is-shiny" : "") +
+            (isNewDex ? " is-new-dex" : "");
+          tierPill.textContent = item.tier.label;
+          bstPill.textContent = "BST " + mon.bst;
+          dexNum.textContent = "#" + String(mon.id).padStart(3, "0");
+          pokeName.textContent = mon.name;
+          cryLabel.textContent = isShiny ? "Shiny Cry!" : "Wild Cry!";
 
-        // Gift icon thumbnail
-        const thumbSrc = resolveGiftIcon(item.gift, item.iconUrl);
-        if (thumbSrc) {
-          giftThumb.src = thumbSrc;
-          giftThumb.classList.remove("is-hidden");
-          giftThumb.onerror = function () { giftThumb.classList.add("is-hidden"); };
-        } else {
-          giftThumb.classList.add("is-hidden");
-        }
+          loadPokemonSprite(mon.id, isShiny);
+          renderTeamStrip(summary);
 
-        const userLabel = escapeHtml(item.user);
-        if (item.amountLabel) {
-          senderText.innerHTML =
-            '<span class="sender-user">' + userLabel + '</span> tipped <span class="sender-gift">' +
-            escapeHtml(item.amountLabel) + "</span>";
-        } else {
-          const giftText = item.count > 1 ? (item.count + "× " + item.gift) : item.gift;
-          senderText.innerHTML =
-            '<span class="sender-user">' + userLabel + '</span> sent <span class="sender-gift">' +
-            escapeHtml(giftText) + "</span>";
-        }
+          // Gift icon thumbnail
+          const thumbSrc = resolveGiftIcon(item.gift, item.iconUrl);
+          if (thumbSrc) {
+            giftThumb.src = thumbSrc;
+            giftThumb.classList.remove("is-hidden");
+            giftThumb.onerror = function () { giftThumb.classList.add("is-hidden"); };
+          } else {
+            giftThumb.classList.add("is-hidden");
+          }
 
-        // Force reflow so animations replay crisply
-        void alertCard.offsetWidth;
-        alertCard.classList.add("is-visible");
+          const userLabel = escapeHtml(item.user);
+          if (item.amountLabel) {
+            senderText.innerHTML =
+              '<span class="sender-user">' + userLabel + '</span> tipped <span class="sender-gift">' +
+              escapeHtml(item.amountLabel) + "</span>";
+          } else {
+            const giftText = item.count > 1 ? (item.count + "× " + item.gift) : item.gift;
+            senderText.innerHTML =
+              '<span class="sender-user">' + userLabel + '</span> sent <span class="sender-gift">' +
+              escapeHtml(giftText) + "</span>";
+          }
 
-        if (isShiny) {
-          playShinyChime();
-          setTimeout(function () { playPokemonCry(mon.id); }, 280);
-        } else {
-          setTimeout(function () { playPokemonCry(mon.id); }, 110);
-        }
+          // Force reflow so animations replay crisply
+          void alertCard.offsetWidth;
+          alertCard.classList.add("is-visible");
 
-        logStatus(
-          "Showing " + (isShiny ? "★SHINY★ " : "") + mon.name + " (BST " + mon.bst + ", " +
-          item.tier.label + ") for " + item.user
-        );
+          if (isShiny) {
+            playShinyChime();
+            setTimeout(function () { playPokemonCry(mon.id); }, 280);
+          } else {
+            setTimeout(function () { playPokemonCry(mon.id); }, 110);
+          }
 
-        // Hide after durationMs, then process next queued alert
-        setTimeout(function () {
-          alertCard.classList.remove("is-visible", "is-playing-cry");
-          alertCard.classList.add("is-leaving");
+          logStatus(
+            "Showing " + (isShiny ? "★SHINY★ " : "") + mon.name + " (BST " + mon.bst + ", " +
+            item.tier.label + (isNewDex ? ", NEW DEX!" : "") + ") for " + item.user
+          );
+
+          // Hide after durationMs, then process next queued alert
           setTimeout(function () {
-            alertCard.classList.remove("is-leaving");
-            isShowing = false;
-            setTimeout(pumpQueue, 380);
-          }, 360);
-        }, CONFIG.durationMs);
+            alertCard.classList.remove("is-visible", "is-playing-cry");
+            alertCard.classList.add("is-leaving");
+            setTimeout(function () {
+              alertCard.classList.remove("is-leaving");
+              isShowing = false;
+              setTimeout(pumpQueue, 380);
+            }, 360);
+          }, CONFIG.durationMs);
+        });
       }
 
       // --- Connection 1: TikFinity Local WebSocket (ws://localhost:21213/) ---
@@ -1361,6 +1619,7 @@
                 eventId: d.message && d.message.msgId ? ("tw-cheer-" + d.message.msgId) : null,
                 user: user,
                 userId: user,
+                platform: "twitch",
                 gift: bits + " Bits",
                 coins: bits,
                 immediate: true,
@@ -1378,6 +1637,7 @@
                 eventId: d.id ? ("tip-" + src + "-" + d.id) : null,
                 user: user,
                 userId: user,
+                platform: String(src || "tip").toLowerCase(),
                 gift: "Tip",
                 coins: Math.max(10, Math.round(amt * 100)),
                 amountLabel: label,
@@ -1404,17 +1664,17 @@
           if (!btn) return;
           const mode = btn.getAttribute("data-test");
           if (mode === "tiny") {
-            ingestGiftEvent({ user: "Viewer1", gift: "Rose", coins: 1, immediate: true });
+            ingestGiftEvent({ user: "TestTrainer", gift: "Rose", coins: 1, immediate: true, isTestEvent: true });
           } else if (mode === "small") {
-            ingestGiftEvent({ user: "Viewer2", gift: "Doughnut", coins: 25, immediate: true });
+            ingestGiftEvent({ user: "TestTrainer", gift: "Doughnut", coins: 25, immediate: true, isTestEvent: true });
           } else if (mode === "rare") {
-            ingestGiftEvent({ user: "Viewer3", gift: "Game Controller", coins: 100, immediate: true });
+            ingestGiftEvent({ user: "TestTrainer", gift: "Game Controller", coins: 100, immediate: true, isTestEvent: true });
           } else if (mode === "epic") {
-            ingestGiftEvent({ user: "Viewer4", gift: "Boxing Gloves", coins: 299, immediate: true });
+            ingestGiftEvent({ user: "TestTrainer", gift: "Boxing Gloves", coins: 299, immediate: true, isTestEvent: true });
           } else if (mode === "legend") {
-            ingestGiftEvent({ user: "Viewer5", gift: "Money Gun", coins: 500, immediate: true });
+            ingestGiftEvent({ user: "TestTrainer", gift: "Money Gun", coins: 500, immediate: true, isTestEvent: true });
           } else if (mode === "tip") {
-            ingestGiftEvent({ user: "BigSupporter", gift: "Tip", coins: 1000, amountLabel: "$10", immediate: true, bypassCooldown: true });
+            ingestGiftEvent({ user: "TestTrainer", gift: "Tip", coins: 1000, amountLabel: "$10", platform: "tip", immediate: true, bypassCooldown: true, isTestEvent: true });
           } else if (mode === "combo") {
             // Simulate 10 rapid TikFinity combo ticks for Rose -> should merge into ONE 10c Uncommon alert!
             for (let i = 1; i <= 10; i++) {
@@ -1426,7 +1686,8 @@
                   count: step,
                   coins: step,
                   isCumulativeCombo: true,
-                  repeatEnd: step === 10
+                  repeatEnd: step === 10,
+                  isTestEvent: true
                 });
               }, i * 110, i);
             }
@@ -1434,10 +1695,10 @@
           } else if (mode === "spam") {
             // Simulate 5 different viewers sending 1c Roses at once -> only 1 should play; 4 blocked by tinyCd!
             for (let i = 1; i <= 5; i++) {
-              ingestGiftEvent({ user: "Spammer" + i, userId: "spam-" + i, gift: "Rose", coins: 1, immediate: true });
+              ingestGiftEvent({ user: "Spammer" + i, userId: "spam-" + i, gift: "Rose", coins: 1, immediate: true, isTestEvent: true });
             }
           } else if (mode === "shiny") {
-            ingestGiftEvent({ user: "LuckyFan", gift: "Money Gun", coins: 500, forceShiny: true, immediate: true, bypassCooldown: true });
+            ingestGiftEvent({ user: "TestTrainer", gift: "Money Gun", coins: 500, forceShiny: true, immediate: true, bypassCooldown: true, isTestEvent: true });
           } else if (mode === "resetCd") {
             Object.keys(tierLastPlayedAt).forEach(function (k) { delete tierLastPlayedAt[k]; });
             Object.keys(userTierLastPlayedAt).forEach(function (k) { delete userTierLastPlayedAt[k]; });

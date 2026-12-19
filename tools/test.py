@@ -24,6 +24,7 @@ STUB_CS = ROOT / "tests" / "csharp" / "sb_api_stub.cs"
 STRESS_CS = ROOT / "tests" / "csharp" / "client_stress_test.cs"
 NEWTONSOFT = ROOT / "lib" / "Newtonsoft.Json.dll"
 LUA_TEST = ROOT / "tests" / "lua" / "test_tiktok_connect.py"
+POKEDEX_TEST = ROOT / "tests" / "pokedex" / "test_pokedex_server.py"
 
 CSC = Path(r"C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/Roslyn/csc.exe")
 NETSTANDARD = Path(r"C:/Program Files (x86)/Reference Assemblies/Microsoft/Framework/.NETFramework/v4.8.1/Facades/netstandard.dll")
@@ -115,6 +116,10 @@ def test_lua() -> bool:
     return run_step("Lua Compile + Unit/Integration Suite", cmd)
 
 
+def test_pokedex() -> bool:
+    return run_step("Pokedex SQLite & HTTP Server Suite", [sys.executable, str(POKEDEX_TEST)])
+
+
 def check_drift() -> bool:
     print("\n=== Live Drift Check ===")
     ok = True
@@ -166,6 +171,8 @@ def main() -> int:
         ok = test_csharp() and ok
     if not ns.csharp_only:
         ok = test_lua() and ok
+    if not ns.csharp_only and not ns.lua_only:
+        ok = test_pokedex() and ok
     if ns.check_drift:
         check_drift()
 

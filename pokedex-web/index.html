@@ -512,6 +512,35 @@
       line-height: 1.5;
     }
 
+    /* BST Tiers reference cards */
+    .tier-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tier-guide-card {
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: rgba(16, 11, 34, 0.64);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 130ms ease, border-color 140ms ease;
+    }
+
+    .tier-guide-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .tier-guide-card.is-selected { border-color: var(--gold); box-shadow: 0 0 16px rgba(255, 224, 102, 0.24); }
+    .tier-guide-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tier-guide-name { font-size: 18px; font-weight: 900; }
+    .tier-guide-cost { font-size: 15px; font-weight: 800; color: var(--cyan); }
+    .tier-guide-meta { font-size: 12.5px; color: var(--muted); }
+    .tier-guide-sprites { display: flex; gap: 6px; margin-top: 2px; }
+    .tier-guide-sprites img { width: 42px; height: 42px; image-rendering: pixelated; background: rgba(113,94,164,0.22); border-radius: 9px; border: 1px solid rgba(255,255,255,0.12); }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -550,6 +579,7 @@
       <input type="search" id="trainerSearch" class="search-input" placeholder="Search trainer username..." autocomplete="off" />
       <button class="btn is-active" id="btnLeaderboard">Leaderboard</button>
       <button class="btn" id="btnRecent">Recent Catches</button>
+      <button class="btn" id="btnBstGuide">BST Tiers</button>
     </div>
 
     <!-- Leaderboard / Community View -->
@@ -572,6 +602,20 @@
         <div class="panel-title">Most Recent Community Catches</div>
       </div>
       <div class="lb-list" id="recentList"></div>
+    </section>
+
+    <!-- BST Tiers & Gift/Cheer Guide -->
+    <section class="panel hidden" id="bstGuideSection">
+      <div class="panel-head">
+        <div class="panel-title">Gift / Cheer → Pokémon BST Tiers</div>
+        <span class="pill cyan">Gen 1–3 (386 Pokémon)</span>
+      </div>
+      <div class="tier-guide-grid" id="tierGuideGrid"></div>
+      <div class="panel-head" style="margin-top:8px;">
+        <div class="panel-title" id="tierPoolTitle" style="font-size:16px;">Pokémon in Selected Tier</div>
+        <span class="pill" id="tierPoolCount">0 Pokémon</span>
+      </div>
+      <div class="dex-grid" id="tierPoolGrid"></div>
     </section>
 
     <!-- Trainer Profile View (6-Pokemon Team + Full 386 Pokedex) -->
@@ -632,9 +676,24 @@
       const trainerSearch = document.getElementById("trainerSearch");
       const btnLeaderboard = document.getElementById("btnLeaderboard");
       const btnRecent = document.getElementById("btnRecent");
+      const btnBstGuide = document.getElementById("btnBstGuide");
       const leaderboardSection = document.getElementById("leaderboardSection");
       const recentSection = document.getElementById("recentSection");
+      const bstGuideSection = document.getElementById("bstGuideSection");
+      const tierGuideGrid = document.getElementById("tierGuideGrid");
+      const tierPoolTitle = document.getElementById("tierPoolTitle");
+      const tierPoolCount = document.getElementById("tierPoolCount");
+      const tierPoolGrid = document.getElementById("tierPoolGrid");
       const trainerSection = document.getElementById("trainerSection");
+
+      const BST_TIERS_DEF = [
+        { id: "common",    label: "Common",    minBst: 180, maxBst: 310, cost: "1–9 Coins / Bits",              shiny: "4% Shiny",  color: "#c8c2ee", samples: [129, 25, 258, 172] },
+        { id: "uncommon",  label: "Uncommon",  minBst: 311, maxBst: 425, cost: "10–49 Coins / Bits",            shiny: "5% Shiny",  color: "#56e8ff", samples: [1, 93, 253, 133] },
+        { id: "rare",      label: "Rare",      minBst: 426, maxBst: 525, cost: "50–199 Coins / Bits / $0.50+",  shiny: "7% Shiny",  color: "#ff7da8", samples: [94, 282, 65, 197] },
+        { id: "epic",      label: "Epic",      minBst: 526, maxBst: 599, cost: "200–499 Coins / Bits / $2–$4",  shiny: "10% Shiny", color: "#ffe066", samples: [6, 130, 143, 145] },
+        { id: "legendary", label: "Legendary", minBst: 600, maxBst: 720, cost: "500+ Coins / Bits / $5+ Tip",   shiny: "15% Shiny", color: "#ffd84d", samples: [150, 384, 149, 249] }
+      ];
+      let selectedGuideTier = "legendary";
       const leaderboardList = document.getElementById("leaderboardList");
       const recentList = document.getElementById("recentList");
       const profileName = document.getElementById("profileName");
@@ -820,9 +879,11 @@
         activeTrainer = trainer;
         leaderboardSection.classList.add("hidden");
         recentSection.classList.add("hidden");
+        bstGuideSection.classList.add("hidden");
         trainerSection.classList.remove("hidden");
         btnLeaderboard.classList.remove("is-active");
         btnRecent.classList.remove("is-active");
+        btnBstGuide.classList.remove("is-active");
 
         const url = new URL(window.location.href);
         url.searchParams.set("trainer", trainer.displayName);
@@ -834,20 +895,60 @@
       function showCommunityTab(tab) {
         activeTrainer = null;
         trainerSection.classList.add("hidden");
-        if (tab === "recent") {
-          leaderboardSection.classList.add("hidden");
-          recentSection.classList.remove("hidden");
-          btnRecent.classList.add("is-active");
-          btnLeaderboard.classList.remove("is-active");
-        } else {
-          recentSection.classList.add("hidden");
-          leaderboardSection.classList.remove("hidden");
-          btnLeaderboard.classList.add("is-active");
-          btnRecent.classList.remove("is-active");
-        }
+        leaderboardSection.classList.toggle("hidden", tab !== "leaderboard");
+        recentSection.classList.toggle("hidden", tab !== "recent");
+        bstGuideSection.classList.toggle("hidden", tab !== "bst");
+        btnLeaderboard.classList.toggle("is-active", tab === "leaderboard");
+        btnRecent.classList.toggle("is-active", tab === "recent");
+        btnBstGuide.classList.toggle("is-active", tab === "bst");
+        if (tab === "bst") renderBstGuide();
+
         const url = new URL(window.location.href);
         url.searchParams.delete("trainer");
         window.history.replaceState({}, "", url.toString());
+      }
+
+      function renderBstGuide() {
+        tierGuideGrid.innerHTML = "";
+        BST_TIERS_DEF.forEach(function (t) {
+          const pool = POKEMON.filter(function (m) { return m.bst >= t.minBst && m.bst <= t.maxBst; });
+          const card = document.createElement("div");
+          card.className = "tier-guide-card" + (selectedGuideTier === t.id ? " is-selected" : "");
+          card.onclick = function () { selectedGuideTier = t.id; renderBstGuide(); };
+          const imgs = t.samples.map(function (id) {
+            return '<img src="' + spriteUrl(id, false, false) + '" alt="" />';
+          }).join("");
+          card.innerHTML =
+            '<div class="tier-guide-top">' +
+              '<span class="tier-guide-name" style="color:' + t.color + ';">' + t.label + "</span>" +
+              '<span class="pill" style="color:' + t.color + ';border-color:' + t.color + ';">BST ' + t.minBst + "–" + t.maxBst + "</span>" +
+            "</div>" +
+            '<div class="tier-guide-cost">' + escapeHtml(t.cost) + "</div>" +
+            '<div class="tier-guide-meta">' + pool.length + " Pokémon • " + t.shiny + "</div>" +
+            '<div class="tier-guide-sprites">' + imgs + "</div>";
+          tierGuideGrid.appendChild(card);
+        });
+
+        const cur = BST_TIERS_DEF.find(function (t) { return t.id === selectedGuideTier; }) || BST_TIERS_DEF[0];
+        const mons = POKEMON.filter(function (m) { return m.bst >= cur.minBst && m.bst <= cur.maxBst; });
+        tierPoolTitle.textContent = cur.label + " Pool (BST " + cur.minBst + "–" + cur.maxBst + " • " + cur.cost + ")";
+        tierPoolCount.textContent = mons.length + " Pokémon";
+
+        tierPoolGrid.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        mons.forEach(function (mon) {
+          const cell = document.createElement("div");
+          cell.className = "dex-cell caught";
+          cell.title = mon.name + " (BST " + mon.bst + ") — Click for cry";
+          cell.onclick = function () { playCry(mon.id); };
+          cell.innerHTML =
+            '<span class="dex-id">#' + String(mon.id).padStart(3, "0") + "</span>" +
+            '<img loading="lazy" src="' + spriteUrl(mon.id, false, false) + '" alt="' + escapeHtml(mon.name) + '" />' +
+            '<div class="dex-name">' + escapeHtml(mon.name) + "</div>" +
+            '<div class="dex-bst">BST ' + mon.bst + "</div>";
+          frag.appendChild(cell);
+        });
+        tierPoolGrid.appendChild(frag);
       }
 
       function renderTrainerProfile(t) {
@@ -931,6 +1032,7 @@
       // Wire events
       btnLeaderboard.onclick = function () { showCommunityTab("leaderboard"); };
       btnRecent.onclick = function () { showCommunityTab("recent"); };
+      btnBstGuide.onclick = function () { showCommunityTab("bst"); };
       document.getElementById("btnBackLb").onclick = function () { showCommunityTab("leaderboard"); };
 
       document.getElementById("btnShareLink").onclick = function (ev) {

@@ -1,15 +1,57 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:01:43Z",
+  "updatedAt": "2026-12-19T20:09:49Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 3,
-    "totalCatches": 8,
-    "communityDex": 8,
-    "totalShinies": 0
+    "trainers": 5,
+    "totalCatches": 11,
+    "communityDex": 11,
+    "totalShinies": 1
   },
   "recentCatches": [
+    {
+      "catchId": 11,
+      "trainerKey": "usofochiky",
+      "displayName": "usofochiky",
+      "pokemonId": 253,
+      "name": "Grovyle",
+      "bst": 405,
+      "isShiny": false,
+      "tier": "uncommon",
+      "gift": "TikTok Gift",
+      "coins": 25,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:09:49Z"
+    },
+    {
+      "catchId": 10,
+      "trainerKey": "usofochiky",
+      "displayName": "usofochiky",
+      "pokemonId": 57,
+      "name": "Primeape",
+      "bst": 455,
+      "isShiny": true,
+      "tier": "rare",
+      "gift": "TikTok Gift",
+      "coins": 50,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:09:49Z"
+    },
+    {
+      "catchId": 9,
+      "trainerKey": "zspark14",
+      "displayName": "ZSpark14",
+      "pokemonId": 339,
+      "name": "Barboach",
+      "bst": 288,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:07:08Z"
+    },
     {
       "catchId": 8,
       "trainerKey": "🇨🇴lanatyg78🇨🇴",
@@ -124,6 +166,98 @@
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "usofochiky",
+      "displayName": "usofochiky",
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 75,
+      "firstSeen": "2026-12-19T20:09:49Z",
+      "lastSeen": "2026-12-19T20:09:49Z",
+      "team": [
+        {
+          "catchId": 11,
+          "pokemonId": 253,
+          "name": "Grovyle",
+          "bst": 405,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "TikTok Gift",
+          "coins": 25,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:09:49Z"
+        },
+        {
+          "catchId": 10,
+          "pokemonId": 57,
+          "name": "Primeape",
+          "bst": 455,
+          "isShiny": true,
+          "tier": "rare",
+          "gift": "TikTok Gift",
+          "coins": 50,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:09:49Z"
+        }
+      ],
+      "teamBst": 860,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 1,
+      "shinySpeciesCount": 1,
+      "pokedex": {
+        "57": {
+          "count": 1,
+          "shiny": 1,
+          "first": "2026-12-19T20:09:49Z",
+          "last": "2026-12-19T20:09:49Z"
+        },
+        "253": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:09:49Z",
+          "last": "2026-12-19T20:09:49Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "zspark14",
+      "displayName": "ZSpark14",
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-19T20:07:08Z",
+      "lastSeen": "2026-12-19T20:07:08Z",
+      "team": [
+        {
+          "catchId": 9,
+          "pokemonId": 339,
+          "name": "Barboach",
+          "bst": 288,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:07:08Z"
+        }
+      ],
+      "teamBst": 288,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "339": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:07:08Z",
+          "last": "2026-12-19T20:07:08Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "🇨🇴lanatyg78🇨🇴",

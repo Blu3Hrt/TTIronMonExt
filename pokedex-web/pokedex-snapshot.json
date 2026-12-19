@@ -1,14 +1,246 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T19:40:53Z",
+  "updatedAt": "2026-12-19T19:51:40Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 0,
-    "totalCatches": 0,
-    "communityDex": 0,
+    "trainers": 2,
+    "totalCatches": 6,
+    "communityDex": 6,
     "totalShinies": 0
   },
-  "recentCatches": [],
-  "trainers": []
+  "recentCatches": [
+    {
+      "catchId": 6,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "pokemonId": 60,
+      "name": "Poliwag",
+      "bst": 300,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Popular Vote",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:51:18Z"
+    },
+    {
+      "catchId": 5,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "pokemonId": 43,
+      "name": "Oddish",
+      "bst": 320,
+      "isShiny": false,
+      "tier": "uncommon",
+      "gift": "Blu3 Dino",
+      "coins": 10,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:50:57Z"
+    },
+    {
+      "catchId": 4,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "pokemonId": 270,
+      "name": "Lotad",
+      "bst": 220,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Blu3 Dino",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:50:43Z"
+    },
+    {
+      "catchId": 3,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "pokemonId": 10,
+      "name": "Caterpie",
+      "bst": 195,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:49:36Z"
+    },
+    {
+      "catchId": 2,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "pokemonId": 286,
+      "name": "Breloom",
+      "bst": 460,
+      "isShiny": false,
+      "tier": "rare",
+      "gift": "Game Controller",
+      "coins": 100,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:49:18Z"
+    },
+    {
+      "catchId": 1,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "pokemonId": 250,
+      "name": "Ho-Oh",
+      "bst": 680,
+      "isShiny": false,
+      "tier": "legendary",
+      "gift": "Money Gun",
+      "coins": 500,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T19:49:13Z"
+    }
+  ],
+  "trainers": [
+    {
+      "found": true,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "platform": "tiktok",
+      "totalCatches": 4,
+      "totalCoins": 13,
+      "firstSeen": "2026-12-19T19:49:36Z",
+      "lastSeen": "2026-12-19T19:51:18Z",
+      "team": [
+        {
+          "catchId": 6,
+          "pokemonId": 60,
+          "name": "Poliwag",
+          "bst": 300,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:51:18Z"
+        },
+        {
+          "catchId": 5,
+          "pokemonId": 43,
+          "name": "Oddish",
+          "bst": 320,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Blu3 Dino",
+          "coins": 10,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:50:57Z"
+        },
+        {
+          "catchId": 4,
+          "pokemonId": 270,
+          "name": "Lotad",
+          "bst": 220,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Blu3 Dino",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:50:43Z"
+        },
+        {
+          "catchId": 3,
+          "pokemonId": 10,
+          "name": "Caterpie",
+          "bst": 195,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:49:36Z"
+        }
+      ],
+      "teamBst": 1035,
+      "dexCount": 4,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "10": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:49:36Z",
+          "last": "2026-12-19T19:49:36Z"
+        },
+        "43": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:50:57Z",
+          "last": "2026-12-19T19:50:57Z"
+        },
+        "60": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:51:18Z",
+          "last": "2026-12-19T19:51:18Z"
+        },
+        "270": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:50:43Z",
+          "last": "2026-12-19T19:50:43Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 600,
+      "firstSeen": "2026-12-19T19:49:13Z",
+      "lastSeen": "2026-12-19T19:49:18Z",
+      "team": [
+        {
+          "catchId": 2,
+          "pokemonId": 286,
+          "name": "Breloom",
+          "bst": 460,
+          "isShiny": false,
+          "tier": "rare",
+          "gift": "Game Controller",
+          "coins": 100,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:49:18Z"
+        },
+        {
+          "catchId": 1,
+          "pokemonId": 250,
+          "name": "Ho-Oh",
+          "bst": 680,
+          "isShiny": false,
+          "tier": "legendary",
+          "gift": "Money Gun",
+          "coins": 500,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:49:13Z"
+        }
+      ],
+      "teamBst": 1140,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "250": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:49:13Z",
+          "last": "2026-12-19T19:49:13Z"
+        },
+        "286": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:49:18Z",
+          "last": "2026-12-19T19:49:18Z"
+        }
+      }
+    }
+  ]
 }

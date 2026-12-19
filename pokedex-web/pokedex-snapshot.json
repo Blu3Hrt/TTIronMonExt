@@ -1,15 +1,71 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:31:51Z",
+  "updatedAt": "2026-12-19T20:41:55Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 6,
-    "totalCatches": 13,
-    "communityDex": 13,
+    "trainers": 7,
+    "totalCatches": 17,
+    "communityDex": 17,
     "totalShinies": 1
   },
   "recentCatches": [
+    {
+      "catchId": 17,
+      "trainerKey": "asurahendo",
+      "displayName": "asurahendo",
+      "pokemonId": 172,
+      "name": "Pichu",
+      "bst": 205,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Rose",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:40:12Z"
+    },
+    {
+      "catchId": 16,
+      "trainerKey": "asurahendo",
+      "displayName": "asurahendo",
+      "pokemonId": 258,
+      "name": "Mudkip",
+      "bst": 310,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Rose",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:40:11Z"
+    },
+    {
+      "catchId": 15,
+      "trainerKey": "asurahendo",
+      "displayName": "asurahendo",
+      "pokemonId": 74,
+      "name": "Geodude",
+      "bst": 300,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Blu3 Dino",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:35:06Z"
+    },
+    {
+      "catchId": 14,
+      "trainerKey": "asurahendo",
+      "displayName": "asurahendo",
+      "pokemonId": 322,
+      "name": "Numel",
+      "bst": 305,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Blu3 Dino",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-19T20:35:06Z"
+    },
     {
       "catchId": 13,
       "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
@@ -194,6 +250,97 @@
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "asurahendo",
+      "displayName": "asurahendo",
+      "platform": "tiktok",
+      "totalCatches": 4,
+      "totalCoins": 4,
+      "firstSeen": "2026-12-19T20:35:06Z",
+      "lastSeen": "2026-12-19T20:40:12Z",
+      "team": [
+        {
+          "catchId": 17,
+          "pokemonId": 172,
+          "name": "Pichu",
+          "bst": 205,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Rose",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:40:12Z"
+        },
+        {
+          "catchId": 16,
+          "pokemonId": 258,
+          "name": "Mudkip",
+          "bst": 310,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Rose",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:40:11Z"
+        },
+        {
+          "catchId": 15,
+          "pokemonId": 74,
+          "name": "Geodude",
+          "bst": 300,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Blu3 Dino",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:35:06Z"
+        },
+        {
+          "catchId": 14,
+          "pokemonId": 322,
+          "name": "Numel",
+          "bst": 305,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Blu3 Dino",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:35:06Z"
+        }
+      ],
+      "teamBst": 1120,
+      "dexCount": 4,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "74": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:35:06Z",
+          "last": "2026-12-19T20:35:06Z"
+        },
+        "172": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:40:12Z",
+          "last": "2026-12-19T20:40:12Z"
+        },
+        "258": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:40:11Z",
+          "last": "2026-12-19T20:40:11Z"
+        },
+        "322": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:35:06Z",
+          "last": "2026-12-19T20:35:06Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",

@@ -95,11 +95,16 @@ def main() -> int:
         check(dup.get("duplicate") is True and dup["totalCatches"] == 8,
               "duplicate eventId is idempotent and does not double-count catch")
 
-        # 3. Snapshot JSON exported cleanly for GitHub Pages
+        # 3. Snapshot JSON exported cleanly for GitHub Pages (deterministic when DB unchanged)
         check(snap_path.is_file(), "pokedex-snapshot.json auto-exported on catch")
-        snap = json.loads(snap_path.read_text(encoding="utf-8"))
+        raw_snap_1 = snap_path.read_text(encoding="utf-8")
+        snap = json.loads(raw_snap_1)
         check(snap["stats"]["trainers"] == 1 and snap["stats"]["totalCatches"] == 8 and snap["stats"]["communityDex"] == 7,
               "snapshot JSON aggregates community stats accurately")
+        db.export_snapshot(snap_path)
+        raw_snap_2 = snap_path.read_text(encoding="utf-8")
+        check(raw_snap_1 == raw_snap_2,
+              "export_snapshot is byte-identical when no new catches occurred (prevents empty git commits)")
 
         # 4. Live HTTP server endpoints (/api/health, /api/catch, /api/trainer, /api/snapshot, /)
         server = ThreadingHTTPServer(("127.0.0.1", 0), ps.make_handler(db, ROOT / "pokedex-web", snap_path))

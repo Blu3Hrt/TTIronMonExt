@@ -520,13 +520,14 @@ class PokedexDB:
                     (SELECT COUNT(*) FROM trainers) AS trainer_count,
                     (SELECT COUNT(*) FROM catches) AS total_catches,
                     (SELECT COUNT(DISTINCT pokemon_id) FROM pokedex_entries) AS community_dex,
-                    (SELECT COALESCE(SUM(is_shiny), 0) FROM catches) AS total_shinies
+                    (SELECT COALESCE(SUM(is_shiny), 0) FROM catches) AS total_shinies,
+                    (SELECT MAX(caught_at) FROM catches) AS latest_catch_at
                 """
             ).fetchone()
 
         return {
             "version": 1,
-            "updatedAt": utc_now_iso(),
+            "updatedAt": totals["latest_catch_at"] or "",
             "dexTotal": DEX_TOTAL,
             "teamSize": TEAM_SIZE,
             "stats": {
@@ -544,6 +545,12 @@ class PokedexDB:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         body = json.dumps(snap, indent=2, ensure_ascii=False) + "\n"
+        if path.is_file():
+            try:
+                if path.read_text(encoding="utf-8") == body:
+                    return snap
+            except Exception:
+                pass
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(body, encoding="utf-8")
         tmp.replace(path)

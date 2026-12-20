@@ -149,6 +149,73 @@ def main() -> int:
             with urllib.request.urlopen(f"{base}/", timeout=5) as resp:
                 html = resp.read().decode("utf-8")
             check("IronMon Community Pokédex" in html, "GET / serves pokedex-web/index.html")
+
+            # GET /admin serves local streamer control panel
+            with urllib.request.urlopen(f"{base}/admin", timeout=5) as resp:
+                admin_html = resp.read().decode("utf-8")
+            check("Direct Tip" in admin_html and "/api/manual-roll" in admin_html,
+                  "GET /admin serves local streamer tip-roll panel")
+
+            # POST /api/manual-roll ($5 CashApp -> Legendary BST 600-720 + live alert queued)
+            roll_req = urllib.request.Request(
+                f"{base}/api/manual-roll",
+                data=json.dumps({
+                    "user": "CashAppFan",
+                    "amountUsd": 5,
+                    "source": "CashApp",
+                    "forceShiny": True,
+                    "triggerAlert": True,
+                }).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(roll_req, timeout=5) as resp:
+                roll_body = json.loads(resp.read().decode("utf-8"))
+            r_mon = roll_body["rolled"]
+            check(
+                roll_body["ok"] is True
+                and 600 <= r_mon["bst"] <= 720
+                and r_mon["tier"] == "legendary"
+                and r_mon["isShiny"] is True
+                and roll_body["alertSeq"] == 1,
+                f"POST /api/manual-roll ($5 CashApp) rolled Legendary in-range: {r_mon['pokemonName']} (BST {r_mon['bst']})",
+            )
+
+            # GET /api/manual-alerts?since=0 returns the queued live alert
+            with urllib.request.urlopen(f"{base}/api/manual-alerts?since=0", timeout=5) as resp:
+                alerts_body = json.loads(resp.read().decode("utf-8"))
+            check(
+                alerts_body["ok"] is True
+                and alerts_body["seq"] == 1
+                and len(alerts_body["alerts"]) == 1
+                and alerts_body["alerts"][0]["pokemon"]["id"] == r_mon["pokemonId"],
+                "GET /api/manual-alerts delivers pre-rolled alert to pokemon-cry-alert.html",
+            )
+
+            # POST /api/catch/shiny flips shiny off cleanly
+            cid = roll_body["catchId"]
+            shiny_req = urllib.request.Request(
+                f"{base}/api/catch/shiny",
+                data=json.dumps({"catchId": cid, "isShiny": False}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(shiny_req, timeout=5) as resp:
+                shiny_body = json.loads(resp.read().decode("utf-8"))
+            check(shiny_body["ok"] is True and shiny_body["shinyCount"] == 0,
+                  "POST /api/catch/shiny rebuilds trainer shiny count cleanly")
+
+            # POST /api/catch/undo removes catch & cleans up empty trainer
+            undo_req = urllib.request.Request(
+                f"{base}/api/catch/undo",
+                data=json.dumps({"catchId": cid}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(undo_req, timeout=5) as resp:
+                undo_body = json.loads(resp.read().decode("utf-8"))
+            check(undo_body["ok"] is True and undo_body["found"] is False,
+                  "POST /api/catch/undo removes catch and cleans up 0-catch trainer")
         finally:
             server.shutdown()
             server.server_close()

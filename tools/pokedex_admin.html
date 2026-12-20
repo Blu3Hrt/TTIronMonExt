@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streamer Tip Roll & Pokédex Admin (Local Only)</title>
+  <style>
+    :root {
+      --bg-0: #130d24;
+      --bg-1: #1e153a;
+      --card: rgba(45, 33, 82, 0.86);
+      --border: rgba(176, 158, 228, 0.34);
+      --text: #ffffff;
+      --muted: rgba(230, 222, 255, 0.74);
+      --cyan: #25f4ee;
+      --sky: #a5d4ff;
+      --pink: #fe2c55;
+      --gold: #ffe066;
+      --green: #69f0ae;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      color: var(--text);
+      font-family: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 18px 14px 40px;
+    }
+
+    .wrap { max-width: 860px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .topbar h1 { font-size: 22px; font-weight: 900; }
+    .topbar .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(8, 4, 20, 0.45);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: rgba(16, 11, 32, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(37, 244, 238, 0.16);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .pill-btn {
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: rgba(16, 11, 32, 0.72);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: transform 90ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    .pill-btn:hover { border-color: var(--cyan); }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.is-active {
+      background: linear-gradient(135deg, rgba(37, 244, 238, 0.28), rgba(254, 44, 85, 0.28));
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .tier-preview {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(14, 10, 28, 0.66);
+      border: 1px solid rgba(165, 212, 255, 0.26);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .checks input { width: 16px; height: 16px; accent-color: var(--cyan); }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .primary-btn {
+      flex: 1 1 240px;
+      cursor: pointer;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 18px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #120b24;
+      background: linear-gradient(135deg, var(--cyan) 0%, #c8b8ff 50%, var(--gold) 100%);
+      box-shadow: 0 8px 22px rgba(37, 244, 238, 0.28);
+      transition: transform 90ms ease, filter 120ms ease;
+    }
+
+    .primary-btn:hover { filter: brightness(1.06); }
+    .primary-btn:active { transform: scale(0.98); }
+    .primary-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    .sec-btn {
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: rgba(16, 11, 32, 0.78);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sec-btn:hover { border-color: var(--cyan); }
+
+    /* Result banner */
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(16, 11, 32, 0.85);
+      border: 2px solid var(--green);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .result-box.is-visible { display: flex; }
+    .result-box.is-error { border-color: var(--pink); }
+
+    .result-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .result-sprite {
+      width: 68px;
+      height: 68px;
+      image-rendering: pixelated;
+      background: rgba(113, 94, 164, 0.26);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      object-fit: contain;
+    }
+
+    .result-title { font-size: 18px; font-weight: 900; }
+    .result-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    /* Recent catches list */
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .recent-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(16, 11, 32, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .recent-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 200px;
+    }
+
+    .recent-left img {
+      width: 42px;
+      height: 42px;
+      image-rendering: pixelated;
+    }
+
+    .mini-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(113, 94, 164, 0.30);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .mini-btn:hover { border-color: var(--cyan); }
+    .mini-btn.danger:hover { border-color: var(--pink); background: rgba(254, 44, 85, 0.30); }
+    .mini-btn.gold { color: var(--gold); border-color: rgba(255, 224, 102, 0.45); }
+
+    .status-note {
+      font-size: 12.5px;
+      color: var(--sky);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>Direct Tip → Random Pokémon Roll</h1>
+        <div class="sub">Local-only streamer panel (never published to GitHub Pages)</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="sec-btn" id="btnPublishNow">Publish to GitHub Pages</button>
+        <a class="sec-btn" href="/" target="_blank">Open Pokédex Viewer ↗</a>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="grid-2">
+        <div>
+          <label class="field-label" for="viewerInput">Viewer Name</label>
+          <input type="text" id="viewerInput" list="trainerSuggestions" placeholder="Type or pick viewer..." autocomplete="off" />
+          <datalist id="trainerSuggestions"></datalist>
+
+          <label class="field-label" style="margin-top:12px;">Payment Source</label>
+          <div class="pill-row" id="sourcePills">
+            <button type="button" class="pill-btn is-active" data-source="CashApp">CashApp</button>
+            <button type="button" class="pill-btn" data-source="Venmo">Venmo</button>
+            <button type="button" class="pill-btn" data-source="PayPal">PayPal</button>
+            <button type="button" class="pill-btn" data-source="Ko-fi">Ko-fi</button>
+            <button type="button" class="pill-btn" data-source="Bonus">Bonus</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="amountInput">Tip Amount (USD $)</label>
+          <input type="number" id="amountInput" min="0.01" step="0.5" value="5" />
+          <div class="pill-row" id="amountPills">
+            <button type="button" class="pill-btn" data-amt="1">$1</button>
+            <button type="button" class="pill-btn" data-amt="2">$2</button>
+            <button type="button" class="pill-btn is-active" data-amt="5">$5</button>
+            <button type="button" class="pill-btn" data-amt="10">$10</button>
+            <button type="button" class="pill-btn" data-amt="20">$20</button>
+          </div>
+
+          <label class="field-label" for="tierSelect" style="margin-top:12px;">BST Tier Override (Optional)</label>
+          <select id="tierSelect">
+            <option value="">Auto from Tip Amount ($1 = 100 coins)</option>
+            <option value="common">Common (BST 180–310 • 4% Shiny)</option>
+            <option value="uncommon">Uncommon (BST 311–425 • 5% Shiny)</option>
+            <option value="rare">Rare (BST 426–525 • 7% Shiny)</option>
+            <option value="epic">Epic (BST 526–599 • 10% Shiny)</option>
+            <option value="legendary">Legendary (BST 600–720 • 15% Shiny)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tier-preview" id="tierPreview">
+        <span id="tierPreviewText">Roll Pool: Legendary (BST 600–720) • 15% Shiny chance</span>
+        <span id="tierPreviewCoins" style="color:var(--cyan);">500 coin equivalent</span>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="cbAlert" checked /> Play On-Screen Alert + Cry</label>
+        <label><input type="checkbox" id="cbShiny" /> Force Shiny ★</label>
+        <label><input type="checkbox" id="cbPublish" /> Publish to GitHub Pages immediately</label>
+      </div>
+
+      <div class="actions-row">
+        <button class="primary-btn" id="btnRoll">🎲 Roll Random Pokémon & Award</button>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-left">
+          <img class="result-sprite" id="resultSprite" alt="" />
+          <div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-sub" id="resultSub"></div>
+          </div>
+        </div>
+        <button class="mini-btn danger" id="btnUndoLast">Undo Catch</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <h2 style="font-size:17px;font-weight:900;">Recent Catches (Quick Fix / Undo / Shiny)</h2>
+        <button class="mini-btn" id="btnRefresh">Refresh</button>
+      </div>
+      <div class="status-note" id="publishStatus"></div>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TIERS = [
+        { id: "common",    label: "Common",    minCoins: 1,   bst: "180–310", shiny: "4%" },
+        { id: "uncommon",  label: "Uncommon",  minCoins: 10,  bst: "311–425", shiny: "5%" },
+        { id: "rare",      label: "Rare",      minCoins: 50,  bst: "426–525", shiny: "7%" },
+        { id: "epic",      label: "Epic",      minCoins: 200, bst: "526–599", shiny: "10%" },
+        { id: "legendary", label: "Legendary", minCoins: 500, bst: "600–720", shiny: "15%" }
+      ];
+
+      let activeSource = "CashApp";
+      let lastCatchId = null;
+
+      const viewerInput = document.getElementById("viewerInput");
+      const trainerSuggestions = document.getElementById("trainerSuggestions");
+      const amountInput = document.getElementById("amountInput");
+      const tierSelect = document.getElementById("tierSelect");
+      const tierPreviewText = document.getElementById("tierPreviewText");
+      const tierPreviewCoins = document.getElementById("tierPreviewCoins");
+      const cbAlert = document.getElementById("cbAlert");
+      const cbShiny = document.getElementById("cbShiny");
+      const cbPublish = document.getElementById("cbPublish");
+      const btnRoll = document.getElementById("btnRoll");
+      const resultBox = document.getElementById("resultBox");
+      const resultSprite = document.getElementById("resultSprite");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultSub = document.getElementById("resultSub");
+      const btnUndoLast = document.getElementById("btnUndoLast");
+      const recentList = document.getElementById("recentList");
+      const publishStatus = document.getElementById("publishStatus");
+
+      function spriteUrl(id, isShiny) {
+        return isShiny
+          ? "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/" + id + ".png"
+          : "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" + id + ".png";
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function updatePreview() {
+        const usd = Math.max(0.01, Number(amountInput.value) || 0);
+        const coins = Math.max(1, Math.round(usd * 100));
+        const ov = tierSelect.value;
+        let tier = TIERS[0];
+        if (ov) {
+          tier = TIERS.find(function (t) { return t.id === ov; }) || TIERS[0];
+        } else {
+          for (let i = TIERS.length - 1; i >= 0; i--) {
+            if (coins >= TIERS[i].minCoins) { tier = TIERS[i]; break; }
+          }
+        }
+        tierPreviewText.textContent =
+          "Roll Pool: " + tier.label + " (BST " + tier.bst + ") • " +
+          (cbShiny.checked ? "100% Forced Shiny ★" : (tier.shiny + " Shiny chance"));
+        tierPreviewCoins.textContent = coins.toLocaleString() + " coin equiv.";
+      }
+
+      document.getElementById("sourcePills").addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-source]");
+        if (!btn) return;
+        activeSource = btn.getAttribute("data-source");
+        document.querySelectorAll("#sourcePills .pill-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+      });
+
+      document.getElementById("amountPills").addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-amt]");
+        if (!btn) return;
+        amountInput.value = btn.getAttribute("data-amt");
+        document.querySelectorAll("#amountPills .pill-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        updatePreview();
+      });
+
+      amountInput.addEventListener("input", function () {
+        document.querySelectorAll("#amountPills .pill-btn").forEach(function (b) {
+          b.classList.toggle("is-active", Number(b.getAttribute("data-amt")) === Number(amountInput.value));
+        });
+        updatePreview();
+      });
+      tierSelect.addEventListener("change", updatePreview);
+      cbShiny.addEventListener("change", updatePreview);
+
+      async function loadSnapshot() {
+        try {
+          const r = await fetch("/api/snapshot?t=" + Date.now());
+          const snap = await r.json();
+          trainerSuggestions.innerHTML = "";
+          (snap.trainers || []).forEach(function (t) {
+            const opt = document.createElement("option");
+            opt.value = t.displayName;
+            trainerSuggestions.appendChild(opt);
+          });
+          renderRecent(snap.recentCatches || []);
+        } catch (e) {
+          publishStatus.textContent = "Could not load snapshot: " + e.message;
+        }
+      }
+
+      function renderRecent(list) {
+        if (!list.length) {
+          recentList.innerHTML = '<div style="color:var(--muted);padding:12px;">No catches recorded yet.</div>';
+          return;
+        }
+        recentList.innerHTML = "";
+        list.slice(0, 15).forEach(function (c) {
+          const row = document.createElement("div");
+          row.className = "recent-row";
+          row.innerHTML =
+            '<div class="recent-left">' +
+              '<img src="' + spriteUrl(c.pokemonId, c.isShiny) + '" alt="" />' +
+              "<div>" +
+                '<div style="font-weight:900;font-size:14.5px;">' +
+                  (c.isShiny ? "★ " : "") + escapeHtml(c.name) +
+                  ' <span style="color:var(--sky);font-size:12px;">(BST ' + c.bst + ")</span>" +
+                "</div>" +
+                '<div style="font-size:12px;color:var(--muted);">' +
+                  escapeHtml(c.displayName) + " • " + escapeHtml(c.gift || c.platform) +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+            '<div style="display:flex;gap:6px;">' +
+              '<button class="mini-btn ' + (c.isShiny ? "gold" : "") + '" data-act="shiny" data-id="' + c.catchId + '" data-val="' + (!c.isShiny) + '">' +
+                (c.isShiny ? "★ Shiny" : "☆ Make Shiny") +
+              "</button>" +
+              '<button class="mini-btn danger" data-act="del" data-id="' + c.catchId + '">Delete</button>' +
+            "</div>";
+          recentList.appendChild(row);
+        });
+      }
+
+      recentList.addEventListener("click", async function (ev) {
+        const btn = ev.target.closest("[data-act]");
+        if (!btn) return;
+        const act = btn.getAttribute("data-act");
+        const id = Number(btn.getAttribute("data-id"));
+        if (act === "shiny") {
+          const nextShiny = btn.getAttribute("data-val") === "true";
+          await fetch("/api/catch/shiny", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ catchId: id, isShiny: nextShiny })
+          });
+          loadSnapshot();
+        } else if (act === "del") {
+          await fetch("/api/catch/undo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ catchId: id })
+          });
+          loadSnapshot();
+        }
+      });
+
+      btnRoll.addEventListener("click", async function () {
+        const user = viewerInput.value.trim();
+        if (!user) {
+          viewerInput.focus();
+          resultBox.className = "result-box is-visible is-error";
+          resultSprite.style.display = "none";
+          resultTitle.textContent = "Enter a viewer name first!";
+          resultSub.textContent = "";
+          btnUndoLast.style.display = "none";
+          return;
+        }
+        btnRoll.disabled = true;
+        try {
+          const resp = await fetch("/api/manual-roll", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              user: user,
+              amountUsd: Number(amountInput.value) || 1,
+              source: activeSource,
+              tier: tierSelect.value || "",
+              forceShiny: cbShiny.checked,
+              triggerAlert: cbAlert.checked,
+              publishNow: cbPublish.checked
+            })
+          });
+          const data = await resp.json();
+          if (!data.ok) throw new Error(data.error || "Roll failed");
+
+          const r = data.rolled;
+          const tr = data.trainer;
+          lastCatchId = data.catchId;
+          resultBox.className = "result-box is-visible";
+          resultSprite.style.display = "block";
+          resultSprite.src = spriteUrl(r.pokemonId, r.isShiny);
+          resultTitle.textContent =
+            (r.isShiny ? "★ SHINY " : "") + r.pokemonName +
+            " (BST " + r.bst + " • " + r.tierLabel + ")" +
+            (tr.isNewDex ? " — NEW DEX!" : "");
+          resultSub.textContent =
+            "Awarded to " + tr.displayName + " (" + data.giftLabel + ") • Team BST " +
+            (tr.teamBst || 0).toLocaleString() + " • Dex " + tr.dexCount + "/" + tr.dexTotal +
+            (data.alertSeq ? " • Live alert sent!" : "");
+          btnUndoLast.style.display = lastCatchId ? "inline-block" : "none";
+          cbShiny.checked = false;
+          updatePreview();
+          loadSnapshot();
+        } catch (err) {
+          resultBox.className = "result-box is-visible is-error";
+          resultSprite.style.display = "none";
+          resultTitle.textContent = "Error: " + err.message;
+          resultSub.textContent = "";
+          btnUndoLast.style.display = "none";
+        } finally {
+          btnRoll.disabled = false;
+        }
+      });
+
+      btnUndoLast.addEventListener("click", async function () {
+        if (!lastCatchId) return;
+        await fetch("/api/catch/undo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ catchId: lastCatchId })
+        });
+        lastCatchId = null;
+        resultBox.classList.remove("is-visible");
+        loadSnapshot();
+      });
+
+      document.getElementById("btnPublishNow").addEventListener("click", async function () {
+        publishStatus.textContent = "Publishing snapshot to GitHub Pages...";
+        try {
+          const r = await fetch("/api/publish", { method: "POST", body: "{}" });
+          const d = await r.json();
+          publishStatus.textContent = d.reason || (d.pushed ? "Published!" : "Done.");
+        } catch (e) {
+          publishStatus.textContent = "Publish failed: " + e.message;
+        }
+      });
+
+      document.getElementById("btnRefresh").addEventListener("click", loadSnapshot);
+
+      updatePreview();
+      loadSnapshot();
+    })();
+  </script>
+</body>
+</html>

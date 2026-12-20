@@ -1119,7 +1119,9 @@
 
       function enqueueAlert(evt) {
         const now = Date.now();
-        const tier = getTierForCoins(evt.coins);
+        const tier = evt.preRolledTierId
+          ? (TIERS.find(function (t) { return t.id === evt.preRolledTierId; }) || getTierForCoins(evt.coins))
+          : getTierForCoins(evt.coins);
         const userKey = normalizeName(evt.userId || evt.user || "anon");
 
         // Bypass cooldown ONLY for direct high-priority overrides or 0s-cooldown tiers (Epic/Legendary/Tips)
@@ -1148,6 +1150,9 @@
           tier: tier,
           forceShiny: Boolean(evt.forceShiny),
           isTestEvent: Boolean(evt.isTestEvent),
+          preRolledPokemon: evt.preRolledPokemon || null,
+          preRolledShiny: evt.preRolledShiny !== undefined ? Boolean(evt.preRolledShiny) : null,
+          preSavedSummary: evt.preSavedSummary || null,
           enqueuedAt: now
         };
 
@@ -1382,12 +1387,18 @@
         isShowing = true;
         const item = alertQueue.shift();
 
-        const mon = pickPokemonForTier(item.tier);
+        const mon = item.preRolledPokemon || pickPokemonForTier(item.tier);
         const shinyChance = Math.min(0.5, CONFIG.baseShinyRate + item.tier.shinyBonus);
-        const isShiny = item.forceShiny || (CONFIG.baseShinyRate > 0 && Math.random() < shinyChance);
+        const isShiny = item.preRolledShiny !== null
+          ? item.preRolledShiny
+          : (item.forceShiny || (CONFIG.baseShinyRate > 0 && Math.random() < shinyChance));
 
-        // Save catch to local SQLite server (or instant fallback), then display alert with 6-mon team + NEW DEX badge
-        recordCatchToServer(item, mon, isShiny).then(function (summary) {
+        // If already rolled & saved by /api/manual-roll, use preSavedSummary directly (no double DB write!)
+        const summaryPromise = item.preSavedSummary
+          ? Promise.resolve(item.preSavedSummary)
+          : recordCatchToServer(item, mon, isShiny);
+
+        summaryPromise.then(function (summary) {
           const isNewDex = Boolean(summary && summary.isNewDex);
 
           // Apply tier, shiny, & new-dex styling
@@ -1743,11 +1754,60 @@
         });
       }
 
+      // --- Connection 3: Local Pokedex Server Manual Tip Alerts (CashApp / Venmo / PayPal /admin rolls) ---
+      function startManualAlertPoller() {
+        const api = CONFIG.pokedexApi;
+        if (!api || api.toLowerCase() === "off" || api.toLowerCase() === "none") return;
+        const base = api.replace(/\/+$/, "");
+        let lastSeq = null;
+
+        function poll() {
+          const url = lastSeq === null
+            ? (base + "/api/manual-alerts?init=1&t=" + Date.now())
+            : (base + "/api/manual-alerts?since=" + lastSeq + "&t=" + Date.now());
+          fetch(url)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              if (!data || !data.ok) return;
+              if (lastSeq === null) {
+                lastSeq = Number(data.seq) || 0;
+                return;
+              }
+              if (typeof data.seq === "number" && data.seq > lastSeq) {
+                lastSeq = data.seq;
+              }
+              (data.alerts || []).forEach(function (a) {
+                if (!a || !a.pokemon) return;
+                ingestGiftEvent({
+                  eventId: a.eventId || ("manual-seq-" + a.seq),
+                  user: a.user || "Supporter",
+                  userId: a.user || "supporter",
+                  platform: a.platform || "tip",
+                  gift: a.gift || "Direct Tip",
+                  coins: Number(a.coins) || 100,
+                  amountLabel: a.amountLabel || a.gift || "Tip",
+                  preRolledPokemon: a.pokemon,
+                  preRolledShiny: Boolean(a.isShiny),
+                  preRolledTierId: a.tier || null,
+                  preSavedSummary: a.summary || null,
+                  immediate: true,
+                  bypassCooldown: true
+                });
+              });
+            })
+            .catch(function () { /* server offline; retry silently */ });
+        }
+
+        poll();
+        setInterval(poll, 1500);
+      }
+
       // Expose helper for manual console / Streamer.bot browser JS testing
       window.triggerPokemonCryAlert = ingestGiftEvent;
 
       connectTikFinity();
       connectStreamerBot();
+      startManualAlertPoller();
     })();
   </script>
 </body>

@@ -21,7 +21,9 @@ d:\Coding\TTIronMonExt\
     sync_overlay.py         # Generates OBS overlay gift icon index & menu data
     build_pokemon_bst.py    # Extracts Gen 1-3 Pokemon BST dataset from PokemonData.lua
     pokedex_server.py       # Local SQLite viewer team (6 recent) & Pokedex API + web server
-    start_pokedex_server.bat # One-click launcher for the local Pokedex server (port 8765)
+    pokedex_admin.html      # Local-only streamer panel (/admin) for CashApp/Venmo/PayPal rolls
+    start_pokedex_server.bat # Hidden background launcher for the local Pokedex server (port 8765)
+    stop_pokedex_server.bat # Final GitHub Pages publish + clean background shutdown
     sb_doaction_args.py     # Manual Streamer.bot WebSocket DoAction helper
   overlay\
     tiktok-gifts-menu.html  # Animated OBS Browser Source menu (15s show / 45s wait)
@@ -129,7 +131,8 @@ Every Pokémon caught through `pokemon-cry-alert.html` is automatically saved to
 
 - **Start the local DB server:** Double-click `tools\start_pokedex_server.bat` (or run `python tools\pokedex_server.py --port 8765`).
   - Live catches record to `POST http://127.0.0.1:8765/api/catch` and return the viewer's **6 most recent Pokémon (active team)**, **Team BST**, and **`★ NEW DEX!`** status directly to the alert overlay.
-  - Browse locally anytime at `http://127.0.0.1:8765/` (shows leaderboards, every viewer's 6-Pokémon team, and full 386-species Pokédex with clickable cries).
+  - Browse locally anytime at `http://127.0.0.1:8765/` (shows leaderboards, every viewer's 6-Pokémon team, BST Tiers guide, and full 386-species Pokédex with clickable cries).
+  - **Manual Direct-Tip Roller (CashApp / Venmo / PayPal):** Open `http://127.0.0.1:8765/admin` (local-only, never published to GitHub Pages) to enter a viewer's name and `$` amount (`$1`–`$20+`), roll a random in-range Gen 1–3 Pokémon + Shiny chance, save it to SQLite, trigger the live on-screen alert + cry, or undo/toggle Shiny in 1 click.
 - **Host online for \$0/month on GitHub Pages (24/7 even when your PC is off):**
   1. Push this repo to GitHub and enable **Settings → Pages → Source: GitHub Actions** (`.github/workflows/deploy-pokedex-pages.yml` is already included).
   2. Publish new catches anytime with `python tools\pokedex_server.py --publish-now`, or run the server with `--auto-push-minutes 10` during stream to update the live GitHub Pages site automatically every 10 minutes.

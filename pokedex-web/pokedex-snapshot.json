@@ -1,15 +1,43 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T14:09:26Z",
+  "updatedAt": "2026-12-21T14:15:27Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 12,
-    "totalCatches": 33,
-    "communityDex": 31,
+    "trainers": 13,
+    "totalCatches": 35,
+    "communityDex": 32,
     "totalShinies": 2
   },
   "recentCatches": [
+    {
+      "catchId": 35,
+      "trainerKey": "nina in the chi 💎♒️",
+      "displayName": "Nina in the Chi 💎♒️",
+      "pokemonId": 162,
+      "name": "Furret",
+      "bst": 415,
+      "isShiny": false,
+      "tier": "uncommon",
+      "gift": "Blu3 Dino",
+      "coins": 14,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-21T14:15:27Z"
+    },
+    {
+      "catchId": 34,
+      "trainerKey": "nina in the chi 💎♒️",
+      "displayName": "Nina in the Chi 💎♒️",
+      "pokemonId": 183,
+      "name": "Marill",
+      "bst": 250,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-21T14:14:33Z"
+    },
     {
       "catchId": 33,
       "trainerKey": "boffa",
@@ -331,37 +359,64 @@
       "coins": 25,
       "platform": "tiktok",
       "caughtAt": "2026-12-19T20:09:49Z"
-    },
-    {
-      "catchId": 10,
-      "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
-      "displayName": "Chiky w the Cup 🇵🇷🧜🏽‍♀️🥐",
-      "pokemonId": 57,
-      "name": "Primeape",
-      "bst": 455,
-      "isShiny": true,
-      "tier": "rare",
-      "gift": "TikTok Gift",
-      "coins": 50,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-19T20:09:49Z"
-    },
-    {
-      "catchId": 9,
-      "trainerKey": "zspark14",
-      "displayName": "ZSpark14",
-      "pokemonId": 339,
-      "name": "Barboach",
-      "bst": 288,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-19T20:07:08Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "nina in the chi 💎♒️",
+      "displayName": "Nina in the Chi 💎♒️",
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 15,
+      "firstSeen": "2026-12-21T14:14:33Z",
+      "lastSeen": "2026-12-21T14:15:27Z",
+      "team": [
+        {
+          "catchId": 35,
+          "pokemonId": 162,
+          "name": "Furret",
+          "bst": 415,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Blu3 Dino",
+          "coins": 14,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:15:27Z"
+        },
+        {
+          "catchId": 34,
+          "pokemonId": 183,
+          "name": "Marill",
+          "bst": 250,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:14:33Z"
+        }
+      ],
+      "teamBst": 665,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "162": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:15:27Z",
+          "last": "2026-12-21T14:15:27Z"
+        },
+        "183": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:14:33Z",
+          "last": "2026-12-21T14:14:33Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "boffa",

@@ -221,6 +221,96 @@ def main() -> int:
                 undo_body = json.loads(resp.read().decode("utf-8"))
             check(undo_body["ok"] is True and undo_body["found"] is False,
                   "POST /api/catch/undo removes catch and cleans up 0-catch trainer")
+
+            # 5. Display name rename with permanent account_id + @handle alias preservation
+            r_orig = db.record_catch(
+                user="OldDisplayName ✨",
+                user_id="6834847136066487301",
+                handle="usofchiky",
+                platform="tiktok",
+                pokemon_id=57,
+                pokemon_name="Primeape",
+                bst=455,
+                is_shiny=True,
+                tier="rare",
+                gift="Rose",
+                coins=1,
+                event_id="RENAME-1",
+            )
+            r_renamed = db.record_catch(
+                user="BrandNewName 2027",
+                user_id="6834847136066487301",
+                handle="usofchiky",
+                platform="tiktok",
+                pokemon_id=253,
+                pokemon_name="Grovyle",
+                bst=405,
+                is_shiny=False,
+                tier="uncommon",
+                gift="Doughnut",
+                coins=25,
+                event_id="RENAME-2",
+            )
+            check(
+                r_renamed["trainerKey"] == r_orig["trainerKey"]
+                and r_renamed["displayName"] == "BrandNewName 2027"
+                and r_renamed["totalCatches"] == 2
+                and r_renamed["dexCount"] == 2,
+                "display name change with same numeric account_id updates existing profile without duplicating",
+            )
+            by_old = db.get_trainer("OldDisplayName ✨")
+            by_handle = db.get_trainer("usofchiky")
+            check(
+                by_old["found"] is True and by_old["displayName"] == "BrandNewName 2027"
+                and by_handle["found"] is True and by_handle["displayName"] == "BrandNewName 2027",
+                "old display name and @handle both resolve to renamed trainer profile",
+            )
+
+            # 6. POST /api/trainers/merge merges a separate Twitch profile into the TikTok trainer
+            db.record_catch(
+                user="ChikyTwitch",
+                user_id="99887766",
+                platform="twitch",
+                pokemon_id=131,
+                pokemon_name="Lapras",
+                bst=535,
+                is_shiny=False,
+                tier="epic",
+                gift="200 Bits",
+                coins=200,
+                event_id="MERGE-TW-1",
+            )
+            merge_req = urllib.request.Request(
+                f"{base}/api/trainers/merge",
+                data=json.dumps({"source": "ChikyTwitch", "target": "BrandNewName 2027"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(merge_req, timeout=5) as resp:
+                merge_body = json.loads(resp.read().decode("utf-8"))
+            check(
+                merge_body["ok"] is True
+                and merge_body["totalCatches"] == 3
+                and merge_body["dexCount"] == 3
+                and "chikytwitch" in (merge_body.get("aliases") or []),
+                "POST /api/trainers/merge combines catches/Dex and preserves merged name as alias",
+            )
+
+            # 7. POST /api/trainers/alias adds a custom alias lookup
+            alias_req = urllib.request.Request(
+                f"{base}/api/trainers/alias",
+                data=json.dumps({"trainer": "BrandNewName 2027", "alias": "@ChikyAlt"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(alias_req, timeout=5) as resp:
+                alias_body = json.loads(resp.read().decode("utf-8"))
+            with urllib.request.urlopen(f"{base}/api/trainer/ChikyAlt?format=chat", timeout=5) as resp:
+                alias_chat = resp.read().decode("utf-8")
+            check(
+                alias_body["ok"] is True and "BrandNewName 2027" in alias_chat and "Dex: 3/386" in alias_chat,
+                "POST /api/trainers/alias resolves custom alias in !team/!dex chat lookup",
+            )
         finally:
             server.shutdown()
             server.server_close()

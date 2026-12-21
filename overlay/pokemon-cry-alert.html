@@ -1140,6 +1140,7 @@
           eventId: evt.eventId || null,
           user: evt.user || "Viewer",
           userId: evt.userId || evt.user || "anon",
+          handle: evt.handle || null,
           userKey: userKey,
           platform: evt.platform || "tiktok",
           gift: evt.gift || "Gift",
@@ -1238,6 +1239,7 @@
               eventId: raw.eventId || null,
               user: raw.user || "Viewer",
               userId: raw.userId || raw.user || "anon",
+              handle: raw.handle || null,
               platform: raw.platform || "tiktok",
               gift: raw.gift || "Gift",
               count: Math.max(1, Number(raw.count) || 1),
@@ -1322,6 +1324,7 @@
           body: JSON.stringify({
             user: item.user,
             userId: item.userId,
+            handle: item.handle || null,
             platform: item.platform || "tiktok",
             pokemonId: mon.id,
             pokemonName: mon.name,
@@ -1530,6 +1533,7 @@
               : !isStreakable;
 
             const user = d.nickname || u.nickname || d.uniqueId || u.uniqueId || "TikTok Viewer";
+            const handle = d.uniqueId || u.uniqueId || null;
             const userId = d.userId || d.senderUserId || u.userId || u.uniqueId || d.uniqueId || user;
             const giftName = d.giftName || gd.giftName || eg.name || "TikTok Gift";
             const iconUrl =
@@ -1543,6 +1547,7 @@
               eventId: repeatEnd && rawId ? ("tf-" + rawId + "-" + repeatCount) : null,
               user: user,
               userId: userId,
+              handle: handle,
               gift: giftName,
               count: repeatCount,
               coins: unitCoins * repeatCount,
@@ -1658,11 +1663,13 @@
                 ? "Anonymous"
                 : (u.name || u.login || m.displayName || m.username || d.displayName || d.userName || d.username || "Twitch Viewer");
               const userId = u.id || u.login || m.userId || m.username || user;
+              const handle = isAnon ? null : (u.login || m.username || d.username || null);
               const rawMsgId = d.messageId || m.msgId || d.id || null;
               ingestGiftEvent({
                 eventId: rawMsgId ? ("tw-cheer-" + rawMsgId) : null,
                 user: user,
                 userId: userId,
+                handle: handle,
                 platform: "twitch",
                 gift: bits === 1 ? "1 Bit" : (bits.toLocaleString() + " Bits"),
                 coins: bits,

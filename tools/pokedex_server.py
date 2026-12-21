@@ -184,6 +184,18 @@ def normalize_trainer_key(user: str, user_id: Optional[str] = None, platform: st
     return clean
 
 
+def is_permanent_account_id(account_id: Optional[str], display_name: str = "") -> bool:
+    """True when account_id looks like a real platform user ID (e.g. numeric TikTok/Twitch ID)."""
+    if not account_id:
+        return False
+    s = str(account_id).strip()
+    if not s or s.lower() in ("anon", "anonymous", "viewer", "supporter"):
+        return False
+    if s.isdigit():
+        return True
+    return normalize_trainer_key(s) != normalize_trainer_key(display_name)
+
+
 class PokedexDB:
     """Thread-safe SQLite store for viewer catches, rolling 6-Pokemon teams, and full Pokedex."""
 
@@ -245,8 +257,102 @@ class PokedexDB:
                     last_caught_at  TEXT NOT NULL,
                     PRIMARY KEY (trainer_key, pokemon_id)
                 );
+
+                CREATE TABLE IF NOT EXISTS trainer_aliases (
+                    alias_key    TEXT PRIMARY KEY,
+                    trainer_key  TEXT NOT NULL REFERENCES trainers(trainer_key) ON DELETE CASCADE,
+                    created_at   TEXT NOT NULL
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_trainers_platform_account
+                    ON trainers(platform, account_id);
+
+                CREATE INDEX IF NOT EXISTS idx_trainer_aliases_trainer
+                    ON trainer_aliases(trainer_key);
                 """
             )
+            # Backfill aliases for any existing trainers so lookups always work
+            now_iso = utc_now_iso()
+            for r in conn.execute("SELECT trainer_key, display_name FROM trainers").fetchall():
+                self._record_alias_locked(conn, r["trainer_key"], r["trainer_key"], now_iso)
+                self._record_alias_locked(conn, r["display_name"], r["trainer_key"], now_iso)
+
+    def _record_alias_locked(
+        self,
+        conn: sqlite3.Connection,
+        raw_alias: Optional[str],
+        trainer_key: str,
+        now_iso: str,
+        overwrite: bool = False,
+    ) -> None:
+        if not raw_alias:
+            return
+        alias_key = normalize_trainer_key(str(raw_alias))
+        if not alias_key or alias_key in ("viewer", "anon", "anonymous", "supporter", "tiktok viewer", "twitch viewer"):
+            return
+        if overwrite:
+            conn.execute(
+                """
+                INSERT INTO trainer_aliases (alias_key, trainer_key, created_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(alias_key) DO UPDATE SET trainer_key = excluded.trainer_key
+                """,
+                (alias_key, trainer_key, now_iso),
+            )
+        else:
+            conn.execute(
+                "INSERT OR IGNORE INTO trainer_aliases (alias_key, trainer_key, created_at) VALUES (?, ?, ?)",
+                (alias_key, trainer_key, now_iso),
+            )
+
+    def _resolve_trainer_key_locked(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        display_name: str,
+        user_id: Optional[str] = None,
+        handle: Optional[str] = None,
+        platform: str = "tiktok",
+    ) -> Optional[str]:
+        # 1. Permanent platform account_id (survives any display name or @handle change!)
+        if is_permanent_account_id(user_id, display_name):
+            uid = str(user_id).strip()
+            row = conn.execute(
+                "SELECT trainer_key FROM trainers WHERE LOWER(platform) = LOWER(?) AND account_id = ? LIMIT 1",
+                (platform, uid),
+            ).fetchone()
+            if row is not None:
+                return row["trainer_key"]
+            if uid.isdigit():
+                row2 = conn.execute(
+                    "SELECT trainer_key FROM trainers WHERE account_id = ? LIMIT 1",
+                    (uid,),
+                ).fetchone()
+                if row2 is not None:
+                    return row2["trainer_key"]
+
+        # 2. Alias lookup (previous display names, @handles, merged cross-platform names)
+        candidates = []
+        if display_name:
+            candidates.append(normalize_trainer_key(display_name))
+        if handle:
+            candidates.append(normalize_trainer_key(handle))
+        for cand in candidates:
+            if not cand:
+                continue
+            row = conn.execute(
+                "SELECT trainer_key FROM trainer_aliases WHERE alias_key = ? LIMIT 1",
+                (cand,),
+            ).fetchone()
+            if row is not None:
+                return row["trainer_key"]
+            row2 = conn.execute(
+                "SELECT trainer_key FROM trainers WHERE trainer_key = ? OR LOWER(display_name) = ? LIMIT 1",
+                (cand, cand),
+            ).fetchone()
+            if row2 is not None:
+                return row2["trainer_key"]
+        return None
 
     def record_catch(
         self,
@@ -261,11 +367,18 @@ class PokedexDB:
         coins: int = 1,
         platform: str = "tiktok",
         user_id: Optional[str] = None,
+        handle: Optional[str] = None,
         event_id: Optional[str] = None,
         caught_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        display_name = (user or user_id or "Viewer").strip().lstrip("@") or "Viewer"
-        trainer_key = normalize_trainer_key(display_name, user_id, platform)
+        display_name = (user or handle or user_id or "Viewer").strip().lstrip("@") or "Viewer"
+        clean_uid = str(user_id).strip() if user_id else None
+        if clean_uid == "":
+            clean_uid = None
+        clean_handle = str(handle).strip().lstrip("@") if handle else None
+        if clean_handle == "":
+            clean_handle = None
+
         pokemon_id = int(pokemon_id)
         bst = int(bst)
         coins = max(0, int(coins))
@@ -290,33 +403,61 @@ class PokedexDB:
                     summary["isNewShiny"] = False
                     return summary
 
-            existing_trainer = conn.execute(
-                "SELECT trainer_key FROM trainers WHERE trainer_key = ?",
-                (trainer_key,),
-            ).fetchone()
-            if existing_trainer is None:
+            resolved_key = self._resolve_trainer_key_locked(
+                conn,
+                display_name=display_name,
+                user_id=clean_uid,
+                handle=clean_handle,
+                platform=platform,
+            )
+
+            if resolved_key is None:
+                trainer_key = normalize_trainer_key(display_name, clean_uid, platform)
+                # Guard against rare key collision with a different permanent account_id
+                clash = conn.execute(
+                    "SELECT account_id FROM trainers WHERE trainer_key = ?",
+                    (trainer_key,),
+                ).fetchone()
+                if clash is not None and clean_uid and clash["account_id"] and clash["account_id"] != clean_uid:
+                    trainer_key = f"{platform.lower()}:{clean_uid}"
                 conn.execute(
                     """
                     INSERT INTO trainers (trainer_key, display_name, platform, account_id,
                                           total_catches, total_coins, first_seen, last_seen)
                     VALUES (?, ?, ?, ?, 1, ?, ?, ?)
                     """,
-                    (trainer_key, display_name, platform, user_id, coins, now_iso, now_iso),
+                    (trainer_key, display_name, platform, clean_uid, coins, now_iso, now_iso),
                 )
             else:
+                trainer_key = resolved_key
+                prev = conn.execute(
+                    "SELECT display_name, account_id FROM trainers WHERE trainer_key = ?",
+                    (trainer_key,),
+                ).fetchone()
+                # Preserve old display name in aliases if the viewer renamed themselves
+                if prev is not None and prev["display_name"] and prev["display_name"] != display_name:
+                    self._record_alias_locked(conn, prev["display_name"], trainer_key, now_iso)
+                # Prefer a real permanent account_id if the existing record didn't have one yet
+                new_acct = clean_uid if is_permanent_account_id(clean_uid, display_name) else None
                 conn.execute(
                     """
                     UPDATE trainers
                        SET display_name = ?,
                            platform = COALESCE(NULLIF(?, ''), platform),
-                           account_id = COALESCE(NULLIF(?, ''), account_id),
+                           account_id = COALESCE(NULLIF(account_id, ''), ?),
                            total_catches = total_catches + 1,
                            total_coins = total_coins + ?,
                            last_seen = ?
                      WHERE trainer_key = ?
                     """,
-                    (display_name, platform, user_id, coins, now_iso, trainer_key),
+                    (display_name, platform, new_acct or clean_uid, coins, now_iso, trainer_key),
                 )
+
+            # Record current display name, trainer key, and @handle as searchable aliases
+            self._record_alias_locked(conn, trainer_key, trainer_key, now_iso)
+            self._record_alias_locked(conn, display_name, trainer_key, now_iso, overwrite=True)
+            if clean_handle:
+                self._record_alias_locked(conn, clean_handle, trainer_key, now_iso, overwrite=True)
 
             conn.execute(
                 """
@@ -449,10 +590,18 @@ class PokedexDB:
                 "last": r["last_caught_at"],
             }
 
+        alias_rows = conn.execute(
+            "SELECT alias_key FROM trainer_aliases WHERE trainer_key = ? ORDER BY alias_key ASC",
+            (trainer_key,),
+        ).fetchall()
+        cur_disp_norm = normalize_trainer_key(t["display_name"])
+        aliases = [r["alias_key"] for r in alias_rows if r["alias_key"] != cur_disp_norm]
+
         return {
             "found": True,
             "trainerKey": t["trainer_key"],
             "displayName": t["display_name"],
+            "aliases": aliases,
             "platform": t["platform"],
             "totalCatches": int(t["total_catches"]),
             "totalCoins": int(t["total_coins"]),
@@ -468,15 +617,86 @@ class PokedexDB:
         }
 
     def get_trainer(self, query: str) -> Dict[str, Any]:
-        key = normalize_trainer_key(query)
+        raw = str(query or "").strip()
+        key = normalize_trainer_key(raw)
         with self._lock, closing(self._connect()) as conn:
             row = conn.execute(
-                "SELECT trainer_key FROM trainers WHERE trainer_key = ? OR LOWER(display_name) = ? LIMIT 1",
-                (key, key),
+                """
+                SELECT trainer_key FROM trainers
+                 WHERE trainer_key = ? OR LOWER(display_name) = ? OR account_id = ?
+                 LIMIT 1
+                """,
+                (key, key, raw),
             ).fetchone()
+            if row is None:
+                row = conn.execute(
+                    "SELECT trainer_key FROM trainer_aliases WHERE alias_key = ? LIMIT 1",
+                    (key,),
+                ).fetchone()
             if row is None:
                 return self._get_trainer_summary_locked(conn, key)
             return self._get_trainer_summary_locked(conn, row["trainer_key"])
+
+    def add_alias(self, trainer_query: str, alias: str) -> Dict[str, Any]:
+        alias_clean = normalize_trainer_key(alias)
+        if not alias_clean:
+            return {"ok": False, "error": "Alias cannot be empty"}
+        with self._lock, closing(self._connect()) as conn, conn:
+            t_info = self.get_trainer(trainer_query)
+            if not t_info.get("found"):
+                return {"ok": False, "error": f"Trainer '{trainer_query}' not found"}
+            t_key = t_info["trainerKey"]
+            self._record_alias_locked(conn, alias_clean, t_key, utc_now_iso(), overwrite=True)
+            summary = self._get_trainer_summary_locked(conn, t_key)
+        if self.snapshot_path is not None:
+            self.export_snapshot(self.snapshot_path)
+        summary["ok"] = True
+        return summary
+
+    def merge_trainers(self, source_query: str, target_query: str) -> Dict[str, Any]:
+        """Merge source trainer's catches, Pokedex entries, and aliases into target trainer."""
+        with self._lock, closing(self._connect()) as conn, conn:
+            src_info = self.get_trainer(source_query)
+            dst_info = self.get_trainer(target_query)
+            if not src_info.get("found"):
+                return {"ok": False, "error": f"Source trainer '{source_query}' not found"}
+            if not dst_info.get("found"):
+                return {"ok": False, "error": f"Target trainer '{target_query}' not found"}
+            src_key = src_info["trainerKey"]
+            dst_key = dst_info["trainerKey"]
+            if src_key == dst_key:
+                return {"ok": False, "error": "Source and target are already the same trainer"}
+
+            src_row = conn.execute("SELECT display_name, account_id FROM trainers WHERE trainer_key = ?", (src_key,)).fetchone()
+            dst_row = conn.execute("SELECT display_name, account_id FROM trainers WHERE trainer_key = ?", (dst_key,)).fetchone()
+            old_aliases = [
+                r["alias_key"]
+                for r in conn.execute("SELECT alias_key FROM trainer_aliases WHERE trainer_key = ?", (src_key,)).fetchall()
+            ]
+
+            conn.execute("UPDATE catches SET trainer_key = ? WHERE trainer_key = ?", (dst_key, src_key))
+            conn.execute("DELETE FROM trainer_aliases WHERE trainer_key = ?", (src_key,))
+            conn.execute("DELETE FROM pokedex_entries WHERE trainer_key = ?", (src_key,))
+            conn.execute("DELETE FROM trainers WHERE trainer_key = ?", (src_key,))
+
+            # Adopt source's account_id if target didn't have a permanent one
+            if (not dst_row["account_id"] or not is_permanent_account_id(dst_row["account_id"], dst_row["display_name"])) and src_row["account_id"]:
+                conn.execute("UPDATE trainers SET account_id = ? WHERE trainer_key = ?", (src_row["account_id"], dst_key))
+
+            now_iso = utc_now_iso()
+            self._record_alias_locked(conn, src_key, dst_key, now_iso, overwrite=True)
+            self._record_alias_locked(conn, src_row["display_name"], dst_key, now_iso, overwrite=True)
+            for al in old_aliases:
+                self._record_alias_locked(conn, al, dst_key, now_iso, overwrite=True)
+
+            self._rebuild_trainer_aggregates_locked(conn, dst_key)
+            summary = self._get_trainer_summary_locked(conn, dst_key)
+
+        if self.snapshot_path is not None:
+            self.export_snapshot(self.snapshot_path)
+        summary["ok"] = True
+        summary["mergedFrom"] = src_info["displayName"]
+        return summary
 
     def build_snapshot(self) -> Dict[str, Any]:
         with self._lock, closing(self._connect()) as conn:
@@ -834,6 +1054,7 @@ def make_handler(db: PokedexDB, web_dir: Path, snapshot_path: Path, alert_queue:
                     result = db.record_catch(
                         user=user,
                         user_id=body.get("userId"),
+                        handle=body.get("handle") or body.get("uniqueId") or body.get("login"),
                         platform=str(body.get("platform") or "tiktok"),
                         pokemon_id=pokemon_id,
                         pokemon_name=pokemon_name,
@@ -1009,6 +1230,32 @@ def make_handler(db: PokedexDB, web_dir: Path, snapshot_path: Path, alert_queue:
                     cid = int(body.get("catchId") or 0)
                     res = db.set_catch_shiny(cid, bool(body.get("isShiny")))
                     self._send_json(200 if res.get("ok") else 404, res)
+                except Exception as exc:
+                    self._send_json(500, {"ok": False, "error": str(exc)})
+                return
+
+            if route == "/api/trainers/merge":
+                try:
+                    src = str(body.get("source") or "").strip()
+                    dst = str(body.get("target") or "").strip()
+                    if not src or not dst:
+                        self._send_json(400, {"ok": False, "error": "Both source and target trainers are required"})
+                        return
+                    res = db.merge_trainers(src, dst)
+                    self._send_json(200 if res.get("ok") else 400, res)
+                except Exception as exc:
+                    self._send_json(500, {"ok": False, "error": str(exc)})
+                return
+
+            if route == "/api/trainers/alias":
+                try:
+                    trainer = str(body.get("trainer") or "").strip()
+                    alias = str(body.get("alias") or "").strip()
+                    if not trainer or not alias:
+                        self._send_json(400, {"ok": False, "error": "Both trainer and alias are required"})
+                        return
+                    res = db.add_alias(trainer, alias)
+                    self._send_json(200 if res.get("ok") else 400, res)
                 except Exception as exc:
                     self._send_json(500, {"ok": False, "error": str(exc)})
                 return

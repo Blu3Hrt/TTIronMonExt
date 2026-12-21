@@ -792,7 +792,8 @@
         if (!snapshot || !Array.isArray(snapshot.trainers)) return null;
         const q = String(query || "").trim().toLowerCase().replace(/^@/, "");
         return snapshot.trainers.find(function (t) {
-          return t.trainerKey === q || String(t.displayName || "").toLowerCase() === q;
+          if (t.trainerKey === q || String(t.displayName || "").toLowerCase() === q) return true;
+          return Array.isArray(t.aliases) && t.aliases.some(function (a) { return String(a || "").toLowerCase() === q; });
         }) || null;
       }
 
@@ -801,7 +802,8 @@
         const q = trainerSearch.value.trim().toLowerCase().replace(/^@/, "");
         const filtered = q
           ? trainers.filter(function (t) {
-              return String(t.displayName || "").toLowerCase().includes(q) || String(t.trainerKey || "").includes(q);
+              if (String(t.displayName || "").toLowerCase().includes(q) || String(t.trainerKey || "").includes(q)) return true;
+              return Array.isArray(t.aliases) && t.aliases.some(function (a) { return String(a || "").toLowerCase().includes(q); });
             })
           : trainers;
 

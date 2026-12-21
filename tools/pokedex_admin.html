@@ -361,6 +361,26 @@
     </section>
 
     <section class="panel">
+      <h2 style="font-size:17px;font-weight:900;margin-bottom:10px;">Merge Trainers / Link Aliases (Renames &amp; Cross-Platform)</h2>
+      <div class="grid-2">
+        <div>
+          <label class="field-label" for="mergeSource">Merge FROM (old / duplicate trainer)</label>
+          <select id="mergeSource"></select>
+        </div>
+        <div>
+          <label class="field-label" for="mergeTarget">Merge INTO (keep this profile)</label>
+          <select id="mergeTarget"></select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+        <button class="sec-btn" id="btnMergeTrainers">Merge Trainers</button>
+        <input type="text" id="aliasInput" placeholder="Extra @handle / old name..." style="flex:1 1 180px;max-width:260px;padding:8px 10px;font-size:13.5px;" />
+        <button class="sec-btn" id="btnAddAlias">Add Alias to Target</button>
+      </div>
+      <div class="status-note" id="mergeStatus"></div>
+    </section>
+
+    <section class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <h2 style="font-size:17px;font-weight:900;">Recent Catches (Quick Fix / Undo / Shiny)</h2>
         <button class="mini-btn" id="btnRefresh">Refresh</button>
@@ -402,6 +422,10 @@
       const btnUndoLast = document.getElementById("btnUndoLast");
       const recentList = document.getElementById("recentList");
       const publishStatus = document.getElementById("publishStatus");
+      const mergeSource = document.getElementById("mergeSource");
+      const mergeTarget = document.getElementById("mergeTarget");
+      const aliasInput = document.getElementById("aliasInput");
+      const mergeStatus = document.getElementById("mergeStatus");
 
       function spriteUrl(id, isShiny) {
         return isShiny
@@ -463,12 +487,30 @@
         try {
           const r = await fetch("/api/snapshot?t=" + Date.now());
           const snap = await r.json();
+          const trainers = snap.trainers || [];
           trainerSuggestions.innerHTML = "";
-          (snap.trainers || []).forEach(function (t) {
+          const prevSrc = mergeSource.value;
+          const prevDst = mergeTarget.value;
+          mergeSource.innerHTML = "";
+          mergeTarget.innerHTML = "";
+          trainers.forEach(function (t) {
             const opt = document.createElement("option");
             opt.value = t.displayName;
             trainerSuggestions.appendChild(opt);
+
+            const lbl = t.displayName + " (" + t.totalCatches + " catches, Dex " + t.dexCount + ")";
+            const o1 = document.createElement("option");
+            o1.value = t.trainerKey;
+            o1.textContent = lbl;
+            mergeSource.appendChild(o1);
+
+            const o2 = document.createElement("option");
+            o2.value = t.trainerKey;
+            o2.textContent = lbl;
+            mergeTarget.appendChild(o2);
           });
+          if (prevSrc) mergeSource.value = prevSrc;
+          if (prevDst) mergeTarget.value = prevDst;
           renderRecent(snap.recentCatches || []);
         } catch (e) {
           publishStatus.textContent = "Could not load snapshot: " + e.message;
@@ -608,6 +650,54 @@
           publishStatus.textContent = d.reason || (d.pushed ? "Published!" : "Done.");
         } catch (e) {
           publishStatus.textContent = "Publish failed: " + e.message;
+        }
+      });
+
+      document.getElementById("btnMergeTrainers").addEventListener("click", async function () {
+        const src = mergeSource.value;
+        const dst = mergeTarget.value;
+        if (!src || !dst || src === dst) {
+          mergeStatus.textContent = "Pick two different trainers to merge.";
+          return;
+        }
+        mergeStatus.textContent = "Merging...";
+        try {
+          const r = await fetch("/api/trainers/merge", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ source: src, target: dst })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || "Merge failed");
+          mergeStatus.textContent =
+            "Merged '" + d.mergedFrom + "' -> '" + d.displayName + "' (" +
+            d.totalCatches + " catches, Dex " + d.dexCount + "/" + d.dexTotal + ").";
+          loadSnapshot();
+        } catch (e) {
+          mergeStatus.textContent = "Merge error: " + e.message;
+        }
+      });
+
+      document.getElementById("btnAddAlias").addEventListener("click", async function () {
+        const dst = mergeTarget.value;
+        const al = aliasInput.value.trim();
+        if (!dst || !al) {
+          mergeStatus.textContent = "Pick a target trainer and enter an alias/@handle.";
+          return;
+        }
+        try {
+          const r = await fetch("/api/trainers/alias", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ trainer: dst, alias: al })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || "Alias failed");
+          aliasInput.value = "";
+          mergeStatus.textContent = "Added alias '" + al + "' -> '" + d.displayName + "' (aliases: " + (d.aliases || []).join(", ") + ").";
+          loadSnapshot();
+        } catch (e) {
+          mergeStatus.textContent = "Alias error: " + e.message;
         }
       });
 

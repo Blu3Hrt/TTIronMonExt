@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T13:39:37Z",
+  "updatedAt": "2026-12-21T13:42:54Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 11,
-    "totalCatches": 28,
-    "communityDex": 26,
+    "totalCatches": 29,
+    "communityDex": 27,
     "totalShinies": 1
   },
   "recentCatches": [
+    {
+      "catchId": 29,
+      "trainerKey": "asurahendo",
+      "displayName": "asurahendo",
+      "pokemonId": 283,
+      "name": "Surskit",
+      "bst": 269,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-21T13:42:54Z"
+    },
     {
       "catchId": 28,
       "trainerKey": "boffa",
@@ -345,23 +359,142 @@
       "coins": 10,
       "platform": "tiktok",
       "caughtAt": "2026-12-19T19:50:57Z"
-    },
-    {
-      "catchId": 4,
-      "trainerKey": "boffa",
-      "displayName": "Boffa",
-      "pokemonId": 270,
-      "name": "Lotad",
-      "bst": 220,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Blu3 Dino",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-19T19:50:43Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "asurahendo",
+      "displayName": "asurahendo",
+      "platform": "tiktok",
+      "totalCatches": 7,
+      "totalCoins": 7,
+      "firstSeen": "2026-12-19T20:35:06Z",
+      "lastSeen": "2026-12-21T13:42:54Z",
+      "team": [
+        {
+          "catchId": 29,
+          "pokemonId": 283,
+          "name": "Surskit",
+          "bst": 269,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:42:54Z"
+        },
+        {
+          "catchId": 23,
+          "pokemonId": 41,
+          "name": "Zubat",
+          "bst": 245,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "LIVE FEST 26",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T21:18:35Z"
+        },
+        {
+          "catchId": 22,
+          "pokemonId": 37,
+          "name": "Vulpix",
+          "bst": 299,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "LIVE FEST 26",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T21:18:34Z"
+        },
+        {
+          "catchId": 17,
+          "pokemonId": 172,
+          "name": "Pichu",
+          "bst": 205,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Rose",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:40:12Z"
+        },
+        {
+          "catchId": 16,
+          "pokemonId": 258,
+          "name": "Mudkip",
+          "bst": 310,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Rose",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:40:11Z"
+        },
+        {
+          "catchId": 15,
+          "pokemonId": 74,
+          "name": "Geodude",
+          "bst": 300,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Blu3 Dino",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:35:06Z"
+        }
+      ],
+      "teamBst": 1628,
+      "dexCount": 7,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "37": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T21:18:34Z",
+          "last": "2026-12-19T21:18:34Z"
+        },
+        "41": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T21:18:35Z",
+          "last": "2026-12-19T21:18:35Z"
+        },
+        "74": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:35:06Z",
+          "last": "2026-12-19T20:35:06Z"
+        },
+        "172": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:40:12Z",
+          "last": "2026-12-19T20:40:12Z"
+        },
+        "258": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:40:11Z",
+          "last": "2026-12-19T20:40:11Z"
+        },
+        "283": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:42:54Z",
+          "last": "2026-12-21T13:42:54Z"
+        },
+        "322": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:35:06Z",
+          "last": "2026-12-19T20:35:06Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "boffa",
@@ -688,133 +821,6 @@
           "shiny": 0,
           "first": "2026-12-19T19:49:18Z",
           "last": "2026-12-19T19:49:18Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "asurahendo",
-      "displayName": "asurahendo",
-      "platform": "tiktok",
-      "totalCatches": 6,
-      "totalCoins": 6,
-      "firstSeen": "2026-12-19T20:35:06Z",
-      "lastSeen": "2026-12-19T21:18:35Z",
-      "team": [
-        {
-          "catchId": 23,
-          "pokemonId": 41,
-          "name": "Zubat",
-          "bst": 245,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "LIVE FEST 26",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T21:18:35Z"
-        },
-        {
-          "catchId": 22,
-          "pokemonId": 37,
-          "name": "Vulpix",
-          "bst": 299,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "LIVE FEST 26",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T21:18:34Z"
-        },
-        {
-          "catchId": 17,
-          "pokemonId": 172,
-          "name": "Pichu",
-          "bst": 205,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Rose",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:40:12Z"
-        },
-        {
-          "catchId": 16,
-          "pokemonId": 258,
-          "name": "Mudkip",
-          "bst": 310,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Rose",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:40:11Z"
-        },
-        {
-          "catchId": 15,
-          "pokemonId": 74,
-          "name": "Geodude",
-          "bst": 300,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Blu3 Dino",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:35:06Z"
-        },
-        {
-          "catchId": 14,
-          "pokemonId": 322,
-          "name": "Numel",
-          "bst": 305,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Blu3 Dino",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:35:06Z"
-        }
-      ],
-      "teamBst": 1664,
-      "dexCount": 6,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "37": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T21:18:34Z",
-          "last": "2026-12-19T21:18:34Z"
-        },
-        "41": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T21:18:35Z",
-          "last": "2026-12-19T21:18:35Z"
-        },
-        "74": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:35:06Z",
-          "last": "2026-12-19T20:35:06Z"
-        },
-        "172": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:40:12Z",
-          "last": "2026-12-19T20:40:12Z"
-        },
-        "258": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:40:11Z",
-          "last": "2026-12-19T20:40:11Z"
-        },
-        "322": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:35:06Z",
-          "last": "2026-12-19T20:35:06Z"
         }
       }
     },

@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T14:15:27Z",
+  "updatedAt": "2026-12-21T14:40:04Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 13,
-    "totalCatches": 35,
-    "communityDex": 32,
+    "totalCatches": 36,
+    "communityDex": 33,
     "totalShinies": 2
   },
   "recentCatches": [
+    {
+      "catchId": 36,
+      "trainerKey": "zspark14",
+      "displayName": "ZSpark14",
+      "pokemonId": 165,
+      "name": "Ledyba",
+      "bst": 265,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-21T14:40:04Z"
+    },
     {
       "catchId": 35,
       "trainerKey": "nina in the chi 💎♒️",
@@ -345,23 +359,64 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-19T20:12:54Z"
-    },
-    {
-      "catchId": 11,
-      "trainerKey": "chiky w the cup 🇵🇷🧜🏽‍♀️🥐",
-      "displayName": "Chiky w the Cup 🇵🇷🧜🏽‍♀️🥐",
-      "pokemonId": 253,
-      "name": "Grovyle",
-      "bst": 405,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "TikTok Gift",
-      "coins": 25,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-19T20:09:49Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "zspark14",
+      "displayName": "ZSpark14",
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 2,
+      "firstSeen": "2026-12-19T20:07:08Z",
+      "lastSeen": "2026-12-21T14:40:04Z",
+      "team": [
+        {
+          "catchId": 36,
+          "pokemonId": 165,
+          "name": "Ledyba",
+          "bst": 265,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:40:04Z"
+        },
+        {
+          "catchId": 9,
+          "pokemonId": 339,
+          "name": "Barboach",
+          "bst": 288,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:07:08Z"
+        }
+      ],
+      "teamBst": 553,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "165": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:40:04Z",
+          "last": "2026-12-21T14:40:04Z"
+        },
+        "339": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:07:08Z",
+          "last": "2026-12-19T20:07:08Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "nina in the chi 💎♒️",
@@ -1175,43 +1230,6 @@
           "shiny": 0,
           "first": "2026-12-19T20:12:54Z",
           "last": "2026-12-19T20:12:54Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "zspark14",
-      "displayName": "ZSpark14",
-      "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 1,
-      "firstSeen": "2026-12-19T20:07:08Z",
-      "lastSeen": "2026-12-19T20:07:08Z",
-      "team": [
-        {
-          "catchId": 9,
-          "pokemonId": 339,
-          "name": "Barboach",
-          "bst": 288,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:07:08Z"
-        }
-      ],
-      "teamBst": 288,
-      "dexCount": 1,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "339": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:07:08Z",
-          "last": "2026-12-19T20:07:08Z"
         }
       }
     }

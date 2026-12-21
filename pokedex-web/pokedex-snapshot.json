@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T13:42:54Z",
+  "updatedAt": "2026-12-21T13:51:58Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 11,
-    "totalCatches": 29,
-    "communityDex": 27,
+    "trainers": 12,
+    "totalCatches": 30,
+    "communityDex": 28,
     "totalShinies": 1
   },
   "recentCatches": [
+    {
+      "catchId": 30,
+      "trainerKey": "theoffishalleli",
+      "displayName": "TheOffishallEli",
+      "pokemonId": 268,
+      "name": "Cascoon",
+      "bst": 205,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-21T13:51:58Z"
+    },
     {
       "catchId": 29,
       "trainerKey": "asurahendo",
@@ -345,23 +359,46 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-19T19:51:18Z"
-    },
-    {
-      "catchId": 5,
-      "trainerKey": "boffa",
-      "displayName": "Boffa",
-      "pokemonId": 43,
-      "name": "Oddish",
-      "bst": 320,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Blu3 Dino",
-      "coins": 10,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-19T19:50:57Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "theoffishalleli",
+      "displayName": "TheOffishallEli",
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-21T13:51:58Z",
+      "lastSeen": "2026-12-21T13:51:58Z",
+      "team": [
+        {
+          "catchId": 30,
+          "pokemonId": 268,
+          "name": "Cascoon",
+          "bst": 205,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:51:58Z"
+        }
+      ],
+      "teamBst": 205,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "268": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:51:58Z",
+          "last": "2026-12-21T13:51:58Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "asurahendo",

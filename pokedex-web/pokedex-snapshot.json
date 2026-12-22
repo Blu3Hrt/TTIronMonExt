@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:23:35Z",
+  "updatedAt": "2026-12-22T03:37:15Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 15,
-    "totalCatches": 60,
-    "communityDex": 50,
+    "totalCatches": 61,
+    "communityDex": 51,
     "totalShinies": 3
   },
   "recentCatches": [
+    {
+      "catchId": 61,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "pokemonId": 216,
+      "name": "Teddiursa",
+      "bst": 330,
+      "isShiny": false,
+      "tier": "uncommon",
+      "gift": "Blu3 Dino",
+      "coins": 30,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-22T03:37:15Z"
+    },
     {
       "catchId": 60,
       "trainerKey": "palpablenotion",
@@ -345,79 +359,9 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-21T14:42:46Z"
-    },
-    {
-      "catchId": 36,
-      "trainerKey": "zspark14",
-      "displayName": "ZSpark14",
-      "pokemonId": 165,
-      "name": "Ledyba",
-      "bst": 265,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:40:04Z"
     }
   ],
   "trainers": [
-    {
-      "found": true,
-      "trainerKey": "palpablenotion",
-      "displayName": "palpablenotion",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 2,
-      "totalCoins": 2,
-      "firstSeen": "2026-12-19T20:12:54Z",
-      "lastSeen": "2026-12-22T03:23:35Z",
-      "team": [
-        {
-          "catchId": 60,
-          "pokemonId": 163,
-          "name": "Hoothoot",
-          "bst": 262,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Blu3 Dino",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T03:23:35Z"
-        },
-        {
-          "catchId": 12,
-          "pokemonId": 360,
-          "name": "Wynaut",
-          "bst": 260,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Blu3 Dino",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:12:54Z"
-        }
-      ],
-      "teamBst": 522,
-      "dexCount": 2,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "163": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T03:23:35Z",
-          "last": "2026-12-22T03:23:35Z"
-        },
-        "360": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:12:54Z",
-          "last": "2026-12-19T20:12:54Z"
-        }
-      }
-    },
     {
       "found": true,
       "trainerKey": "mia 🌀",
@@ -426,11 +370,23 @@
         "maniacalmia"
       ],
       "platform": "tiktok",
-      "totalCatches": 6,
-      "totalCoins": 905,
+      "totalCatches": 7,
+      "totalCoins": 935,
       "firstSeen": "2026-12-19T19:49:13Z",
-      "lastSeen": "2026-12-22T02:33:18Z",
+      "lastSeen": "2026-12-22T03:37:15Z",
       "team": [
+        {
+          "catchId": 61,
+          "pokemonId": 216,
+          "name": "Teddiursa",
+          "bst": 330,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Blu3 Dino",
+          "coins": 30,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T03:37:15Z"
+        },
         {
           "catchId": 59,
           "pokemonId": 354,
@@ -490,22 +446,10 @@
           "coins": 100,
           "platform": "tiktok",
           "caughtAt": "2026-12-19T19:49:18Z"
-        },
-        {
-          "catchId": 1,
-          "pokemonId": 250,
-          "name": "Ho-Oh",
-          "bst": 680,
-          "isShiny": false,
-          "tier": "legendary",
-          "gift": "Money Gun",
-          "coins": 500,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T19:49:13Z"
         }
       ],
-      "teamBst": 2543,
-      "dexCount": 6,
+      "teamBst": 2193,
+      "dexCount": 7,
       "dexTotal": 386,
       "shinyCount": 1,
       "shinySpeciesCount": 1,
@@ -521,6 +465,12 @@
           "shiny": 0,
           "first": "2026-12-21T14:07:48Z",
           "last": "2026-12-21T14:07:48Z"
+        },
+        "216": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T03:37:15Z",
+          "last": "2026-12-22T03:37:15Z"
         },
         "250": {
           "count": 1,
@@ -545,6 +495,62 @@
           "shiny": 0,
           "first": "2026-12-22T02:33:18Z",
           "last": "2026-12-22T02:33:18Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "palpablenotion",
+      "displayName": "palpablenotion",
+      "aliases": [],
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 2,
+      "firstSeen": "2026-12-19T20:12:54Z",
+      "lastSeen": "2026-12-22T03:23:35Z",
+      "team": [
+        {
+          "catchId": 60,
+          "pokemonId": 163,
+          "name": "Hoothoot",
+          "bst": 262,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Blu3 Dino",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T03:23:35Z"
+        },
+        {
+          "catchId": 12,
+          "pokemonId": 360,
+          "name": "Wynaut",
+          "bst": 260,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Blu3 Dino",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:12:54Z"
+        }
+      ],
+      "teamBst": 522,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "163": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T03:23:35Z",
+          "last": "2026-12-22T03:23:35Z"
+        },
+        "360": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:12:54Z",
+          "last": "2026-12-19T20:12:54Z"
         }
       }
     },

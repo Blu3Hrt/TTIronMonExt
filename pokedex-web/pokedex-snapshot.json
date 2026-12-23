@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T14:42:30Z",
+  "updatedAt": "2026-12-23T14:55:13Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 21,
-    "totalCatches": 88,
-    "communityDex": 70,
+    "trainers": 22,
+    "totalCatches": 89,
+    "communityDex": 71,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 89,
+      "trainerKey": "izzy",
+      "displayName": "Izzy",
+      "pokemonId": 287,
+      "name": "Slakoth",
+      "bst": 280,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T14:55:13Z"
+    },
     {
       "catchId": 88,
       "trainerKey": "ari",
@@ -345,23 +359,49 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-23T13:18:46Z"
-    },
-    {
-      "catchId": 64,
-      "trainerKey": "juicyjuicelv",
-      "displayName": "juicyjuicelv",
-      "pokemonId": 236,
-      "name": "Tyrogue",
-      "bst": 210,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-22T04:30:53Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "izzy",
+      "displayName": "Izzy",
+      "aliases": [
+        "izzy5676"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-23T14:55:13Z",
+      "lastSeen": "2026-12-23T14:55:13Z",
+      "team": [
+        {
+          "catchId": 89,
+          "pokemonId": 287,
+          "name": "Slakoth",
+          "bst": 280,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T14:55:13Z"
+        }
+      ],
+      "teamBst": 280,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "287": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T14:55:13Z",
+          "last": "2026-12-23T14:55:13Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "ari",

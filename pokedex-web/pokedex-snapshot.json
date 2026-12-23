@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T13:45:49Z",
+  "updatedAt": "2026-12-23T13:49:51Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 19,
-    "totalCatches": 77,
-    "communityDex": 63,
+    "totalCatches": 78,
+    "communityDex": 64,
     "totalShinies": 4
   },
   "recentCatches": [
+    {
+      "catchId": 78,
+      "trainerKey": "theoffishalleli",
+      "displayName": "TheOffishallEli",
+      "pokemonId": 173,
+      "name": "Cleffa",
+      "bst": 218,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:49:51Z"
+    },
     {
       "catchId": 77,
       "trainerKey": "sparky",
@@ -345,23 +359,67 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-21T14:49:25Z"
-    },
-    {
-      "catchId": 53,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 302,
-      "name": "Sableye",
-      "bst": 380,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "BFF Necklace",
-      "coins": 10,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:49:15Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "theoffishalleli",
+      "displayName": "TheOffishallEli",
+      "aliases": [
+        "the.offishall.eli"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 2,
+      "firstSeen": "2026-12-21T13:51:58Z",
+      "lastSeen": "2026-12-23T13:49:51Z",
+      "team": [
+        {
+          "catchId": 78,
+          "pokemonId": 173,
+          "name": "Cleffa",
+          "bst": 218,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:49:51Z"
+        },
+        {
+          "catchId": 30,
+          "pokemonId": 268,
+          "name": "Cascoon",
+          "bst": 205,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:51:58Z"
+        }
+      ],
+      "teamBst": 423,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "173": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:49:51Z",
+          "last": "2026-12-23T13:49:51Z"
+        },
+        "268": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:51:58Z",
+          "last": "2026-12-21T13:51:58Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "sparky",
@@ -1661,44 +1719,6 @@
           "shiny": 0,
           "first": "2026-12-21T14:14:33Z",
           "last": "2026-12-21T14:14:33Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "theoffishalleli",
-      "displayName": "TheOffishallEli",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 1,
-      "firstSeen": "2026-12-21T13:51:58Z",
-      "lastSeen": "2026-12-21T13:51:58Z",
-      "team": [
-        {
-          "catchId": 30,
-          "pokemonId": 268,
-          "name": "Cascoon",
-          "bst": 205,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:51:58Z"
-        }
-      ],
-      "teamBst": 205,
-      "dexCount": 1,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "268": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:51:58Z",
-          "last": "2026-12-21T13:51:58Z"
         }
       }
     },

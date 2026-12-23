@@ -1,15 +1,43 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T13:24:55Z",
+  "updatedAt": "2026-12-23T13:36:06Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 19,
-    "totalCatches": 74,
-    "communityDex": 61,
+    "totalCatches": 76,
+    "communityDex": 63,
     "totalShinies": 4
   },
   "recentCatches": [
+    {
+      "catchId": 76,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "pokemonId": 278,
+      "name": "Wingull",
+      "bst": 270,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:36:06Z"
+    },
+    {
+      "catchId": 75,
+      "trainerKey": "✨💙ledddyyy💙✨🖤🤎",
+      "displayName": "✨💙Ledddyyy💙✨🖤🤎",
+      "pokemonId": 303,
+      "name": "Mawile",
+      "bst": 380,
+      "isShiny": false,
+      "tier": "uncommon",
+      "gift": "Blu3 Dino",
+      "coins": 10,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:29:12Z"
+    },
     {
       "catchId": 74,
       "trainerKey": "✨💙ledddyyy💙✨🖤🤎",
@@ -331,37 +359,157 @@
       "coins": 299,
       "platform": "tiktok",
       "caughtAt": "2026-12-21T14:48:43Z"
-    },
-    {
-      "catchId": 51,
-      "trainerKey": "zspark14",
-      "displayName": "ZSpark14",
-      "pokemonId": 93,
-      "name": "Haunter",
-      "bst": 405,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Finger Heart",
-      "coins": 15,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:48:23Z"
-    },
-    {
-      "catchId": 50,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 316,
-      "name": "Gulpin",
-      "bst": 302,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Wink wink",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:48:05Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "boffa",
+      "displayName": "Boffa",
+      "aliases": [
+        "boffadeeznutz22"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 9,
+      "totalCoins": 513,
+      "firstSeen": "2026-12-19T19:49:36Z",
+      "lastSeen": "2026-12-23T13:36:06Z",
+      "team": [
+        {
+          "catchId": 76,
+          "pokemonId": 278,
+          "name": "Wingull",
+          "bst": 270,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:36:06Z"
+        },
+        {
+          "catchId": 38,
+          "pokemonId": 4,
+          "name": "Charmander",
+          "bst": 309,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:43:19Z"
+        },
+        {
+          "catchId": 33,
+          "pokemonId": 26,
+          "name": "Raichu",
+          "bst": 475,
+          "isShiny": false,
+          "tier": "rare",
+          "gift": "Hat and Mustache",
+          "coins": 99,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:09:26Z"
+        },
+        {
+          "catchId": 28,
+          "pokemonId": 255,
+          "name": "Torchic",
+          "bst": 310,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:39:37Z"
+        },
+        {
+          "catchId": 7,
+          "pokemonId": 169,
+          "name": "Crobat",
+          "bst": 535,
+          "isShiny": false,
+          "tier": "epic",
+          "gift": "Hanging Lights",
+          "coins": 398,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:51:57Z"
+        },
+        {
+          "catchId": 6,
+          "pokemonId": 60,
+          "name": "Poliwag",
+          "bst": 300,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:51:18Z"
+        }
+      ],
+      "teamBst": 2199,
+      "dexCount": 9,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "4": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:43:19Z",
+          "last": "2026-12-21T14:43:19Z"
+        },
+        "10": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:49:36Z",
+          "last": "2026-12-19T19:49:36Z"
+        },
+        "26": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:09:26Z",
+          "last": "2026-12-21T14:09:26Z"
+        },
+        "43": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:50:57Z",
+          "last": "2026-12-19T19:50:57Z"
+        },
+        "60": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:51:18Z",
+          "last": "2026-12-19T19:51:18Z"
+        },
+        "169": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:51:57Z",
+          "last": "2026-12-19T19:51:57Z"
+        },
+        "255": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:39:37Z",
+          "last": "2026-12-21T13:39:37Z"
+        },
+        "270": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:50:43Z",
+          "last": "2026-12-19T19:50:43Z"
+        },
+        "278": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:36:06Z",
+          "last": "2026-12-23T13:36:06Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "✨💙ledddyyy💙✨🖤🤎",
@@ -370,11 +518,23 @@
         "minoritybookreport"
       ],
       "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 1,
+      "totalCatches": 2,
+      "totalCoins": 11,
       "firstSeen": "2026-12-23T13:24:55Z",
-      "lastSeen": "2026-12-23T13:24:55Z",
+      "lastSeen": "2026-12-23T13:29:12Z",
       "team": [
+        {
+          "catchId": 75,
+          "pokemonId": 303,
+          "name": "Mawile",
+          "bst": 380,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Blu3 Dino",
+          "coins": 10,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:29:12Z"
+        },
         {
           "catchId": 74,
           "pokemonId": 235,
@@ -388,8 +548,8 @@
           "caughtAt": "2026-12-23T13:24:55Z"
         }
       ],
-      "teamBst": 250,
-      "dexCount": 1,
+      "teamBst": 630,
+      "dexCount": 2,
       "dexTotal": 386,
       "shinyCount": 0,
       "shinySpeciesCount": 0,
@@ -399,6 +559,12 @@
           "shiny": 0,
           "first": "2026-12-23T13:24:55Z",
           "last": "2026-12-23T13:24:55Z"
+        },
+        "303": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:29:12Z",
+          "last": "2026-12-23T13:29:12Z"
         }
       }
     },
@@ -1381,146 +1547,6 @@
           "shiny": 0,
           "first": "2026-12-21T14:48:05Z",
           "last": "2026-12-21T14:48:05Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "boffa",
-      "displayName": "Boffa",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 8,
-      "totalCoins": 512,
-      "firstSeen": "2026-12-19T19:49:36Z",
-      "lastSeen": "2026-12-21T14:43:19Z",
-      "team": [
-        {
-          "catchId": 38,
-          "pokemonId": 4,
-          "name": "Charmander",
-          "bst": 309,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Popular Vote",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T14:43:19Z"
-        },
-        {
-          "catchId": 33,
-          "pokemonId": 26,
-          "name": "Raichu",
-          "bst": 475,
-          "isShiny": false,
-          "tier": "rare",
-          "gift": "Hat and Mustache",
-          "coins": 99,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T14:09:26Z"
-        },
-        {
-          "catchId": 28,
-          "pokemonId": 255,
-          "name": "Torchic",
-          "bst": 310,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:39:37Z"
-        },
-        {
-          "catchId": 7,
-          "pokemonId": 169,
-          "name": "Crobat",
-          "bst": 535,
-          "isShiny": false,
-          "tier": "epic",
-          "gift": "Hanging Lights",
-          "coins": 398,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T19:51:57Z"
-        },
-        {
-          "catchId": 6,
-          "pokemonId": 60,
-          "name": "Poliwag",
-          "bst": 300,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Popular Vote",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T19:51:18Z"
-        },
-        {
-          "catchId": 5,
-          "pokemonId": 43,
-          "name": "Oddish",
-          "bst": 320,
-          "isShiny": false,
-          "tier": "uncommon",
-          "gift": "Blu3 Dino",
-          "coins": 10,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T19:50:57Z"
-        }
-      ],
-      "teamBst": 2249,
-      "dexCount": 8,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "4": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T14:43:19Z",
-          "last": "2026-12-21T14:43:19Z"
-        },
-        "10": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:49:36Z",
-          "last": "2026-12-19T19:49:36Z"
-        },
-        "26": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T14:09:26Z",
-          "last": "2026-12-21T14:09:26Z"
-        },
-        "43": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:50:57Z",
-          "last": "2026-12-19T19:50:57Z"
-        },
-        "60": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:51:18Z",
-          "last": "2026-12-19T19:51:18Z"
-        },
-        "169": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:51:57Z",
-          "last": "2026-12-19T19:51:57Z"
-        },
-        "255": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:39:37Z",
-          "last": "2026-12-21T13:39:37Z"
-        },
-        "270": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:50:43Z",
-          "last": "2026-12-19T19:50:43Z"
         }
       }
     },

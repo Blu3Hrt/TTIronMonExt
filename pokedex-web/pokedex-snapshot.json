@@ -1,15 +1,155 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T04:30:53Z",
+  "updatedAt": "2026-12-23T13:24:55Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 17,
-    "totalCatches": 64,
-    "communityDex": 53,
-    "totalShinies": 3
+    "trainers": 19,
+    "totalCatches": 74,
+    "communityDex": 61,
+    "totalShinies": 4
   },
   "recentCatches": [
+    {
+      "catchId": 74,
+      "trainerKey": "✨💙ledddyyy💙✨🖤🤎",
+      "displayName": "✨💙Ledddyyy💙✨🖤🤎",
+      "pokemonId": 235,
+      "name": "Smeargle",
+      "bst": 250,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:24:55Z"
+    },
+    {
+      "catchId": 73,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "pokemonId": 1,
+      "name": "Bulbasaur",
+      "bst": 318,
+      "isShiny": false,
+      "tier": "uncommon",
+      "gift": "Overreact",
+      "coins": 10,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:23:11Z"
+    },
+    {
+      "catchId": 72,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "pokemonId": 288,
+      "name": "Vigoroth",
+      "bst": 440,
+      "isShiny": false,
+      "tier": "rare",
+      "gift": "Overreact",
+      "coins": 80,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:22:57Z"
+    },
+    {
+      "catchId": 71,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "pokemonId": 231,
+      "name": "Phanpy",
+      "bst": 330,
+      "isShiny": false,
+      "tier": "uncommon",
+      "gift": "Blu3 Dino",
+      "coins": 18,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:22:52Z"
+    },
+    {
+      "catchId": 70,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "pokemonId": 341,
+      "name": "Corphish",
+      "bst": 308,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:22:13Z"
+    },
+    {
+      "catchId": 69,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "pokemonId": 252,
+      "name": "Treecko",
+      "bst": 310,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:21:10Z"
+    },
+    {
+      "catchId": 68,
+      "trainerKey": "🅿️💙penelopeunsupervised",
+      "displayName": "🅿️💙PenelopeUnsupervised",
+      "pokemonId": 355,
+      "name": "Duskull",
+      "bst": 295,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:20:47Z"
+    },
+    {
+      "catchId": 67,
+      "trainerKey": "🇨🇴lanatyg78🇨🇴",
+      "displayName": "🇨🇴LaNatyG78🇨🇴",
+      "pokemonId": 210,
+      "name": "Granbull",
+      "bst": 450,
+      "isShiny": false,
+      "tier": "rare",
+      "gift": "Game Controller",
+      "coins": 100,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:20:38Z"
+    },
+    {
+      "catchId": 66,
+      "trainerKey": "🇨🇴lanatyg78🇨🇴",
+      "displayName": "🇨🇴LaNatyG78🇨🇴",
+      "pokemonId": 74,
+      "name": "Geodude",
+      "bst": 300,
+      "isShiny": true,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:19:43Z"
+    },
+    {
+      "catchId": 65,
+      "trainerKey": "zspark14",
+      "displayName": "ZSpark14",
+      "pokemonId": 285,
+      "name": "Shroomish",
+      "bst": 295,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:18:46Z"
+    },
     {
       "catchId": 64,
       "trainerKey": "juicyjuicelv",
@@ -219,149 +359,529 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-21T14:48:05Z"
-    },
-    {
-      "catchId": 49,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 294,
-      "name": "Loudred",
-      "bst": 360,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Journey Pass",
-      "coins": 10,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:47:53Z"
-    },
-    {
-      "catchId": 48,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 44,
-      "name": "Gloom",
-      "bst": 395,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Lyric Mail",
-      "coins": 15,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:47:22Z"
-    },
-    {
-      "catchId": 47,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 37,
-      "name": "Vulpix",
-      "bst": 299,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "TikTok",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:47:14Z"
-    },
-    {
-      "catchId": 46,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 98,
-      "name": "Krabby",
-      "bst": 325,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Hi bear",
-      "coins": 10,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:47:04Z"
-    },
-    {
-      "catchId": 45,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 163,
-      "name": "Hoothoot",
-      "bst": 262,
-      "isShiny": true,
-      "tier": "common",
-      "gift": "LIVE",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:46:38Z"
-    },
-    {
-      "catchId": 44,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 5,
-      "name": "Charmeleon",
-      "bst": 405,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Invincible Like",
-      "coins": 10,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:46:27Z"
-    },
-    {
-      "catchId": 43,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 29,
-      "name": "Nidoran F",
-      "bst": 275,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Oldies",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:45:57Z"
-    },
-    {
-      "catchId": 42,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 129,
-      "name": "Magikarp",
-      "bst": 200,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Finger Heart",
-      "coins": 5,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:45:20Z"
-    },
-    {
-      "catchId": 41,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 293,
-      "name": "Whismur",
-      "bst": 240,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Overreact",
-      "coins": 5,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:44:46Z"
-    },
-    {
-      "catchId": 40,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 302,
-      "name": "Sableye",
-      "bst": 380,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Carol Cookie",
-      "coins": 10,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:44:35Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "✨💙ledddyyy💙✨🖤🤎",
+      "displayName": "✨💙Ledddyyy💙✨🖤🤎",
+      "aliases": [
+        "minoritybookreport"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-23T13:24:55Z",
+      "lastSeen": "2026-12-23T13:24:55Z",
+      "team": [
+        {
+          "catchId": 74,
+          "pokemonId": 235,
+          "name": "Smeargle",
+          "bst": 250,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:24:55Z"
+        }
+      ],
+      "teamBst": 250,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "235": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:24:55Z",
+          "last": "2026-12-23T13:24:55Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "mia 🌀",
+      "displayName": "Mia 🌀",
+      "aliases": [
+        "maniacalmia"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 11,
+      "totalCoins": 1044,
+      "firstSeen": "2026-12-19T19:49:13Z",
+      "lastSeen": "2026-12-23T13:23:11Z",
+      "team": [
+        {
+          "catchId": 73,
+          "pokemonId": 1,
+          "name": "Bulbasaur",
+          "bst": 318,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Overreact",
+          "coins": 10,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:23:11Z"
+        },
+        {
+          "catchId": 72,
+          "pokemonId": 288,
+          "name": "Vigoroth",
+          "bst": 440,
+          "isShiny": false,
+          "tier": "rare",
+          "gift": "Overreact",
+          "coins": 80,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:22:57Z"
+        },
+        {
+          "catchId": 71,
+          "pokemonId": 231,
+          "name": "Phanpy",
+          "bst": 330,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Blu3 Dino",
+          "coins": 18,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:22:52Z"
+        },
+        {
+          "catchId": 70,
+          "pokemonId": 341,
+          "name": "Corphish",
+          "bst": 308,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:22:13Z"
+        },
+        {
+          "catchId": 61,
+          "pokemonId": 216,
+          "name": "Teddiursa",
+          "bst": 330,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Blu3 Dino",
+          "coins": 30,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T03:37:15Z"
+        },
+        {
+          "catchId": 59,
+          "pokemonId": 354,
+          "name": "Banette",
+          "bst": 455,
+          "isShiny": false,
+          "tier": "rare",
+          "gift": "Game Controller",
+          "coins": 100,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T02:33:18Z"
+        }
+      ],
+      "teamBst": 2181,
+      "dexCount": 11,
+      "dexTotal": 386,
+      "shinyCount": 1,
+      "shinySpeciesCount": 1,
+      "pokedex": {
+        "1": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:23:11Z",
+          "last": "2026-12-23T13:23:11Z"
+        },
+        "23": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:31:14Z",
+          "last": "2026-12-21T13:31:14Z"
+        },
+        "191": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:07:48Z",
+          "last": "2026-12-21T14:07:48Z"
+        },
+        "216": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T03:37:15Z",
+          "last": "2026-12-22T03:37:15Z"
+        },
+        "231": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:22:52Z",
+          "last": "2026-12-23T13:22:52Z"
+        },
+        "250": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:49:13Z",
+          "last": "2026-12-19T19:49:13Z"
+        },
+        "275": {
+          "count": 1,
+          "shiny": 1,
+          "first": "2026-12-21T14:06:54Z",
+          "last": "2026-12-21T14:06:54Z"
+        },
+        "286": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:49:18Z",
+          "last": "2026-12-19T19:49:18Z"
+        },
+        "288": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:22:57Z",
+          "last": "2026-12-23T13:22:57Z"
+        },
+        "341": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:22:13Z",
+          "last": "2026-12-23T13:22:13Z"
+        },
+        "354": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T02:33:18Z",
+          "last": "2026-12-22T02:33:18Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "aliases": [],
+      "platform": "tiktok",
+      "totalCatches": 3,
+      "totalCoins": 502,
+      "firstSeen": "2026-12-21T13:38:00Z",
+      "lastSeen": "2026-12-23T13:21:10Z",
+      "team": [
+        {
+          "catchId": 69,
+          "pokemonId": 252,
+          "name": "Treecko",
+          "bst": 310,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:21:10Z"
+        },
+        {
+          "catchId": 57,
+          "pokemonId": 250,
+          "name": "Ho-Oh",
+          "bst": 680,
+          "isShiny": false,
+          "tier": "legendary",
+          "gift": "Money Gun",
+          "coins": 500,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T02:23:04Z"
+        },
+        {
+          "catchId": 27,
+          "pokemonId": 11,
+          "name": "Metapod",
+          "bst": 205,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:38:00Z"
+        }
+      ],
+      "teamBst": 1195,
+      "dexCount": 3,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "11": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:38:00Z",
+          "last": "2026-12-21T13:38:00Z"
+        },
+        "250": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T02:23:04Z",
+          "last": "2026-12-22T02:23:04Z"
+        },
+        "252": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:21:10Z",
+          "last": "2026-12-23T13:21:10Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "🅿️💙penelopeunsupervised",
+      "displayName": "🅿️💙PenelopeUnsupervised",
+      "aliases": [
+        "penelopejonesbl"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-23T13:20:47Z",
+      "lastSeen": "2026-12-23T13:20:47Z",
+      "team": [
+        {
+          "catchId": 68,
+          "pokemonId": 355,
+          "name": "Duskull",
+          "bst": 295,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:20:47Z"
+        }
+      ],
+      "teamBst": 295,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "355": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:20:47Z",
+          "last": "2026-12-23T13:20:47Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "🇨🇴lanatyg78🇨🇴",
+      "displayName": "🇨🇴LaNatyG78🇨🇴",
+      "aliases": [
+        "lanatyg78"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 4,
+      "totalCoins": 103,
+      "firstSeen": "2026-12-19T19:57:26Z",
+      "lastSeen": "2026-12-23T13:20:38Z",
+      "team": [
+        {
+          "catchId": 67,
+          "pokemonId": 210,
+          "name": "Granbull",
+          "bst": 450,
+          "isShiny": false,
+          "tier": "rare",
+          "gift": "Game Controller",
+          "coins": 100,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:20:38Z"
+        },
+        {
+          "catchId": 66,
+          "pokemonId": 74,
+          "name": "Geodude",
+          "bst": 300,
+          "isShiny": true,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:19:43Z"
+        },
+        {
+          "catchId": 25,
+          "pokemonId": 183,
+          "name": "Marill",
+          "bst": 250,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:34:09Z"
+        },
+        {
+          "catchId": 8,
+          "pokemonId": 19,
+          "name": "Rattata",
+          "bst": 253,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:57:26Z"
+        }
+      ],
+      "teamBst": 1253,
+      "dexCount": 4,
+      "dexTotal": 386,
+      "shinyCount": 1,
+      "shinySpeciesCount": 1,
+      "pokedex": {
+        "19": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:57:26Z",
+          "last": "2026-12-19T19:57:26Z"
+        },
+        "74": {
+          "count": 1,
+          "shiny": 1,
+          "first": "2026-12-23T13:19:43Z",
+          "last": "2026-12-23T13:19:43Z"
+        },
+        "183": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:34:09Z",
+          "last": "2026-12-21T13:34:09Z"
+        },
+        "210": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:20:38Z",
+          "last": "2026-12-23T13:20:38Z"
+        }
+      }
+    },
+    {
+      "found": true,
+      "trainerKey": "zspark14",
+      "displayName": "ZSpark14",
+      "aliases": [
+        "zspark_14"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 5,
+      "totalCoins": 317,
+      "firstSeen": "2026-12-19T20:07:08Z",
+      "lastSeen": "2026-12-23T13:18:46Z",
+      "team": [
+        {
+          "catchId": 65,
+          "pokemonId": 285,
+          "name": "Shroomish",
+          "bst": 295,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:18:46Z"
+        },
+        {
+          "catchId": 52,
+          "pokemonId": 378,
+          "name": "Regice",
+          "bst": 580,
+          "isShiny": false,
+          "tier": "epic",
+          "gift": "Corgi",
+          "coins": 299,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:48:43Z"
+        },
+        {
+          "catchId": 51,
+          "pokemonId": 93,
+          "name": "Haunter",
+          "bst": 405,
+          "isShiny": false,
+          "tier": "uncommon",
+          "gift": "Finger Heart",
+          "coins": 15,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:48:23Z"
+        },
+        {
+          "catchId": 36,
+          "pokemonId": 165,
+          "name": "Ledyba",
+          "bst": 265,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T14:40:04Z"
+        },
+        {
+          "catchId": 9,
+          "pokemonId": 339,
+          "name": "Barboach",
+          "bst": 288,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T20:07:08Z"
+        }
+      ],
+      "teamBst": 1833,
+      "dexCount": 5,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "93": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:48:23Z",
+          "last": "2026-12-21T14:48:23Z"
+        },
+        "165": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:40:04Z",
+          "last": "2026-12-21T14:40:04Z"
+        },
+        "285": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:18:46Z",
+          "last": "2026-12-23T13:18:46Z"
+        },
+        "339": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T20:07:08Z",
+          "last": "2026-12-19T20:07:08Z"
+        },
+        "378": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T14:48:43Z",
+          "last": "2026-12-21T14:48:43Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "juicyjuicelv",
@@ -582,142 +1102,6 @@
     },
     {
       "found": true,
-      "trainerKey": "mia 🌀",
-      "displayName": "Mia 🌀",
-      "aliases": [
-        "maniacalmia"
-      ],
-      "platform": "tiktok",
-      "totalCatches": 7,
-      "totalCoins": 935,
-      "firstSeen": "2026-12-19T19:49:13Z",
-      "lastSeen": "2026-12-22T03:37:15Z",
-      "team": [
-        {
-          "catchId": 61,
-          "pokemonId": 216,
-          "name": "Teddiursa",
-          "bst": 330,
-          "isShiny": false,
-          "tier": "uncommon",
-          "gift": "Blu3 Dino",
-          "coins": 30,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T03:37:15Z"
-        },
-        {
-          "catchId": 59,
-          "pokemonId": 354,
-          "name": "Banette",
-          "bst": 455,
-          "isShiny": false,
-          "tier": "rare",
-          "gift": "Game Controller",
-          "coins": 100,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T02:33:18Z"
-        },
-        {
-          "catchId": 32,
-          "pokemonId": 191,
-          "name": "Sunkern",
-          "bst": 180,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Popular Vote",
-          "coins": 5,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T14:07:48Z"
-        },
-        {
-          "catchId": 31,
-          "pokemonId": 275,
-          "name": "Shiftry",
-          "bst": 480,
-          "isShiny": true,
-          "tier": "rare",
-          "gift": "Hearts",
-          "coins": 199,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T14:06:54Z"
-        },
-        {
-          "catchId": 24,
-          "pokemonId": 23,
-          "name": "Ekans",
-          "bst": 288,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:31:14Z"
-        },
-        {
-          "catchId": 2,
-          "pokemonId": 286,
-          "name": "Breloom",
-          "bst": 460,
-          "isShiny": false,
-          "tier": "rare",
-          "gift": "Game Controller",
-          "coins": 100,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T19:49:18Z"
-        }
-      ],
-      "teamBst": 2193,
-      "dexCount": 7,
-      "dexTotal": 386,
-      "shinyCount": 1,
-      "shinySpeciesCount": 1,
-      "pokedex": {
-        "23": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:31:14Z",
-          "last": "2026-12-21T13:31:14Z"
-        },
-        "191": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T14:07:48Z",
-          "last": "2026-12-21T14:07:48Z"
-        },
-        "216": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T03:37:15Z",
-          "last": "2026-12-22T03:37:15Z"
-        },
-        "250": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:49:13Z",
-          "last": "2026-12-19T19:49:13Z"
-        },
-        "275": {
-          "count": 1,
-          "shiny": 1,
-          "first": "2026-12-21T14:06:54Z",
-          "last": "2026-12-21T14:06:54Z"
-        },
-        "286": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:49:18Z",
-          "last": "2026-12-19T19:49:18Z"
-        },
-        "354": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T02:33:18Z",
-          "last": "2026-12-22T02:33:18Z"
-        }
-      }
-    },
-    {
-      "found": true,
       "trainerKey": "palpablenotion",
       "displayName": "palpablenotion",
       "aliases": [],
@@ -809,62 +1193,6 @@
           "shiny": 0,
           "first": "2026-12-22T02:30:30Z",
           "last": "2026-12-22T02:30:30Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "justmoniduh",
-      "displayName": "JustMoniDuh",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 2,
-      "totalCoins": 501,
-      "firstSeen": "2026-12-21T13:38:00Z",
-      "lastSeen": "2026-12-22T02:23:04Z",
-      "team": [
-        {
-          "catchId": 57,
-          "pokemonId": 250,
-          "name": "Ho-Oh",
-          "bst": 680,
-          "isShiny": false,
-          "tier": "legendary",
-          "gift": "Money Gun",
-          "coins": 500,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T02:23:04Z"
-        },
-        {
-          "catchId": 27,
-          "pokemonId": 11,
-          "name": "Metapod",
-          "bst": 205,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:38:00Z"
-        }
-      ],
-      "teamBst": 885,
-      "dexCount": 2,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "11": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:38:00Z",
-          "last": "2026-12-21T13:38:00Z"
-        },
-        "250": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T02:23:04Z",
-          "last": "2026-12-22T02:23:04Z"
         }
       }
     },
@@ -1053,98 +1381,6 @@
           "shiny": 0,
           "first": "2026-12-21T14:48:05Z",
           "last": "2026-12-21T14:48:05Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "zspark14",
-      "displayName": "ZSpark14",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 4,
-      "totalCoins": 316,
-      "firstSeen": "2026-12-19T20:07:08Z",
-      "lastSeen": "2026-12-21T14:48:43Z",
-      "team": [
-        {
-          "catchId": 52,
-          "pokemonId": 378,
-          "name": "Regice",
-          "bst": 580,
-          "isShiny": false,
-          "tier": "epic",
-          "gift": "Corgi",
-          "coins": 299,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T14:48:43Z"
-        },
-        {
-          "catchId": 51,
-          "pokemonId": 93,
-          "name": "Haunter",
-          "bst": 405,
-          "isShiny": false,
-          "tier": "uncommon",
-          "gift": "Finger Heart",
-          "coins": 15,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T14:48:23Z"
-        },
-        {
-          "catchId": 36,
-          "pokemonId": 165,
-          "name": "Ledyba",
-          "bst": 265,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T14:40:04Z"
-        },
-        {
-          "catchId": 9,
-          "pokemonId": 339,
-          "name": "Barboach",
-          "bst": 288,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T20:07:08Z"
-        }
-      ],
-      "teamBst": 1538,
-      "dexCount": 4,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "93": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T14:48:23Z",
-          "last": "2026-12-21T14:48:23Z"
-        },
-        "165": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T14:40:04Z",
-          "last": "2026-12-21T14:40:04Z"
-        },
-        "339": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T20:07:08Z",
-          "last": "2026-12-19T20:07:08Z"
-        },
-        "378": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T14:48:43Z",
-          "last": "2026-12-21T14:48:43Z"
         }
       }
     },
@@ -1417,62 +1653,6 @@
           "shiny": 0,
           "first": "2026-12-21T13:37:32Z",
           "last": "2026-12-21T13:37:32Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "🇨🇴lanatyg78🇨🇴",
-      "displayName": "🇨🇴LaNatyG78🇨🇴",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 2,
-      "totalCoins": 2,
-      "firstSeen": "2026-12-19T19:57:26Z",
-      "lastSeen": "2026-12-21T13:34:09Z",
-      "team": [
-        {
-          "catchId": 25,
-          "pokemonId": 183,
-          "name": "Marill",
-          "bst": 250,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:34:09Z"
-        },
-        {
-          "catchId": 8,
-          "pokemonId": 19,
-          "name": "Rattata",
-          "bst": 253,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T19:57:26Z"
-        }
-      ],
-      "teamBst": 503,
-      "dexCount": 2,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "19": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:57:26Z",
-          "last": "2026-12-19T19:57:26Z"
-        },
-        "183": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:34:09Z",
-          "last": "2026-12-21T13:34:09Z"
         }
       }
     },

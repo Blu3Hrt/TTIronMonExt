@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T15:10:28Z",
+  "updatedAt": "2026-12-23T15:29:56Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
-    "trainers": 22,
-    "totalCatches": 90,
-    "communityDex": 71,
+    "trainers": 23,
+    "totalCatches": 91,
+    "communityDex": 72,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 91,
+      "trainerKey": "roofy🇵🇷",
+      "displayName": "Roofy🇵🇷",
+      "pokemonId": 292,
+      "name": "Shedinja",
+      "bst": 236,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T15:29:56Z"
+    },
     {
       "catchId": 90,
       "trainerKey": "juicyjuicelv",
@@ -345,23 +359,49 @@
       "coins": 100,
       "platform": "tiktok",
       "caughtAt": "2026-12-23T13:20:38Z"
-    },
-    {
-      "catchId": 66,
-      "trainerKey": "🇨🇴lanatyg78🇨🇴",
-      "displayName": "🇨🇴LaNatyG78🇨🇴",
-      "pokemonId": 74,
-      "name": "Geodude",
-      "bst": 300,
-      "isShiny": true,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-23T13:19:43Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "roofy🇵🇷",
+      "displayName": "Roofy🇵🇷",
+      "aliases": [
+        "roofymalone"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 1,
+      "totalCoins": 1,
+      "firstSeen": "2026-12-23T15:29:56Z",
+      "lastSeen": "2026-12-23T15:29:56Z",
+      "team": [
+        {
+          "catchId": 91,
+          "pokemonId": 292,
+          "name": "Shedinja",
+          "bst": 236,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T15:29:56Z"
+        }
+      ],
+      "teamBst": 236,
+      "dexCount": 1,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "292": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T15:29:56Z",
+          "last": "2026-12-23T15:29:56Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "juicyjuicelv",

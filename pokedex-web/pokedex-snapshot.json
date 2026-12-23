@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T13:36:06Z",
+  "updatedAt": "2026-12-23T13:45:49Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 19,
-    "totalCatches": 76,
+    "totalCatches": 77,
     "communityDex": 63,
     "totalShinies": 4
   },
   "recentCatches": [
+    {
+      "catchId": 77,
+      "trainerKey": "sparky",
+      "displayName": "Sparky",
+      "pokemonId": 341,
+      "name": "Corphish",
+      "bst": 308,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T13:45:49Z"
+    },
     {
       "catchId": 76,
       "trainerKey": "boffa",
@@ -345,23 +359,67 @@
       "coins": 10,
       "platform": "tiktok",
       "caughtAt": "2026-12-21T14:49:15Z"
-    },
-    {
-      "catchId": 52,
-      "trainerKey": "zspark14",
-      "displayName": "ZSpark14",
-      "pokemonId": 378,
-      "name": "Regice",
-      "bst": 580,
-      "isShiny": false,
-      "tier": "epic",
-      "gift": "Corgi",
-      "coins": 299,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-21T14:48:43Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "sparky",
+      "displayName": "Sparky",
+      "aliases": [
+        "sparky_569"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 2,
+      "firstSeen": "2026-12-21T13:37:32Z",
+      "lastSeen": "2026-12-23T13:45:49Z",
+      "team": [
+        {
+          "catchId": 77,
+          "pokemonId": 341,
+          "name": "Corphish",
+          "bst": 308,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:45:49Z"
+        },
+        {
+          "catchId": 26,
+          "pokemonId": 132,
+          "name": "Ditto",
+          "bst": 288,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:37:32Z"
+        }
+      ],
+      "teamBst": 596,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "132": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:37:32Z",
+          "last": "2026-12-21T13:37:32Z"
+        },
+        "341": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:45:49Z",
+          "last": "2026-12-23T13:45:49Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "boffa",
@@ -1641,44 +1699,6 @@
           "shiny": 0,
           "first": "2026-12-21T13:51:58Z",
           "last": "2026-12-21T13:51:58Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "sparky",
-      "displayName": "Sparky",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 1,
-      "firstSeen": "2026-12-21T13:37:32Z",
-      "lastSeen": "2026-12-21T13:37:32Z",
-      "team": [
-        {
-          "catchId": 26,
-          "pokemonId": 132,
-          "name": "Ditto",
-          "bst": 288,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:37:32Z"
-        }
-      ],
-      "teamBst": 288,
-      "dexCount": 1,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "132": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:37:32Z",
-          "last": "2026-12-21T13:37:32Z"
         }
       }
     },

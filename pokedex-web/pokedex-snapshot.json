@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T14:55:13Z",
+  "updatedAt": "2026-12-23T15:10:28Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 22,
-    "totalCatches": 89,
+    "totalCatches": 90,
     "communityDex": 71,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 90,
+      "trainerKey": "juicyjuicelv",
+      "displayName": "juicyjuicelv",
+      "pokemonId": 322,
+      "name": "Numel",
+      "bst": 305,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-23T15:10:28Z"
+    },
     {
       "catchId": 89,
       "trainerKey": "izzy",
@@ -345,23 +359,65 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-23T13:19:43Z"
-    },
-    {
-      "catchId": 65,
-      "trainerKey": "zspark14",
-      "displayName": "ZSpark14",
-      "pokemonId": 285,
-      "name": "Shroomish",
-      "bst": 295,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-23T13:18:46Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "juicyjuicelv",
+      "displayName": "juicyjuicelv",
+      "aliases": [],
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 2,
+      "firstSeen": "2026-12-22T04:30:53Z",
+      "lastSeen": "2026-12-23T15:10:28Z",
+      "team": [
+        {
+          "catchId": 90,
+          "pokemonId": 322,
+          "name": "Numel",
+          "bst": 305,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T15:10:28Z"
+        },
+        {
+          "catchId": 64,
+          "pokemonId": 236,
+          "name": "Tyrogue",
+          "bst": 210,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T04:30:53Z"
+        }
+      ],
+      "teamBst": 515,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "236": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T04:30:53Z",
+          "last": "2026-12-22T04:30:53Z"
+        },
+        "322": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T15:10:28Z",
+          "last": "2026-12-23T15:10:28Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "izzy",
@@ -1733,44 +1789,6 @@
           "shiny": 0,
           "first": "2026-12-23T13:20:38Z",
           "last": "2026-12-23T13:20:38Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "juicyjuicelv",
-      "displayName": "juicyjuicelv",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 1,
-      "firstSeen": "2026-12-22T04:30:53Z",
-      "lastSeen": "2026-12-22T04:30:53Z",
-      "team": [
-        {
-          "catchId": 64,
-          "pokemonId": 236,
-          "name": "Tyrogue",
-          "bst": 210,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T04:30:53Z"
-        }
-      ],
-      "teamBst": 210,
-      "dexCount": 1,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "236": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T04:30:53Z",
-          "last": "2026-12-22T04:30:53Z"
         }
       }
     },

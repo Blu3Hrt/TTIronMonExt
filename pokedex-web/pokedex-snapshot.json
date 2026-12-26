@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T15:29:56Z",
+  "updatedAt": "2026-12-26T19:09:37Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 23,
-    "totalCatches": 91,
-    "communityDex": 72,
+    "totalCatches": 92,
+    "communityDex": 73,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 92,
+      "trainerKey": "🇨🇴lanatyg78🇨🇴",
+      "displayName": "🇨🇴LaNatyG78🇨🇴",
+      "pokemonId": 66,
+      "name": "Machop",
+      "bst": 305,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-26T19:09:37Z"
+    },
     {
       "catchId": 91,
       "trainerKey": "roofy🇵🇷",
@@ -345,23 +359,121 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-23T13:20:47Z"
-    },
-    {
-      "catchId": 67,
-      "trainerKey": "🇨🇴lanatyg78🇨🇴",
-      "displayName": "🇨🇴LaNatyG78🇨🇴",
-      "pokemonId": 210,
-      "name": "Granbull",
-      "bst": 450,
-      "isShiny": false,
-      "tier": "rare",
-      "gift": "Game Controller",
-      "coins": 100,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-23T13:20:38Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "🇨🇴lanatyg78🇨🇴",
+      "displayName": "🇨🇴LaNatyG78🇨🇴",
+      "aliases": [
+        "lanatyg78"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 5,
+      "totalCoins": 104,
+      "firstSeen": "2026-12-19T19:57:26Z",
+      "lastSeen": "2026-12-26T19:09:37Z",
+      "team": [
+        {
+          "catchId": 92,
+          "pokemonId": 66,
+          "name": "Machop",
+          "bst": 305,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-26T19:09:37Z"
+        },
+        {
+          "catchId": 67,
+          "pokemonId": 210,
+          "name": "Granbull",
+          "bst": 450,
+          "isShiny": false,
+          "tier": "rare",
+          "gift": "Game Controller",
+          "coins": 100,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:20:38Z"
+        },
+        {
+          "catchId": 66,
+          "pokemonId": 74,
+          "name": "Geodude",
+          "bst": 300,
+          "isShiny": true,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:19:43Z"
+        },
+        {
+          "catchId": 25,
+          "pokemonId": 183,
+          "name": "Marill",
+          "bst": 250,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:34:09Z"
+        },
+        {
+          "catchId": 8,
+          "pokemonId": 19,
+          "name": "Rattata",
+          "bst": 253,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-19T19:57:26Z"
+        }
+      ],
+      "teamBst": 1558,
+      "dexCount": 5,
+      "dexTotal": 386,
+      "shinyCount": 1,
+      "shinySpeciesCount": 1,
+      "pokedex": {
+        "19": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-19T19:57:26Z",
+          "last": "2026-12-19T19:57:26Z"
+        },
+        "66": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-26T19:09:37Z",
+          "last": "2026-12-26T19:09:37Z"
+        },
+        "74": {
+          "count": 1,
+          "shiny": 1,
+          "first": "2026-12-23T13:19:43Z",
+          "last": "2026-12-23T13:19:43Z"
+        },
+        "183": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:34:09Z",
+          "last": "2026-12-21T13:34:09Z"
+        },
+        "210": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:20:38Z",
+          "last": "2026-12-23T13:20:38Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "roofy🇵🇷",
@@ -1735,100 +1847,6 @@
           "shiny": 0,
           "first": "2026-12-23T13:20:47Z",
           "last": "2026-12-23T13:20:47Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "🇨🇴lanatyg78🇨🇴",
-      "displayName": "🇨🇴LaNatyG78🇨🇴",
-      "aliases": [
-        "lanatyg78"
-      ],
-      "platform": "tiktok",
-      "totalCatches": 4,
-      "totalCoins": 103,
-      "firstSeen": "2026-12-19T19:57:26Z",
-      "lastSeen": "2026-12-23T13:20:38Z",
-      "team": [
-        {
-          "catchId": 67,
-          "pokemonId": 210,
-          "name": "Granbull",
-          "bst": 450,
-          "isShiny": false,
-          "tier": "rare",
-          "gift": "Game Controller",
-          "coins": 100,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-23T13:20:38Z"
-        },
-        {
-          "catchId": 66,
-          "pokemonId": 74,
-          "name": "Geodude",
-          "bst": 300,
-          "isShiny": true,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-23T13:19:43Z"
-        },
-        {
-          "catchId": 25,
-          "pokemonId": 183,
-          "name": "Marill",
-          "bst": 250,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:34:09Z"
-        },
-        {
-          "catchId": 8,
-          "pokemonId": 19,
-          "name": "Rattata",
-          "bst": 253,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-19T19:57:26Z"
-        }
-      ],
-      "teamBst": 1253,
-      "dexCount": 4,
-      "dexTotal": 386,
-      "shinyCount": 1,
-      "shinySpeciesCount": 1,
-      "pokedex": {
-        "19": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-19T19:57:26Z",
-          "last": "2026-12-19T19:57:26Z"
-        },
-        "74": {
-          "count": 1,
-          "shiny": 1,
-          "first": "2026-12-23T13:19:43Z",
-          "last": "2026-12-23T13:19:43Z"
-        },
-        "183": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:34:09Z",
-          "last": "2026-12-21T13:34:09Z"
-        },
-        "210": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-23T13:20:38Z",
-          "last": "2026-12-23T13:20:38Z"
         }
       }
     },

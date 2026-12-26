@@ -1,15 +1,43 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T19:18:03Z",
+  "updatedAt": "2026-12-26T19:42:10Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 24,
-    "totalCatches": 96,
+    "totalCatches": 98,
     "communityDex": 76,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 98,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "pokemonId": 322,
+      "name": "Numel",
+      "bst": 305,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Popular Vote",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-26T19:42:10Z"
+    },
+    {
+      "catchId": 97,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "pokemonId": 41,
+      "name": "Zubat",
+      "bst": 245,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-26T19:41:25Z"
+    },
     {
       "catchId": 96,
       "trainerKey": "izzy",
@@ -331,37 +359,119 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-23T13:24:55Z"
-    },
-    {
-      "catchId": 73,
-      "trainerKey": "mia 🌀",
-      "displayName": "Mia 🌀",
-      "pokemonId": 1,
-      "name": "Bulbasaur",
-      "bst": 318,
-      "isShiny": false,
-      "tier": "uncommon",
-      "gift": "Overreact",
-      "coins": 10,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-23T13:23:11Z"
-    },
-    {
-      "catchId": 72,
-      "trainerKey": "mia 🌀",
-      "displayName": "Mia 🌀",
-      "pokemonId": 288,
-      "name": "Vigoroth",
-      "bst": 440,
-      "isShiny": false,
-      "tier": "rare",
-      "gift": "Overreact",
-      "coins": 80,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-23T13:22:57Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "aliases": [],
+      "platform": "tiktok",
+      "totalCatches": 5,
+      "totalCoins": 504,
+      "firstSeen": "2026-12-21T13:38:00Z",
+      "lastSeen": "2026-12-26T19:42:10Z",
+      "team": [
+        {
+          "catchId": 98,
+          "pokemonId": 322,
+          "name": "Numel",
+          "bst": 305,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-26T19:42:10Z"
+        },
+        {
+          "catchId": 97,
+          "pokemonId": 41,
+          "name": "Zubat",
+          "bst": 245,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-26T19:41:25Z"
+        },
+        {
+          "catchId": 69,
+          "pokemonId": 252,
+          "name": "Treecko",
+          "bst": 310,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:21:10Z"
+        },
+        {
+          "catchId": 57,
+          "pokemonId": 250,
+          "name": "Ho-Oh",
+          "bst": 680,
+          "isShiny": false,
+          "tier": "legendary",
+          "gift": "Money Gun",
+          "coins": 500,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T02:23:04Z"
+        },
+        {
+          "catchId": 27,
+          "pokemonId": 11,
+          "name": "Metapod",
+          "bst": 205,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-21T13:38:00Z"
+        }
+      ],
+      "teamBst": 1745,
+      "dexCount": 5,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "11": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:38:00Z",
+          "last": "2026-12-21T13:38:00Z"
+        },
+        "41": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-26T19:41:25Z",
+          "last": "2026-12-26T19:41:25Z"
+        },
+        "250": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T02:23:04Z",
+          "last": "2026-12-22T02:23:04Z"
+        },
+        "252": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:21:10Z",
+          "last": "2026-12-23T13:21:10Z"
+        },
+        "322": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-26T19:42:10Z",
+          "last": "2026-12-26T19:42:10Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "izzy",
@@ -1815,80 +1925,6 @@
           "shiny": 0,
           "first": "2026-12-23T13:29:12Z",
           "last": "2026-12-23T13:29:12Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "justmoniduh",
-      "displayName": "JustMoniDuh",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 3,
-      "totalCoins": 502,
-      "firstSeen": "2026-12-21T13:38:00Z",
-      "lastSeen": "2026-12-23T13:21:10Z",
-      "team": [
-        {
-          "catchId": 69,
-          "pokemonId": 252,
-          "name": "Treecko",
-          "bst": 310,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-23T13:21:10Z"
-        },
-        {
-          "catchId": 57,
-          "pokemonId": 250,
-          "name": "Ho-Oh",
-          "bst": 680,
-          "isShiny": false,
-          "tier": "legendary",
-          "gift": "Money Gun",
-          "coins": 500,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T02:23:04Z"
-        },
-        {
-          "catchId": 27,
-          "pokemonId": 11,
-          "name": "Metapod",
-          "bst": 205,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:38:00Z"
-        }
-      ],
-      "teamBst": 1195,
-      "dexCount": 3,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "11": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:38:00Z",
-          "last": "2026-12-21T13:38:00Z"
-        },
-        "250": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T02:23:04Z",
-          "last": "2026-12-22T02:23:04Z"
-        },
-        "252": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-23T13:21:10Z",
-          "last": "2026-12-23T13:21:10Z"
         }
       }
     },

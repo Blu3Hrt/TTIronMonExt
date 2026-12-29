@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T14:58:33Z",
+  "updatedAt": "2026-12-29T15:32:17Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 26,
-    "totalCatches": 126,
-    "communityDex": 94,
+    "totalCatches": 127,
+    "communityDex": 95,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 127,
+      "trainerKey": "parkers",
+      "displayName": "Parkers",
+      "pokemonId": 167,
+      "name": "Spinarak",
+      "bst": 250,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-29T15:32:17Z"
+    },
     {
       "catchId": 126,
       "trainerKey": "ari",
@@ -345,23 +359,67 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-29T13:39:15Z"
-    },
-    {
-      "catchId": 102,
-      "trainerKey": "🇨🇴lanatyg78🇨🇴",
-      "displayName": "🇨🇴LaNatyG78🇨🇴",
-      "pokemonId": 129,
-      "name": "Magikarp",
-      "bst": 200,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-29T13:34:18Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "parkers",
+      "displayName": "Parkers",
+      "aliases": [
+        "hr.parkers"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 2,
+      "firstSeen": "2026-12-22T02:30:30Z",
+      "lastSeen": "2026-12-29T15:32:17Z",
+      "team": [
+        {
+          "catchId": 127,
+          "pokemonId": 167,
+          "name": "Spinarak",
+          "bst": 250,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-29T15:32:17Z"
+        },
+        {
+          "catchId": 58,
+          "pokemonId": 172,
+          "name": "Pichu",
+          "bst": 205,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T02:30:30Z"
+        }
+      ],
+      "teamBst": 455,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "167": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-29T15:32:17Z",
+          "last": "2026-12-29T15:32:17Z"
+        },
+        "172": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T02:30:30Z",
+          "last": "2026-12-22T02:30:30Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "ari",
@@ -2465,46 +2523,6 @@
           "shiny": 0,
           "first": "2026-12-22T03:51:53Z",
           "last": "2026-12-22T03:51:53Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "parkers",
-      "displayName": "Parkers",
-      "aliases": [
-        "hr.parkers"
-      ],
-      "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 1,
-      "firstSeen": "2026-12-22T02:30:30Z",
-      "lastSeen": "2026-12-22T02:30:30Z",
-      "team": [
-        {
-          "catchId": 58,
-          "pokemonId": 172,
-          "name": "Pichu",
-          "bst": 205,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T02:30:30Z"
-        }
-      ],
-      "teamBst": 205,
-      "dexCount": 1,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "172": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T02:30:30Z",
-          "last": "2026-12-22T02:30:30Z"
         }
       }
     },

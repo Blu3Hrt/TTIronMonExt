@@ -1,15 +1,43 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T14:00:49Z",
+  "updatedAt": "2026-12-29T14:08:11Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 26,
-    "totalCatches": 110,
-    "communityDex": 82,
+    "totalCatches": 112,
+    "communityDex": 83,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 112,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "pokemonId": 374,
+      "name": "Beldum",
+      "bst": 300,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Popular Vote",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-29T14:08:11Z"
+    },
+    {
+      "catchId": 111,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "pokemonId": 236,
+      "name": "Tyrogue",
+      "bst": 210,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Heart Me",
+      "coins": 1,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-29T14:07:41Z"
+    },
     {
       "catchId": 110,
       "trainerKey": "eclipsiscorvus 🌙 🐦‍⬛",
@@ -331,37 +359,143 @@
       "coins": 30,
       "platform": "tiktok",
       "caughtAt": "2026-12-23T14:42:30Z"
-    },
-    {
-      "catchId": 87,
-      "trainerKey": "ari",
-      "displayName": "Ari",
-      "pokemonId": 60,
-      "name": "Poliwag",
-      "bst": 300,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-23T14:42:00Z"
-    },
-    {
-      "catchId": 86,
-      "trainerKey": "palpablenotion",
-      "displayName": "palpablenotion",
-      "pokemonId": 261,
-      "name": "Poochyena",
-      "bst": 220,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Blu3 Dino",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-23T14:34:54Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "justmoniduh",
+      "displayName": "JustMoniDuh",
+      "aliases": [],
+      "platform": "tiktok",
+      "totalCatches": 7,
+      "totalCoins": 506,
+      "firstSeen": "2026-12-21T13:38:00Z",
+      "lastSeen": "2026-12-29T14:08:11Z",
+      "team": [
+        {
+          "catchId": 112,
+          "pokemonId": 374,
+          "name": "Beldum",
+          "bst": 300,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-29T14:08:11Z"
+        },
+        {
+          "catchId": 111,
+          "pokemonId": 236,
+          "name": "Tyrogue",
+          "bst": 210,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-29T14:07:41Z"
+        },
+        {
+          "catchId": 98,
+          "pokemonId": 322,
+          "name": "Numel",
+          "bst": 305,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-26T19:42:10Z"
+        },
+        {
+          "catchId": 97,
+          "pokemonId": 41,
+          "name": "Zubat",
+          "bst": 245,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-26T19:41:25Z"
+        },
+        {
+          "catchId": 69,
+          "pokemonId": 252,
+          "name": "Treecko",
+          "bst": 310,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Heart Me",
+          "coins": 1,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:21:10Z"
+        },
+        {
+          "catchId": 57,
+          "pokemonId": 250,
+          "name": "Ho-Oh",
+          "bst": 680,
+          "isShiny": false,
+          "tier": "legendary",
+          "gift": "Money Gun",
+          "coins": 500,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-22T02:23:04Z"
+        }
+      ],
+      "teamBst": 2050,
+      "dexCount": 7,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "11": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-21T13:38:00Z",
+          "last": "2026-12-21T13:38:00Z"
+        },
+        "41": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-26T19:41:25Z",
+          "last": "2026-12-26T19:41:25Z"
+        },
+        "236": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-29T14:07:41Z",
+          "last": "2026-12-29T14:07:41Z"
+        },
+        "250": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-22T02:23:04Z",
+          "last": "2026-12-22T02:23:04Z"
+        },
+        "252": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:21:10Z",
+          "last": "2026-12-23T13:21:10Z"
+        },
+        "322": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-26T19:42:10Z",
+          "last": "2026-12-26T19:42:10Z"
+        },
+        "374": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-29T14:08:11Z",
+          "last": "2026-12-29T14:08:11Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "eclipsiscorvus 🌙 🐦‍⬛",
@@ -1241,116 +1375,6 @@
           "shiny": 0,
           "first": "2026-12-26T19:55:13Z",
           "last": "2026-12-26T19:55:13Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "justmoniduh",
-      "displayName": "JustMoniDuh",
-      "aliases": [],
-      "platform": "tiktok",
-      "totalCatches": 5,
-      "totalCoins": 504,
-      "firstSeen": "2026-12-21T13:38:00Z",
-      "lastSeen": "2026-12-26T19:42:10Z",
-      "team": [
-        {
-          "catchId": 98,
-          "pokemonId": 322,
-          "name": "Numel",
-          "bst": 305,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Popular Vote",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-26T19:42:10Z"
-        },
-        {
-          "catchId": 97,
-          "pokemonId": 41,
-          "name": "Zubat",
-          "bst": 245,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-26T19:41:25Z"
-        },
-        {
-          "catchId": 69,
-          "pokemonId": 252,
-          "name": "Treecko",
-          "bst": 310,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-23T13:21:10Z"
-        },
-        {
-          "catchId": 57,
-          "pokemonId": 250,
-          "name": "Ho-Oh",
-          "bst": 680,
-          "isShiny": false,
-          "tier": "legendary",
-          "gift": "Money Gun",
-          "coins": 500,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-22T02:23:04Z"
-        },
-        {
-          "catchId": 27,
-          "pokemonId": 11,
-          "name": "Metapod",
-          "bst": 205,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Heart Me",
-          "coins": 1,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-21T13:38:00Z"
-        }
-      ],
-      "teamBst": 1745,
-      "dexCount": 5,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "11": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-21T13:38:00Z",
-          "last": "2026-12-21T13:38:00Z"
-        },
-        "41": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-26T19:41:25Z",
-          "last": "2026-12-26T19:41:25Z"
-        },
-        "250": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-22T02:23:04Z",
-          "last": "2026-12-22T02:23:04Z"
-        },
-        "252": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-23T13:21:10Z",
-          "last": "2026-12-23T13:21:10Z"
-        },
-        "322": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-26T19:42:10Z",
-          "last": "2026-12-26T19:42:10Z"
         }
       }
     },

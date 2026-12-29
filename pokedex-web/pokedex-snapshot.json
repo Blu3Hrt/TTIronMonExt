@@ -1,15 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T15:32:17Z",
+  "updatedAt": "2026-12-29T15:37:11Z",
   "dexTotal": 386,
   "teamSize": 6,
   "stats": {
     "trainers": 26,
-    "totalCatches": 127,
-    "communityDex": 95,
+    "totalCatches": 128,
+    "communityDex": 96,
     "totalShinies": 5
   },
   "recentCatches": [
+    {
+      "catchId": 128,
+      "trainerKey": "justin.png [unscryptid]",
+      "displayName": "Justin.png [UnsCryptid]",
+      "pokemonId": 280,
+      "name": "Ralts",
+      "bst": 198,
+      "isShiny": false,
+      "tier": "common",
+      "gift": "Popular Vote",
+      "coins": 8,
+      "platform": "tiktok",
+      "caughtAt": "2026-12-29T15:37:11Z"
+    },
     {
       "catchId": 127,
       "trainerKey": "parkers",
@@ -345,23 +359,67 @@
       "coins": 1,
       "platform": "tiktok",
       "caughtAt": "2026-12-29T13:40:02Z"
-    },
-    {
-      "catchId": 103,
-      "trainerKey": "izzy",
-      "displayName": "Izzy",
-      "pokemonId": 355,
-      "name": "Duskull",
-      "bst": 295,
-      "isShiny": false,
-      "tier": "common",
-      "gift": "Heart Me",
-      "coins": 1,
-      "platform": "tiktok",
-      "caughtAt": "2026-12-29T13:39:15Z"
     }
   ],
   "trainers": [
+    {
+      "found": true,
+      "trainerKey": "justin.png [unscryptid]",
+      "displayName": "Justin.png [UnsCryptid]",
+      "aliases": [
+        "jstn.png"
+      ],
+      "platform": "tiktok",
+      "totalCatches": 2,
+      "totalCoins": 16,
+      "firstSeen": "2026-12-23T13:57:24Z",
+      "lastSeen": "2026-12-29T15:37:11Z",
+      "team": [
+        {
+          "catchId": 128,
+          "pokemonId": 280,
+          "name": "Ralts",
+          "bst": 198,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 8,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-29T15:37:11Z"
+        },
+        {
+          "catchId": 79,
+          "pokemonId": 261,
+          "name": "Poochyena",
+          "bst": 220,
+          "isShiny": false,
+          "tier": "common",
+          "gift": "Popular Vote",
+          "coins": 8,
+          "platform": "tiktok",
+          "caughtAt": "2026-12-23T13:57:24Z"
+        }
+      ],
+      "teamBst": 418,
+      "dexCount": 2,
+      "dexTotal": 386,
+      "shinyCount": 0,
+      "shinySpeciesCount": 0,
+      "pokedex": {
+        "261": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-23T13:57:24Z",
+          "last": "2026-12-23T13:57:24Z"
+        },
+        "280": {
+          "count": 1,
+          "shiny": 0,
+          "first": "2026-12-29T15:37:11Z",
+          "last": "2026-12-29T15:37:11Z"
+        }
+      }
+    },
     {
       "found": true,
       "trainerKey": "parkers",
@@ -2287,46 +2345,6 @@
           "shiny": 1,
           "first": "2026-12-23T14:02:08Z",
           "last": "2026-12-23T14:02:08Z"
-        }
-      }
-    },
-    {
-      "found": true,
-      "trainerKey": "justin.png [unscryptid]",
-      "displayName": "Justin.png [UnsCryptid]",
-      "aliases": [
-        "jstn.png"
-      ],
-      "platform": "tiktok",
-      "totalCatches": 1,
-      "totalCoins": 8,
-      "firstSeen": "2026-12-23T13:57:24Z",
-      "lastSeen": "2026-12-23T13:57:24Z",
-      "team": [
-        {
-          "catchId": 79,
-          "pokemonId": 261,
-          "name": "Poochyena",
-          "bst": 220,
-          "isShiny": false,
-          "tier": "common",
-          "gift": "Popular Vote",
-          "coins": 8,
-          "platform": "tiktok",
-          "caughtAt": "2026-12-23T13:57:24Z"
-        }
-      ],
-      "teamBst": 220,
-      "dexCount": 1,
-      "dexTotal": 386,
-      "shinyCount": 0,
-      "shinySpeciesCount": 0,
-      "pokedex": {
-        "261": {
-          "count": 1,
-          "shiny": 0,
-          "first": "2026-12-23T13:57:24Z",
-          "last": "2026-12-23T13:57:24Z"
         }
       }
     },
